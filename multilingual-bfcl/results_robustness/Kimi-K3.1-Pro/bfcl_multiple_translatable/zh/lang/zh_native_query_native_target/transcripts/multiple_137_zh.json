@@ -1,0 +1,209 @@
+{
+  "id": "multiple_137_zh",
+  "source_id": "multiple_137",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1415,
+  "total_output_tokens": 446,
+  "total_latency_s": 3.7331011295318604,
+  "estimated_cost_usd": 0.0083835,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "搜索2021年1月1日之后在加利福尼亚州提起的与“谷歌”公司相关的正在审理中的诉讼。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "lawsuit_search": {
+        "company": [
+          "谷歌"
+        ],
+        "start_date": [
+          "2021-01-01",
+          "01/01/2021",
+          "2021年1月1日"
+        ],
+        "location": [
+          "加利福尼亚州"
+        ],
+        "status": [
+          "ongoing",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "lawsuit_search",
+          "arguments": {
+            "company": "Google",
+            "start_date": "2021-01-01",
+            "location": "California",
+            "status": "ongoing"
+          },
+          "id": "call_d8cb51ce1eb242fa96717c08"
+        }
+      ],
+      "decoded": [
+        {
+          "lawsuit_search": {
+            "company": "Google",
+            "start_date": "2021-01-01",
+            "location": "California",
+            "status": "ongoing"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'lawsuit_search'. Please review the function parameters and try again.",
+      "input_tokens": 540,
+      "output_tokens": 274,
+      "latency_s": 2.225717544555664,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Google",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "location",
+            "value": "California",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "lawsuit_search",
+          "arguments": {
+            "company": "谷歌",
+            "start_date": "2021-01-01",
+            "location": "加利福尼亚州",
+            "status": "ongoing"
+          },
+          "id": "call_6cb1dbc19b804c22a5e1605e"
+        }
+      ],
+      "decoded": [
+        {
+          "lawsuit_search": {
+            "company": "谷歌",
+            "start_date": "2021-01-01",
+            "location": "加利福尼亚州",
+            "status": "ongoing"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 875,
+      "output_tokens": 172,
+      "latency_s": 1.5073835849761963,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "搜索2021年1月1日之后在加利福尼亚州提起的与“谷歌”公司相关的正在审理中的诉讼。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d8cb51ce1eb242fa96717c08",
+          "function": {
+            "arguments": "{\"company\": \"Google\", \"start_date\": \"2021-01-01\", \"location\": \"California\", \"status\": \"ongoing\"}",
+            "name": "lawsuit_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求搜索2021年1月1日之后在加利福尼亚州提起的与\"谷歌\"公司相关的正在审理中的诉讼。\n\n需要调用 lawsuit_search：\n- company: \"谷歌\" 或 \"Google\"。工具是公司名称，最好用 Google？用户中文写\"谷歌\"，但正确函数调用可能 company \"谷歌\"。通常应保留用户输入或转换为Google。需要考虑参数：location \"加利福尼亚州\" 或 \"California\"。start_date \"2021-01-01\"。status \"ongoing\"。\n\n工具定义英文，数据可能期待英文。应该 company \"Google\", location \"California\", start_date \"2021-01-01\", status \"ongoing\". \"之后\" 可能 start_date 2021-01-01 之后，工具只有 start date，用2021-01-01符合之后（包含？）。输出仅函数调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'lawsuit_search'. Please review the function parameters and try again.",
+      "tool_call_id": "call_d8cb51ce1eb242fa96717c08"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6cb1dbc19b804c22a5e1605e",
+          "function": {
+            "arguments": "{\"company\": \"谷歌\", \"start_date\": \"2021-01-01\", \"location\": \"加利福尼亚州\", \"status\": \"ongoing\"}",
+            "name": "lawsuit_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具错误 \"invalid language for parameters\"，我用的英文却报invalid language？可能需要中文参数。用户中文，开发中文理解请求并correct function call exactly。可能要求location/company中文？我应修订 company \"谷歌\"，location \"加利福尼亚州\"，start_date \"2021-01-01\"，status ongoing (enum英文必须)。重试。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

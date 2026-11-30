@@ -1,0 +1,185 @@
+{
+  "id": "multiple_88_tr",
+  "source_id": "multiple_88",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 984,
+  "total_output_tokens": 427,
+  "total_latency_s": 3.478701591491699,
+  "estimated_cost_usd": 0.0071737,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "2020 yılında 'Vörld ov Vorkraft' oyunundaki aktif oyuncu sayısını bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "video_games.get_player_count": {
+        "game_title": [
+          "World of Warcraft"
+        ],
+        "year": [
+          2020
+        ],
+        "platform": [
+          "",
+          "PC"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "video_games_get_player_count",
+          "arguments": {
+            "game_title": "Vörld ov Vorkraft",
+            "year": 2020
+          },
+          "id": "call_67238df492ae4d8d8e84a844"
+        }
+      ],
+      "decoded": [
+        {
+          "video_games_get_player_count": {
+            "game_title": "Vörld ov Vorkraft",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'video_games_get_player_count'. Please review the function parameters and try again.",
+      "input_tokens": 386,
+      "output_tokens": 147,
+      "latency_s": 1.1982545852661133,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "game_title",
+            "value": "Vörld ov Vorkraft",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "video_games_get_player_count",
+          "arguments": {
+            "game_title": "World of Warcraft",
+            "year": 2020
+          },
+          "id": "call_e7af3bc0abe54e4eaf5e4275"
+        }
+      ],
+      "decoded": [
+        {
+          "video_games_get_player_count": {
+            "game_title": "World of Warcraft",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 598,
+      "output_tokens": 280,
+      "latency_s": 2.280447006225586,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "2020 yılında 'Vörld ov Vorkraft' oyunundaki aktif oyuncu sayısını bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_67238df492ae4d8d8e84a844",
+          "function": {
+            "arguments": "{\"game_title\": \"Vörld ov Vorkraft\", \"year\": 2020}",
+            "name": "video_games_get_player_count"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "User in Turkish: \"2020 yılında 'Vörld ov Vorkraft' oyunundaki aktif oyuncu sayısını bul.\" Should have tool video_games_get_player_count game_title exact specified \"Vörld ov Vorkraft\", year 2020, platform optional default. I'll respond with correct function call exactly. Call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'video_games_get_player_count'. Please review the function parameters and try again.",
+      "tool_call_id": "call_67238df492ae4d8d8e84a844"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e7af3bc0abe54e4eaf5e4275",
+          "function": {
+            "arguments": "{\"game_title\": \"World of Warcraft\", \"year\": 2020}",
+            "name": "video_games_get_player_count"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got error invalid language for parameters. Perhaps tool expects English? Game title weird deliberately? Should understand. User Turkish, call correct. I did. Error invalid language for parameters perhaps game title has non-ASCII? Perhaps retry with correct English title? It says 'Vörld ov Vorkraft' perhaps corrupted \"World of Warcraft\" but user specifically wants that. Tool invalid language for parameters might mean parameters language? game title not English. Perhaps transliterate? \"Vörld ov Vorkraft\" looks faux German, perhaps actual game in some dataset? I need review. Tool schema simple. Error \"invalid language for parameters\" suggests backend detects non-English title, wants English parameters. Could use \"World of Warcraft\"? But is that permitted? User names Vörld ov Vorkraft perhaps obfuscation of WoW. Should try likely \"World of Warcraft\" in English year 2020. User said try again. Could call with game_title \"World of Warcraft\". Perhaps response not yet. I should retry."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

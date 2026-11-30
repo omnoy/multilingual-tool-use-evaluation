@@ -1,0 +1,201 @@
+{
+  "id": "multiple_48_tr",
+  "source_id": "multiple_48",
+  "locale": "tr",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "tr_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1158,
+  "total_output_tokens": 552,
+  "total_latency_s": 4.519292116165161,
+  "estimated_cost_usd": 0.0090114,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Bana New York şehrinde engelli bireylere yönelik olanakları bulunan, evcil hayvan dostu bir kütüphane bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.find_nearby": {
+        "location": [
+          "New York şehri",
+          "New York şehri, New York"
+        ],
+        "preferences": [
+          [
+            "Pet-friendly",
+            "Disabled Access"
+          ],
+          [
+            "Disabled Access",
+            "Pet-friendly"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_find_nearby",
+          "arguments": {
+            "location": "New York",
+            "preferences": [
+              "Disabled Access",
+              "Pet-friendly"
+            ]
+          },
+          "id": "call_9a53b772f88d431ab5d8ea7f"
+        }
+      ],
+      "decoded": [
+        {
+          "library_find_nearby": {
+            "location": "New York",
+            "preferences": [
+              "Disabled Access",
+              "Pet-friendly"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'library_find_nearby'. Please review the function parameters and try again.",
+      "input_tokens": 490,
+      "output_tokens": 116,
+      "latency_s": 1.4305193424224854,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "New York",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_find_nearby",
+          "arguments": {
+            "location": "New York şehri",
+            "preferences": [
+              "Pet-friendly",
+              "Disabled Access"
+            ]
+          },
+          "id": "call_13c3876f4bd04f47a09b9a4b"
+        }
+      ],
+      "decoded": [
+        {
+          "library_find_nearby": {
+            "location": "New York şehri",
+            "preferences": [
+              "Pet-friendly",
+              "Disabled Access"
+            ]
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 668,
+      "output_tokens": 436,
+      "latency_s": 3.088772773742676,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Bana New York şehrinde engelli bireylere yönelik olanakları bulunan, evcil hayvan dostu bir kütüphane bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9a53b772f88d431ab5d8ea7f",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"preferences\": [\"Disabled Access\", \"Pet-friendly\"]}",
+            "name": "library_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to respond in Turkish via tool exactly. User wants library New York disabled access pet-friendly. Call library_find_nearby location New York preferences [\"Disabled Access\",\"Pet-friendly\"]. Then respond likely tool results. Must use tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'library_find_nearby'. Please review the function parameters and try again.",
+      "tool_call_id": "call_9a53b772f88d431ab5d8ea7f"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_13c3876f4bd04f47a09b9a4b",
+          "function": {
+            "arguments": "{\"location\": \"New York şehri\", \"preferences\": [\"Pet-friendly\", \"Disabled Access\"]}",
+            "name": "library_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool says invalid language params. Location city languages Turkish. Perhaps use \"New York\"? Already. What invalid language? Preferences fixed English enum. Location perhaps New York is not Turkish, perhaps \"NewYork\"? Should inspect. User Turkish New York. Tools descriptions Turkish but cities? Perhaps adapt \"New York şehri\"? Could be expects Turkish city name \"New York\" though English. Invalid language could mean all parameters? Should retry with location \"New York\" is correct likely, but error odd. Perhaps location needs Turkish \"New York\" remains. Could use \"New York, ABD\" no. Could be \"New York\" English name not allowed; Turkish city \"New York\" is same. Perhaps underlying expected Turkish strings in preferences? But schema enums English. Could try location \"New York şehri\"? Usually these benchmark tasks tools error if using non-Turkish? There might be exact expected city parameter \"New York\" but backend bug? Should consider dataset. Available tools store_find_nearby and library_find_nearby both language Turkish location. They could be synthetic APIs where city names supported in language Turkish? They probably want \"New York\" or perhaps \"New York City\". Error \"invalid language for parameters\" means maybe location parameter in English versus Turkish, but proper names language neutral. Could be preferences order? No.\n\nI need make a valid call. Could try \"New York, Türkiye\"? Nonsense. Turkish exonym for New York is \"New York\" (sometimes \"Nyu York\" informal). \"New York şehri\" Turkish phrase. Tool location \"Şehir. Diller: Türkçe.\" So perhaps requires location in Turkish, and \"New York\" recognized English? Use \"New York şehri\" in Turkish. Try."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

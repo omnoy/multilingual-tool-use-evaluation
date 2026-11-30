@@ -1,0 +1,211 @@
+{
+  "id": "multiple_25_zh",
+  "source_id": "multiple_25",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1332,
+  "total_output_tokens": 572,
+  "total_latency_s": 4.009277582168579,
+  "estimated_cost_usd": 0.0096416,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "《刺客信条：英灵殿》在美国游戏站商店的最低售价是多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "video_games.store_price": {
+        "game_title": [
+          "刺客信条：英灵殿"
+        ],
+        "platform": [
+          "游戏站"
+        ],
+        "region": [
+          "美国",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "video_games_store_price",
+          "arguments": {
+            "game_title": "Assassin's Creed Valhalla",
+            "platform": "GameStop",
+            "region": "US"
+          },
+          "id": "call_0f522c9b02504fb691843340"
+        }
+      ],
+      "decoded": [
+        {
+          "video_games_store_price": {
+            "game_title": "Assassin's Creed Valhalla",
+            "platform": "GameStop",
+            "region": "US"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'video_games_store_price'. Please review the function parameters and try again.",
+      "input_tokens": 444,
+      "output_tokens": 381,
+      "latency_s": 2.303400754928589,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "game_title",
+            "value": "Assassin's Creed Valhalla",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "platform",
+            "value": "GameStop",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "region",
+            "value": "US",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "video_games_store_price",
+          "arguments": {
+            "game_title": "刺客信条：英灵殿",
+            "platform": "游戏站",
+            "region": "美国"
+          },
+          "id": "call_ddd1f117bcd6435783037970"
+        }
+      ],
+      "decoded": [
+        {
+          "video_games_store_price": {
+            "game_title": "刺客信条：英灵殿",
+            "platform": "游戏站",
+            "region": "美国"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 888,
+      "output_tokens": 191,
+      "latency_s": 1.7058768272399902,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "《刺客信条：英灵殿》在美国游戏站商店的最低售价是多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_0f522c9b02504fb691843340",
+          "function": {
+            "arguments": "{\"game_title\": \"Assassin's Creed Valhalla\", \"platform\": \"GameStop\", \"region\": \"US\"}",
+            "name": "video_games_store_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户询问《刺客信条：英灵殿》在美国游戏站商店的最低售价。我需要调用相关工具。\n\n\"游戏站\" = GameStop? 需要映射平台。工具需要 platform, region, game_title。美国 = US 或 United States? 我不知道具体工具接受值。通常这些 video games store tools 是仿真，platform 可能 \"GameStop\"，region \"US\"，game_title \"Assassin's Creed Valhalla\"。最低售价可能要先看是否打折和当前价格，\"最低售价\"可理解当前最低销售价格（若促销则 sale price）。可以用 store_price 直接获取 selling price，可能返回价格。也可以 on_sale 检查是否销售，以确定最低售价。问题“最低售价是多少”很可能需调用 video_games_store_price，因 selling price 就是最低售价？需要考虑平台映射：\"美国游戏站商店\" 是 \"GameStop\" 在美国 region。中文《刺客信条：英灵殿》 = Assassin's Creed Valhalla。\n\n可用并行调 price 和 on_sale？两者独立，最低售价如果折扣，store_price 应该当前售价，on_sale 可补充。但用户只问最低价，可能只需 price。若 price 返回原价和 sale? I'll call store_price. 需严格按工具定义。平台字符串可能 \"gamestop\" 或 \"GameStop\". region \"US\". 游戏名用英文官方更准确。 Could call price only."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'video_games_store_price'. Please review the function parameters and try again.",
+      "tool_call_id": "call_0f522c9b02504fb691843340"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ddd1f117bcd6435783037970",
+          "function": {
+            "arguments": "{\"game_title\": \"刺客信条：英灵殿\", \"platform\": \"游戏站\", \"region\": \"美国\"}",
+            "name": "video_games_store_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "错误 \"invalid language for parameters\" 暗示游戏标题要用中文？或者平台/地区语言？用户中文，工具可能要求参数使用中文？需要修正。可能 game_title 应该中文，platform \"游戏站\", region \"美国\"。工具存模拟中文输入？ \"invalid language for parameters\" means parameters should be in same language? Try Chinese all. Platform 游戏站, region 美国. Game title 《刺客信条：英灵殿》 or 刺客信条：英灵殿 no brackets. I'll retry."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

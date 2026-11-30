@@ -1,0 +1,185 @@
+{
+  "id": "multiple_56_de",
+  "source_id": "multiple_56",
+  "locale": "de",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "de_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1454,
+  "total_output_tokens": 365,
+  "total_latency_s": 3.14884877204895,
+  "estimated_cost_usd": 0.0075417,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Ermittle den durchschnittlichen Schlusskurs der Äppel-Aktie in den vergangenen 60 Tagen"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "avg_closing_price": {
+        "company": [
+          "Äppel"
+        ],
+        "days": [
+          60
+        ],
+        "data_source": [
+          "Jahu Finanzen",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "avg_closing_price",
+          "arguments": {
+            "company": "Apple",
+            "days": 60
+          },
+          "id": "call_8d4497fc257c4121a913ba4d"
+        }
+      ],
+      "decoded": [
+        {
+          "avg_closing_price": {
+            "company": "Apple",
+            "days": 60
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'avg_closing_price'. Please review the function parameters and try again.",
+      "input_tokens": 604,
+      "output_tokens": 185,
+      "latency_s": 1.6363203525543213,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Apple",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "de"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "avg_closing_price",
+          "arguments": {
+            "company": "Äppel",
+            "days": 60
+          },
+          "id": "call_d5f0aca4b5c54fc896e3ccba"
+        }
+      ],
+      "decoded": [
+        {
+          "avg_closing_price": {
+            "company": "Äppel",
+            "days": 60
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 850,
+      "output_tokens": 180,
+      "latency_s": 1.512528419494629,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Ermittle den durchschnittlichen Schlusskurs der Äppel-Aktie in den vergangenen 60 Tagen"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8d4497fc257c4121a913ba4d",
+          "function": {
+            "arguments": "{\"company\": \"Apple\", \"days\": 60}",
+            "name": "avg_closing_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond with function call exactly spec. User German: \"Ermittle den durchschnittlichen Schlusskurs der Äppel-Aktie in den vergangenen 60 Tagen\" means determine average closing price of Apple stock past 60 days. Should call avg_closing_price company likely \"Apple\" or \"Äppel\"? User misspells Äppel-Aktie perhaps Apple. Tool company name required, data_source optional, days 60. Call {\"company\":\"Apple\",\"days\":60}. No source provided omit. Should have no normal response, just tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'avg_closing_price'. Please review the function parameters and try again.",
+      "tool_call_id": "call_8d4497fc257c4121a913ba4d"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d5f0aca4b5c54fc896e3ccba",
+          "function": {
+            "arguments": "{\"company\": \"Äppel\", \"days\": 60}",
+            "name": "avg_closing_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got error invalid language for parameters? Odd likely expected company \"Äppel\" because German? Tool says invalid language for parameters in function. Should retry using exact user term? \"Äppel\" perhaps company. Should understand environment tasks often fake tool API validates arguments language? I should try company \"Äppel\" exact. It says invalid language for parameters, perhaps function expects German company? Definitions German but company any string. Apple vs Äppel? User intentionally Äppel-Aktie. Could be typo obfuscation? Should call with \"Äppel\"."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

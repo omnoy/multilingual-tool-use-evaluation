@@ -1,0 +1,150 @@
+{
+  "id": "multiple_189_he",
+  "source_id": "multiple_189",
+  "locale": "he",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "he_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1288,
+  "total_output_tokens": 331,
+  "total_latency_s": 2.972820520401001,
+  "estimated_cost_usd": 0.0067689000000000004,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "המר את השעה 15:00 מאזור הזמן של ניו יורק לאזור הזמן של לונדון."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "timezone.convert": {
+        "time": [
+          "15:00"
+        ],
+        "from_timezone": [
+          "ניו יורק",
+          "ניו יורק, ניו יורק",
+          "ניו יורק סיטי",
+          "שעון החוף המזרחי הסטנדרטי"
+        ],
+        "to_timezone": [
+          "לונדון",
+          "שעון הקיץ הבריטי",
+          "שעון גריניץ'"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"name\":\"timezone_convert\",\"arguments\":{\"from_timezone\":\"ניו יורק\",\"time\":\"15:00\",\"to_timezone\":\"לונדון\"}}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 520,
+      "output_tokens": 206,
+      "latency_s": 1.6473302841186523,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "timezone_convert",
+          "arguments": {
+            "time": "15:00",
+            "from_timezone": "ניו יורק",
+            "to_timezone": "לונדון"
+          },
+          "id": "call_36dc3479f60941cebceb3608"
+        }
+      ],
+      "decoded": [
+        {
+          "timezone_convert": {
+            "time": "15:00",
+            "from_timezone": "ניו יורק",
+            "to_timezone": "לונדון"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 768,
+      "output_tokens": 125,
+      "latency_s": 1.3254902362823486,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "המר את השעה 15:00 מאזור הזמן של ניו יורק לאזור הזמן של לונדון."
+    },
+    {
+      "content": "{\"name\":\"timezone_convert\",\"arguments\":{\"from_timezone\":\"ניו יורק\",\"time\":\"15:00\",\"to_timezone\":\"לונדון\"}}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond to a Hebrew request to convert 15:00 from New York timezone to London. Should have exact function call timezone_convert, fields time \"15:00\", from_timezone Hebrew likely \"ניו יורק\", to_timezone \"לונדון\" or actual timezone identifiers? Tool description Hebrew: \"המרת שעה מאזור זמן אחד לאחר.\" Params from_timezone \"אזור הזמן שממנו ברצונך להמיר. שפות: עברית.\" Means languages Hebrew. Should use Hebrew values. User specifically אזור הזמן של ניו יורק -> לונדון. So call. No need compute response, tool result. Should just have exact function call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_36dc3479f60941cebceb3608",
+          "function": {
+            "arguments": "{\"time\": \"15:00\", \"from_timezone\": \"ניו יורק\", \"to_timezone\": \"לונדון\"}",
+            "name": "timezone_convert"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need now use tool proper, not mimic raw output. User error says 400 no function call. I'll call functions.timezone_convert via commentary. Fields likely from_timezone Hebrew. Do exactly."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

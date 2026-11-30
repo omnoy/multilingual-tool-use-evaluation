@@ -1,0 +1,178 @@
+{
+  "id": "multiple_75_zh",
+  "source_id": "multiple_75",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1051,
+  "total_output_tokens": 290,
+  "total_latency_s": 4.058253526687622,
+  "estimated_cost_usd": 0.0057523,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "目前客厅最流行用什么颜色的油漆？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "paint_color.trends": {
+        "room": [
+          "客厅"
+        ],
+        "period": [
+          "",
+          "Daily"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "paint_color_trends",
+          "arguments": {
+            "room": "living room"
+          },
+          "id": "call_6e9625b7c45441c48d26efe8"
+        }
+      ],
+      "decoded": [
+        {
+          "paint_color_trends": {
+            "room": "living room"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'paint_color_trends'. Please review the function parameters and try again.",
+      "input_tokens": 427,
+      "output_tokens": 136,
+      "latency_s": 1.5977811813354492,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "room",
+            "value": "living room",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "paint_color_trends",
+          "arguments": {
+            "room": "客厅"
+          },
+          "id": "call_6edb8586c63848c0ae6fa3a4"
+        }
+      ],
+      "decoded": [
+        {
+          "paint_color_trends": {
+            "room": "客厅"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 624,
+      "output_tokens": 154,
+      "latency_s": 2.460472345352173,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "目前客厅最流行用什么颜色的油漆？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6e9625b7c45441c48d26efe8",
+          "function": {
+            "arguments": "{\"room\": \"living room\"}",
+            "name": "paint_color_trends"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户用中文问：目前客厅最流行用什么颜色的油漆？需要调用工具 paint_color_trends。参数 room 应该是客厅，英文 living room 可能更合适。period 默认 Daily，但“目前”可以用默认，或 Monthly？工具定义 period 默认 Daily。用户没有指定时间段，使用默认值可不传 period。需要正确函数调用，room: \"living room\"。之后根据返回用中文回复。现在调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'paint_color_trends'. Please review the function parameters and try again.",
+      "tool_call_id": "call_6e9625b7c45441c48d26efe8"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6edb8586c63848c0ae6fa3a4",
+          "function": {
+            "arguments": "{\"room\": \"客厅\"}",
+            "name": "paint_color_trends"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 invalid language for parameters，奇怪我用了英文 living room。可能要求参数用中文？错误说 invalid language for parameters，请检查参数重试。或许 room 需要 \"客厅\"？但通常工具可能检测所有参数应为中文？用户中文，工具可能期待中文枚举？room 是 string。用 room:\"客厅\" 试试。period 默认 Daily 也许枚举英文导致？我只传 room。如果 room living room 被认为语言不对，可能该工具期望中文输入。重试 room 客厅。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

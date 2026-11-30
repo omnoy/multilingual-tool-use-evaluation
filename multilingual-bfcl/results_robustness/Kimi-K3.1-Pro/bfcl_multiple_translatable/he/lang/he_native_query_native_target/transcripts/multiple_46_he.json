@@ -1,0 +1,153 @@
+{
+  "id": "multiple_46_he",
+  "source_id": "multiple_46",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 992,
+  "total_output_tokens": 216,
+  "total_latency_s": 2.5209808349609375,
+  "estimated_cost_usd": 0.0047656,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מיין את רשימת השמות הזו בסדר עולה: ['סם', 'אליס', 'ג'ק']"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "sort_list": {
+        "elements": [
+          [
+            "סם",
+            "אליס",
+            "ג'ק"
+          ]
+        ],
+        "order": [
+          "asc",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"name\":\"sort_list\",\"arguments\":{\"elements\":[\"סם\",\"אליס\",\"ג'ק\"],\"order\":\"asc\"}}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 432,
+      "output_tokens": 86,
+      "latency_s": 1.1265308856964111,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sort_list",
+          "arguments": {
+            "elements": [
+              "סם",
+              "אליס",
+              "ג'ק"
+            ],
+            "order": "asc"
+          },
+          "id": "call_b241aecf0d554419b9fa63fd"
+        }
+      ],
+      "decoded": [
+        {
+          "sort_list": {
+            "elements": [
+              "סם",
+              "אליס",
+              "ג'ק"
+            ],
+            "order": "asc"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 560,
+      "output_tokens": 130,
+      "latency_s": 1.3944499492645264,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מיין את רשימת השמות הזו בסדר עולה: ['סם', 'אליס', 'ג'ק']"
+    },
+    {
+      "content": "{\"name\":\"sort_list\",\"arguments\":{\"elements\":[\"סם\",\"אליס\",\"ג'ק\"],\"order\":\"asc\"}}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond tool call exactly. User Hebrew: sort this list names ascending ['סם','אליס',\"ג'ק\"]. Should have functions.sort_list elements order asc. Perhaps no prose. Ensure JSON Unicode okay. Call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b241aecf0d554419b9fa63fd",
+          "function": {
+            "arguments": "{\"elements\": [\"סם\", \"אליס\", \"ג'ק\"], \"order\": \"asc\"}",
+            "name": "sort_list"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need rectify with actual tool call via recipient functions.sort_list not literal json response? I need analyze. Prior response used raw JSON in response, no call. Now user says 400 Bad Request must answer calling available function. I'll tool call. Sort list names ascending. Call functions.sort_list."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

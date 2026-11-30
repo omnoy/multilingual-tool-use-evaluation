@@ -1,0 +1,153 @@
+{
+  "id": "multiple_131_tr",
+  "source_id": "multiple_131",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1318,
+  "total_output_tokens": 376,
+  "total_latency_s": 3.2399353981018066,
+  "estimated_cost_usd": 0.0073554,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "S&P 500 ve Dav Cons'un son 5 gündeki piyasa performansını bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "market_performance.get_data": {
+        "indexes": [
+          [
+            "S&P 500",
+            "Dow Jones"
+          ]
+        ],
+        "days": [
+          5
+        ],
+        "detailed": [
+          "",
+          false
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"indexes\":[\"S&P 500\",\"Dow Jones\"],\"days\":5}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 521,
+      "output_tokens": 234,
+      "latency_s": 1.8271708488464355,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "market_performance_get_data",
+          "arguments": {
+            "indexes": [
+              "S&P 500",
+              "Dow Jones"
+            ],
+            "days": 5
+          },
+          "id": "call_f34fa956a0684763941b54d4"
+        }
+      ],
+      "decoded": [
+        {
+          "market_performance_get_data": {
+            "indexes": [
+              "S&P 500",
+              "Dow Jones"
+            ],
+            "days": 5
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 797,
+      "output_tokens": 142,
+      "latency_s": 1.412764549255371,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "S&P 500 ve Dav Cons'un son 5 gündeki piyasa performansını bul."
+    },
+    {
+      "content": "{\"indexes\":[\"S&P 500\",\"Dow Jones\"],\"days\":5}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "User wrote in Turkish: \"S&P 500 ve Dav Cons'un son 5 gündeki piyasa performansını bul.\" Translation: \"Find the market performance of S&P 500 and Dav Cons over the last 5 days.\" Likely \"Dav Cons\" refers to Dow Jones? \"Dav Cons\" perhaps misspelling of \"Dow Jones\". Tool market_performance_get_data expects indexes array strings and days integer detailed optional. Should have call exactly specified. Should decide index names. \"S&P 500\" and \"Dav Cons\". Could be \"Dow Jones\" misheard/typo. Should use indexes [\"S&P 500\",\"Dow Jones\"] days 5. Could use \"Dav Cons\" literal? Should infer. User says \"Dav Cons\" perhaps \"Dow Jones\" (Turkish pronunciation \"Dav Cons\"). Yes Dow Jones pronounced \"Dav Cons\" perhaps. Should call tool. No need respond in text? I need respond with function call exactly. I'll do."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f34fa956a0684763941b54d4",
+          "function": {
+            "arguments": "{\"indexes\": [\"S&P 500\", \"Dow Jones\"], \"days\": 5}",
+            "name": "market_performance_get_data"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I attempted response raw JSON not actual tool? I need now must call available functions via proper tool call. Should understand user says system-like error \"400 Bad Request: no function call was made. You must answer by calling one of the available functions.\" I need invoke market_performance_get_data. Use recipient functions.market_performance_get_data. I can do."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

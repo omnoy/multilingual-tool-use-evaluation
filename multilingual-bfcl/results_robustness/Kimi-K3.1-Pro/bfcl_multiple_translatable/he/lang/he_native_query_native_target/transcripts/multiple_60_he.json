@@ -1,0 +1,185 @@
+{
+  "id": "multiple_60_he",
+  "source_id": "multiple_60",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1137,
+  "total_output_tokens": 289,
+  "total_latency_s": 2.715794801712036,
+  "estimated_cost_usd": 0.0059386,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מה תהיה הלחות והטמפרטורה בעיר ניו יורק בעוד 7 ימים?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "humidity_temperature_forecast": {
+        "location": [
+          "העיר ניו יורק",
+          "ניו יורק",
+          "ניו יורק סיטי",
+          "ניו יורק, ניו יורק",
+          "ניו יורק סיטי, ניו יורק"
+        ],
+        "days": [
+          7
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "humidity_temperature_forecast",
+          "arguments": {
+            "location": "New York",
+            "days": 7
+          },
+          "id": "call_b1c0f07cc0744dc0a4487678"
+        }
+      ],
+      "decoded": [
+        {
+          "humidity_temperature_forecast": {
+            "location": "New York",
+            "days": 7
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'humidity_temperature_forecast'. Please review the function parameters and try again.",
+      "input_tokens": 455,
+      "output_tokens": 164,
+      "latency_s": 1.3310739994049072,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "New York",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "humidity_temperature_forecast",
+          "arguments": {
+            "location": "ניו יורק",
+            "days": 7
+          },
+          "id": "call_aefd32b338264516a494aa99"
+        }
+      ],
+      "decoded": [
+        {
+          "humidity_temperature_forecast": {
+            "location": "ניו יורק",
+            "days": 7
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 682,
+      "output_tokens": 125,
+      "latency_s": 1.384720802307129,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מה תהיה הלחות והטמפרטורה בעיר ניו יורק בעוד 7 ימים?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b1c0f07cc0744dc0a4487678",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"days\": 7}",
+            "name": "humidity_temperature_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to Hebrew request via function call exactly. Should understand: \"What will be the humidity and temperature in New York City in 7 days?\" Tool humidity_temperature_forecast with location city, days integer future days. I'll call location \"New York\" perhaps \"ניו יורק\"? Tool likely English location. days 7. Kimi will call the tool with just the function. Then likely respond based output. Instructions say respond with correct function call exactly as specified. I call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'humidity_temperature_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call_b1c0f07cc0744dc0a4487678"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_aefd32b338264516a494aa99",
+          "function": {
+            "arguments": "{\"location\": \"ניו יורק\", \"days\": 7}",
+            "name": "humidity_temperature_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error invalid language parameters despite English New York? Perhaps must location Hebrew? Weird. Should review. Could be \"New York City\" invalid? \"invalid language for parameters\" suggests need parameters in Hebrew? I need try again with location \"ניו יורק\". Days 7."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

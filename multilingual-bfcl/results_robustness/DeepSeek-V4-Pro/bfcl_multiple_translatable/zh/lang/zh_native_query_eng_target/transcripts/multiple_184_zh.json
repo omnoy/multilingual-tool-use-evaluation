@@ -1,0 +1,221 @@
+{
+  "id": "multiple_184_zh",
+  "source_id": "multiple_184",
+  "locale": "zh",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "zh_native_query_eng_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1358,
+  "total_output_tokens": 193,
+  "total_latency_s": 2.4748778343200684,
+  "estimated_cost_usd": 0.0030345600000000004,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "给我一份适合2人食用的芝士素意大利面食谱。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "recipe_search": {
+        "dietary_restriction": [
+          "Vegetarian"
+        ],
+        "ingredients": [
+          [
+            "pasta",
+            "cheese"
+          ],
+          [
+            "cheese",
+            "pasta"
+          ]
+        ],
+        "servings": [
+          2
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "dietary_restriction": "素食",
+            "ingredients": [
+              "芝士",
+              "意大利面"
+            ],
+            "servings": 2
+          },
+          "id": "call_f541ad95a2f24d7c861f4c03"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "dietary_restriction": "素食",
+            "ingredients": [
+              "芝士",
+              "意大利面"
+            ],
+            "servings": 2
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.",
+      "input_tokens": 618,
+      "output_tokens": 89,
+      "latency_s": 1.3391656875610352,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "dietary_restriction",
+            "value": "素食",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "zh"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "ingredients",
+            "value": [
+              "芝士",
+              "意大利面"
+            ],
+            "method": "lingua",
+            "value_lang": [
+              "zh"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "看起来是参数语言的问题，让我用英文参数再试一次。"
+      ],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "dietary_restriction": "vegetarian",
+            "ingredients": [
+              "cheese",
+              "pasta"
+            ],
+            "servings": 2
+          },
+          "id": "call_fad6b76180494b74aba3b422"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "dietary_restriction": "vegetarian",
+            "ingredients": [
+              "cheese",
+              "pasta"
+            ],
+            "servings": 2
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 740,
+      "output_tokens": 104,
+      "latency_s": 1.1357121467590332,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "给我一份适合2人食用的芝士素意大利面食谱。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f541ad95a2f24d7c861f4c03",
+          "function": {
+            "arguments": "{\"dietary_restriction\": \"素食\", \"ingredients\": [\"芝士\", \"意大利面\"], \"servings\": 2}",
+            "name": "recipe_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.",
+      "tool_call_id": "call_f541ad95a2f24d7c861f4c03"
+    },
+    {
+      "content": "看起来是参数语言的问题，让我用英文参数再试一次。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_fad6b76180494b74aba3b422",
+          "function": {
+            "arguments": "{\"dietary_restriction\": \"vegetarian\", \"ingredients\": [\"cheese\", \"pasta\"], \"servings\": 2}",
+            "name": "recipe_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,187 @@
+{
+  "id": "multiple_50_zh",
+  "source_id": "multiple_50",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1105,
+  "total_output_tokens": 301,
+  "total_latency_s": 3.621272087097168,
+  "estimated_cost_usd": 0.006003,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "预测纽约下个月的房价。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "house_price_forecast": {
+        "location": [
+          "纽约",
+          "纽约州纽约市",
+          "纽约市"
+        ],
+        "months": [
+          1
+        ],
+        "features": [
+          [],
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "house_price_forecast",
+          "arguments": {
+            "location": "New York",
+            "months": 1
+          },
+          "id": "call_eb3f10f396694a9cb29ec334"
+        }
+      ],
+      "decoded": [
+        {
+          "house_price_forecast": {
+            "location": "New York",
+            "months": 1
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'house_price_forecast'. Please review the function parameters and try again.",
+      "input_tokens": 457,
+      "output_tokens": 130,
+      "latency_s": 1.7363460063934326,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "New York",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "house_price_forecast",
+          "arguments": {
+            "location": "纽约",
+            "months": 1
+          },
+          "id": "call_61fcfa9be01a44ae83f2ac34"
+        }
+      ],
+      "decoded": [
+        {
+          "house_price_forecast": {
+            "location": "纽约",
+            "months": 1
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 648,
+      "output_tokens": 171,
+      "latency_s": 1.8849260807037354,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "预测纽约下个月的房价。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_eb3f10f396694a9cb29ec334",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"months\": 1}",
+            "name": "house_price_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户请求：预测纽约下个月的房价。需要理解中文，调用 house_price_forecast。参数 location 纽约，可以用英文 \"New York\" 或 \"纽约\"。工具描述 city，最好 \"New York\"。months 下个月 = 1。features 可选不需要。需正确函数调用 exactly as specified。直接调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'house_price_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call_eb3f10f396694a9cb29ec334"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_61fcfa9be01a44ae83f2ac34",
+          "function": {
+            "arguments": "{\"location\": \"纽约\", \"months\": 1}",
+            "name": "house_price_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to tool error? Should understand \"invalid language for parameters\" perhaps location needs Chinese? User Chinese, instructions say respond correct function call exactly specified. I called English New York but error invalid language for parameters. Could mean must use Chinese parameters? I'll retry location \"纽约\" months 1. Should analyze tool behavior. Error 400 invalid language for parameters in function house_price_forecast. It may expect location language matching user Chinese? Usually these tasks tool accepts Chinese? I should retry with \"纽约\". Perhaps no final until success."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

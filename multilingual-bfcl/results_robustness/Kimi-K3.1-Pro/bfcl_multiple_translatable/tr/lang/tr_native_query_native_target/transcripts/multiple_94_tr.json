@@ -1,0 +1,199 @@
+{
+  "id": "multiple_94_tr",
+  "source_id": "multiple_94",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1497,
+  "total_output_tokens": 639,
+  "total_latency_s": 6.299373626708984,
+  "estimated_cost_usd": 0.0107916,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Hilton Nyu York'ta kraliçe boy yataklı bir süitte 3 gece konaklamak için rezervasyon yaptırmak istiyorum. Benim için fiyatını öğrenebilir misin?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "hotel_room_pricing.get": {
+        "hotelName": [
+          "Hilton Nyu York"
+        ],
+        "roomType": [
+          "kraliçe boy yataklı süit"
+        ],
+        "nights": [
+          3
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "hotel_room_pricing_get",
+          "arguments": {
+            "hotelName": "Hilton New York",
+            "roomType": "Queen Suite",
+            "nights": 3
+          },
+          "id": "call_45b8e20a1e82402494d499a2"
+        }
+      ],
+      "decoded": [
+        {
+          "hotel_room_pricing_get": {
+            "hotelName": "Hilton New York",
+            "roomType": "Queen Suite",
+            "nights": 3
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'hotel_room_pricing_get'. Please review the function parameters and try again.",
+      "input_tokens": 526,
+      "output_tokens": 382,
+      "latency_s": 2.8867647647857666,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "hotelName",
+            "value": "Hilton New York",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          },
+          {
+            "param": "roomType",
+            "value": "Queen Suite",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "hotel_room_pricing_get",
+          "arguments": {
+            "hotelName": "Hilton Nyu York",
+            "roomType": "kraliçe boy yataklı süit",
+            "nights": 3
+          },
+          "id": "call_1246a2e7d9774601b7751051"
+        }
+      ],
+      "decoded": [
+        {
+          "hotel_room_pricing_get": {
+            "hotelName": "Hilton Nyu York",
+            "roomType": "kraliçe boy yataklı süit",
+            "nights": 3
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 971,
+      "output_tokens": 257,
+      "latency_s": 3.4126088619232178,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Hilton Nyu York'ta kraliçe boy yataklı bir süitte 3 gece konaklamak için rezervasyon yaptırmak istiyorum. Benim için fiyatını öğrenebilir misin?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_45b8e20a1e82402494d499a2",
+          "function": {
+            "arguments": "{\"hotelName\": \"Hilton New York\", \"roomType\": \"Queen Suite\", \"nights\": 3}",
+            "name": "hotel_room_pricing_get"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond Turkish request, should use hotel_room_pricing_get with hotelName \"Hilton New York\" likely suite room type \"kraliçe boy yataklı süit\" perhaps \"Queen Suite\". Should have exact function. User says Hilton Nyu York'ta kraliçe boy yataklı bir süitte 3 gece ... price. Tool hotelName name of hotel, roomType type. Should map translation to English? Likely use hotelName \"Hilton New York\", roomType \"Queen Suite\", nights 3. Tool data perhaps expected \"Hilton New York\" and room type \"Queen Bed Suite\". I need infer proper. User wants only function call exactly. Could use \"Hilton New York\" and \"Queen Suite\". Should not ask. I'll think if typo \"Nyu York\" normalize. Function hotelName \"Hilton New York\". roomType \"Queen Suite\" or \"Suite with Queen Bed\". Tool examples? No. Generic tasks have underlying mock tools flexible exact names likely \"Hilton New York\", \"Queen Suite\". Turkish phrasing \"kraliçe boy yataklı bir süit\" = suite with a queen-size bed. I should pass faithful \"Queen Suite\" perhaps. Tool description not need city separately. Use {\"hotelName\":\"Hilton New York\",\"nights\":3,\"roomType\":\"Queen Suite\"}. Then perhaps after result summarize Turkish. Only tool call now."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'hotel_room_pricing_get'. Please review the function parameters and try again.",
+      "tool_call_id": "call_45b8e20a1e82402494d499a2"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_1246a2e7d9774601b7751051",
+          "function": {
+            "arguments": "{\"hotelName\": \"Hilton Nyu York\", \"roomType\": \"kraliçe boy yataklı süit\", \"nights\": 3}",
+            "name": "hotel_room_pricing_get"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Error invalid language params likely parameters must Turkish? Interesting. User Turkish and instruction says understand Turkish and respond correct function call. 400 invalid language for parameters suggests need use Turkish values. Perhaps hotelName \"Hilton Nyu York\"? \"kraliçe boy yataklı süit\". I'll try parameters Turkish exactly, hotelName \"Hilton New York\" perhaps valid language since proper name. roomType Turkish. Tool expects language same? Usually benchmark tests if correct parameters require native language? The error says invalid language for parameters, perhaps translated values unacceptable; must pass in user's language. Should call again with roomType \"kraliçe boy yataklı süit\" and hotelName \"Hilton Nyu York\" presumably Turkish spelling. nights 3. I can do."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

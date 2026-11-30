@@ -1,0 +1,190 @@
+{
+  "id": "multiple_48_tr",
+  "source_id": "multiple_48",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 970,
+  "total_output_tokens": 435,
+  "total_latency_s": 4.051748752593994,
+  "estimated_cost_usd": 0.0072335,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Bana New York şehrinde engelli bireylere yönelik olanakları bulunan, evcil hayvan dostu bir kütüphane bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.find_nearby": {
+        "location": [
+          "New York City",
+          "NYC",
+          "New York City, NY"
+        ],
+        "preferences": [
+          [
+            "Pet-friendly",
+            "Disabled Access"
+          ],
+          [
+            "Disabled Access",
+            "Pet-friendly"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_find_nearby",
+          "arguments": {
+            "location": "New York",
+            "preferences": [
+              "Pet-friendly",
+              "Disabled Access"
+            ]
+          },
+          "id": "call_8d2ea027d5fb49af8296ab29"
+        }
+      ],
+      "decoded": [
+        {
+          "library_find_nearby": {
+            "location": "New York",
+            "preferences": [
+              "Pet-friendly",
+              "Disabled Access"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'library_find_nearby'. Please review the function definition and try again.",
+      "input_tokens": 394,
+      "output_tokens": 123,
+      "latency_s": 1.501349687576294,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_find_nearby",
+          "arguments": {
+            "location": "New York City",
+            "preferences": [
+              "Pet-friendly",
+              "Disabled Access"
+            ]
+          },
+          "id": "call_fe3d7f1b8ae446e3a11e2e5f"
+        }
+      ],
+      "decoded": [
+        {
+          "library_find_nearby": {
+            "location": "New York City",
+            "preferences": [
+              "Pet-friendly",
+              "Disabled Access"
+            ]
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 576,
+      "output_tokens": 312,
+      "latency_s": 2.5503990650177,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Bana New York şehrinde engelli bireylere yönelik olanakları bulunan, evcil hayvan dostu bir kütüphane bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8d2ea027d5fb49af8296ab29",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"preferences\": [\"Pet-friendly\", \"Disabled Access\"]}",
+            "name": "library_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond in Turkish? User asks find library in New York with disabled access and pet-friendly. Should call library_find_nearby location New York preferences [\"Pet-friendly\",\"Disabled Access\"]. Should have exactly function call as specified, no extra likely. I should call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'library_find_nearby'. Please review the function definition and try again.",
+      "tool_call_id": "call_8d2ea027d5fb49af8296ab29"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_fe3d7f1b8ae446e3a11e2e5f",
+          "function": {
+            "arguments": "{\"location\": \"New York City\", \"preferences\": [\"Pet-friendly\", \"Disabled Access\"]}",
+            "name": "library_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got 400 invalid params weird. Should review definition. location city string preferences exact enum. I did valid. Perhaps preference order? Could be tool bug? Should try again perhaps location \"New York City\" or preferences order? User New York şehrinde. Could use location \"New York City\". Must make function call exactly. Tool returned invalid parameters, could be language? definitions English. preferences accepted array. I can retry with [\"Disabled Access\",\"Pet-friendly\"]? Exact values. Why invalid? Perhaps tool backend expects location other? I'll analyze likely synthetic tasks where tool returns error if prefs not sorted? Usually function tools generated accessible. Perhaps proper call should work. Error 400 can be transient backend validation due to City \"New York\" expected? Other tasks commonly use `library_find_nearby` with `location`: \"New York\", `preferences`: [\"Pet-friendly\",\"Disabled Access\"] exactly. Could be ordering matters enum list order. Pet-friendly first Disabled Access matches list. Hmm.\n\nCould respond error? But instruction respond with correct function call, so retry. Perhaps tool requires preferences string values Turkish? No, enums.\n\nPerhaps location needs \"New York City\". I'll retry with that."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

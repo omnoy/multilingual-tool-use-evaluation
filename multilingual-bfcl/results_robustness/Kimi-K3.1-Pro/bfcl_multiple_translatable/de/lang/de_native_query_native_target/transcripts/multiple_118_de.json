@@ -1,0 +1,144 @@
+{
+  "id": "multiple_118_de",
+  "source_id": "multiple_118",
+  "locale": "de",
+  "localization_level": "native_query_native_target",
+  "benchmark": "de_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1288,
+  "total_output_tokens": 191,
+  "total_latency_s": 2.9067885875701904,
+  "estimated_cost_usd": 0.0051589,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Finde in der IMDB-Datenbank alle Filme aus dem Jahr 2010, in denen Leonardo DiCaprio mitspielt."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "imdb.find_movies_by_actor": {
+        "actor_name": [
+          "Leonardo DiCaprio"
+        ],
+        "year": [
+          2010
+        ],
+        "category": [
+          "",
+          "alle"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"actor_name\":\"Leonardo DiCaprio\",\"year\":2010}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 577,
+      "output_tokens": 92,
+      "latency_s": 1.8563120365142822,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "imdb_find_movies_by_actor",
+          "arguments": {
+            "actor_name": "Leonardo DiCaprio",
+            "year": 2010
+          },
+          "id": "call_d73fcb867efd45c5a2972fa1"
+        }
+      ],
+      "decoded": [
+        {
+          "imdb_find_movies_by_actor": {
+            "actor_name": "Leonardo DiCaprio",
+            "year": 2010
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 711,
+      "output_tokens": 99,
+      "latency_s": 1.0504765510559082,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Finde in der IMDB-Datenbank alle Filme aus dem Jahr 2010, in denen Leonardo DiCaprio mitspielt."
+    },
+    {
+      "content": "{\"actor_name\":\"Leonardo DiCaprio\",\"year\":2010}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond via function exactly. User German: Find in IMDB all movies from 2010 in which Leonardo DiCaprio plays. Tool imdb_find_movies_by_actor actor_name required year category optional. Call {\"actor_name\":\"Leonardo DiCaprio\",\"year\":2010}. Should have no extra."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d73fcb867efd45c5a2972fa1",
+          "function": {
+            "arguments": "{\"actor_name\": \"Leonardo DiCaprio\", \"year\": 2010}",
+            "name": "imdb_find_movies_by_actor"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need now actually call the tool via recipient. Prior response raw JSON caused error. Should invoke functions.imdb_find_movies_by_actor commentary."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

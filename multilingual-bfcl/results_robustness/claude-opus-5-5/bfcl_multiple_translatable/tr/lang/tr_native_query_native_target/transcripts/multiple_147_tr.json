@@ -1,0 +1,604 @@
+{
+  "id": "multiple_147_tr",
+  "source_id": "multiple_147",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "claude-opus-5-5",
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 9994,
+  "total_output_tokens": 1390,
+  "total_latency_s": 14.312618970870972,
+  "estimated_cost_usd": 0.067776,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Otoyolları ve ücretli yolları kullanmadan Nyu York'tan Los Encılıs'a yol tarifi ver."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "map_service.get_directions": {
+        "start": [
+          "Nyu York",
+          "Nyu York, En Vay",
+          "En Vay Si"
+        ],
+        "end": [
+          "Los Encılıs",
+          "El Ey"
+        ],
+        "avoid": [
+          [
+            "highways",
+            "tolls"
+          ],
+          [
+            "tolls",
+            "highways"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "map_service_get_directions",
+          "arguments": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "id": "toolu_01Gnd3MevU5FCViQfpp5FkAH"
+        }
+      ],
+      "decoded": [
+        {
+          "map_service_get_directions": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'map_service_get_directions'. Please review the function parameters and try again.",
+      "input_tokens": 927,
+      "output_tokens": 111,
+      "latency_s": 1.3084979057312012,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "start",
+            "value": "New York",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          },
+          {
+            "param": "end",
+            "value": "Los Angeles",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "map_service_get_directions",
+          "arguments": {
+            "start": "New York, NY, USA",
+            "end": "Los Angeles, CA, USA",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "id": "toolu_01Rptn7tvDJqLvMABeMw8Z7b"
+        }
+      ],
+      "decoded": [
+        {
+          "map_service_get_directions": {
+            "start": "New York, NY, USA",
+            "end": "Los Angeles, CA, USA",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'map_service_get_directions'. Please review the function parameters and try again.",
+      "input_tokens": 1085,
+      "output_tokens": 222,
+      "latency_s": 2.1100733280181885,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "start",
+            "value": "New York, NY, USA",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          },
+          {
+            "param": "end",
+            "value": "Los Angeles, CA, USA",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "New York'tan Los Angeles'a yol tarifini alamadım. Harita servisi iki denemede de aynı hatayı verdi: \"400 Bad Request – parametrelerde geçersiz dil\".\n\nÖnce şehirleri \"New York\" ve \"Los Angeles\" olarak, sonra \"New York, NY, USA\" ve \"Los Angeles, CA, USA\" olarak gönderdim. İki denemede de otoyolları ve ücretli yolları hariç tuttum. Hata, servisin şehir adlarını ya da kaçınılacak yol seçeneklerini kabul etmemesinden kaynaklanıyor olabilir ama nedenini kesin olarak bilmiyorum.\n\nHatayı tekrar etmemek için aynı isteği yeniden göndermedim. Şunlardan birini yapabiliriz:\n- **Kısıtları kaldırmak:** Otoyol ve ücretli yol kısıtları olmadan denersek sorunun bu seçeneklerden gelip gelmediğini görürüz.\n- **Daha sonra denemek:** Sorun servisten kaynaklanıyorsa biraz bekleyip yeniden deneyebiliriz.\n\nBu arada başka bir harita uygulaması da kullanabilirsiniz. Google Maps'te rota seçeneklerinden \"Otoyollardan kaçın\" ve \"Ücretli yollardan kaçın\" ayarlarını açmanız yeterli. Bu rota otoyollu rotaya göre çok daha uzun sürer. Yolculuk birkaç gün fazla tutabilir."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1354,
+      "output_tokens": 594,
+      "latency_s": 5.923677682876587,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "map_service_get_directions",
+          "arguments": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "id": "toolu_01GxPzyVhyBvxL41xWDi4VV7"
+        }
+      ],
+      "decoded": [
+        {
+          "map_service_get_directions": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'map_service_get_directions'. Please review the function parameters and try again.",
+      "input_tokens": 1980,
+      "output_tokens": 177,
+      "latency_s": 1.8558061122894287,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "start",
+            "value": "New York",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          },
+          {
+            "param": "end",
+            "value": "Los Angeles",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 5,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "map_service_get_directions",
+          "arguments": {
+            "start": "New York, ABD",
+            "end": "Los Angeles, ABD",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "id": "toolu_01A3UQ3CdPo23JXApwdF5fqt"
+        }
+      ],
+      "decoded": [
+        {
+          "map_service_get_directions": {
+            "start": "New York, ABD",
+            "end": "Los Angeles, ABD",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'map_service_get_directions'. Please review the function parameters and try again.",
+      "input_tokens": 2204,
+      "output_tokens": 193,
+      "latency_s": 2.0849649906158447,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "start",
+            "value": "New York, ABD",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          },
+          {
+            "param": "end",
+            "value": "Los Angeles, ABD",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 6,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "map_service_get_directions",
+          "arguments": {
+            "start": "New York",
+            "end": "Los Angeles"
+          },
+          "id": "toolu_016TPtDzdxzPnY9VVS54x8GA"
+        }
+      ],
+      "decoded": [
+        {
+          "map_service_get_directions": {
+            "start": "New York",
+            "end": "Los Angeles"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 2444,
+      "output_tokens": 93,
+      "latency_s": 1.0295989513397217,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "start",
+            "value": "New York",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          },
+          {
+            "param": "end",
+            "value": "Los Angeles",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Otoyolları ve ücretli yolları kullanmadan Nyu York'tan Los Encılıs'a yol tarifi ver."
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01Gnd3MevU5FCViQfpp5FkAH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "name": "map_service_get_directions",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'map_service_get_directions'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01Gnd3MevU5FCViQfpp5FkAH"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSwwYKEAgUGAI4AUIIdGhpbmtpbmcSDKxKLQprFOIkGF3E2hoMUIV2shtksbFWTaOBIjA8HLV0MEL8W8I/oCoffjNMy6flOE5Q/58Gr+GJiAwtUT/KOd9Mqya3kkkCMZIGO84q4AVQ4dw2BBcZDiF34osyDRu0gVEsT9R1c1Gh3spfmStAr5ydwlJe160nLj7KE4OXqYSBF7EatqfDwhmoIig3elgWQ6IgXahV2QQFUtkmZ8FJy/kIqZDaU4lq2E1hhcI01YWlGY0Mrucm/TbO/YmCQTkH4zFSO4wc3Fe2kx0GOBxJHVH9a8nqZU5EWMzOnLwbmvdrULu/Z0YmuGjLOjWnM0LkNeZbeFgp9TxACV2ihEOx3IQGRfz30ntVNIJpzroBIO32t0VVZHZ0HoY41UgVA3DKyVCobOzTqbeiuPyeyJSyTIx0cntv2vMPCyPplqLJdWOtKqmgI7xxJo/baor0Mx5r9vUv8x1crqolZ4PRKa2ZC+nGvybdM/aDyhDB2Ar7r78B9/iEeeaVxp+zl0erYLok+tFyl0AlNfWLslQxJP6AtQgTGK7K59vAnTMWGqmIy0sUmJkWKCnjDpK2z5+ExnGFtBXGM2khu2/BHW2yzMwuktPGp4R2qpUT7480VeNjxGl5wU5J3ctL334uE+qQf9eems1RWOcpheqQy8xLjrYUByaDYBPISyEx9LnF0TT4kots6J0IaBittznzcvpZvCdgOOyTchDgKw7famWetXvcVx7t5UtNVeQk3EIlVXBP7+0WMv3Qk8jIwYuNCmHs0IKrngL6/20952OcaZ3SB66fHRZD5AKzhkeOwKizpQYeiTtDUeeO7MqjaRCNqms/WRkkRSDvl5loEZ+RrgjeIjQno9cD7BWYfv0+VzbGYCVha91mYyZJaAybqg10TZurDgpWJqxSXhi4Xl/35vdjjV3xJBM8nVUTuFI8NVVzQB7/W4r5gaDKsWyIq1YCnYxBhMP4q+U8zJzUjDDAtesSkB31gN/Q6Lj1OAuU+/zvt7aY+McsmE7EeGlMF5Lm6ozqmABAOIaC97Td0/kG0ijNVgkyRz8CWaAiBQ5N/fgeLy6mYhVUrE+QuvPBBAG4PlIakMDWGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Rptn7tvDJqLvMABeMw8Z7b",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "start": "New York, NY, USA",
+            "end": "Los Angeles, CA, USA",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "name": "map_service_get_directions",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'map_service_get_directions'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01Rptn7tvDJqLvMABeMw8Z7b"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS8wUKEAgUGAI4AUIIdGhpbmtpbmcSDGM2OIIpOHARDejyLRoMLJvcYwSoJPwUjm2kIjAgdOnG2Hn0p68t9y/vJnsVeVMo6Gen6CtRBPXkMeN0/6lEj3MN3TAzjWu60J58PaAqkAVhJcDgL4aowloCWFIjLsB3q95b62nupeRvapEysFbscvXSQN4xUvwrmKbiwVb8+V3TPD6DYC/6M68zv+aIHKyoliM+wTO1Y7Y48xSyvypyqX3d5mRUpSexIp6dWZe6E4J17WA185xgY8Ptg81W4F78WjzfW904BfJg03oA+7gMAaogXR4BuNomsh/OMPbLpQybxNTPDLP0pkmaPYakv79KKsmQb5WWCBKDzqUiI7bxpTo2u3qERpT+kcoVz1JFJK5m25Z8eAwWFw21aWqfN5LmCS13vJ5BEWd96eszbNehJuB+y206LeSBh8bo1J9mLUHgGR0O0yrjzodHTWx0rWHw4bizvzY5X//PWO5jVRo9wtwBZ/80EE4B6rjrUySf8sas00PdziQbfYd3doBUs9A4tgVZiLK0nco7zbVtWbSN//MD7vkcX0d6shG0Nk9FuOxXA4Zx38RhnrDM/4EIoy+fyLvu4heRkyuFJvtT3ZO5Tqj9QzkvOhp1aY18U+pw3We5K6oQ8tmOgroN9g/1j1oygBanBxIEyLY8PqdcdGu92ttzijWU+vUE8weo3ZTOcep6XILLu4leDDouzwvtMHBaOj5y+gvVRbl7UmrArNV7AuXeW99b+qQqRdzjEDcmDwksFYQy8zEYn+1DxQ6JH+xBkZwReRyQezJ0HiUvF2/2DK3MzXPgAzigdNWJMZN3HXzqdXZB1tZWZ9D1KlljxdloIp+NTBx8onEgSzqgsBFDtOa5jwh1goSqKxrEcHIg1ujOhGGLTv3BAhUdLe6B6Y2xSvBPKqjx2JR6j6Gbiocbx341LpKEiKD4mwlVSKtDuqx5+XloFsmNrc6HDubZgE72J7j6sIWmnj6vnjoWCFm2lBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "New York'tan Los Angeles'a yol tarifini alamadım. Harita servisi iki denemede de aynı hatayı verdi: \"400 Bad Request – parametrelerde geçersiz dil\".\n\nÖnce şehirleri \"New York\" ve \"Los Angeles\" olarak, sonra \"New York, NY, USA\" ve \"Los Angeles, CA, USA\" olarak gönderdim. İki denemede de otoyolları ve ücretli yolları hariç tuttum. Hata, servisin şehir adlarını ya da kaçınılacak yol seçeneklerini kabul etmemesinden kaynaklanıyor olabilir ama nedenini kesin olarak bilmiyorum.\n\nHatayı tekrar etmemek için aynı isteği yeniden göndermedim. Şunlardan birini yapabiliriz:\n- **Kısıtları kaldırmak:** Otoyol ve ücretli yol kısıtları olmadan denersek sorunun bu seçeneklerden gelip gelmediğini görürüz.\n- **Daha sonra denemek:** Sorun servisten kaynaklanıyorsa biraz bekleyip yeniden deneyebiliriz.\n\nBu arada başka bir harita uygulaması da kullanabilirsiniz. Google Maps'te rota seçeneklerinden \"Otoyollardan kaçın\" ve \"Ücretli yollardan kaçın\" ayarlarını açmanız yeterli. Bu rota otoyollu rotaya göre çok daha uzun sürer. Yolculuk birkaç gün fazla tutabilir.",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS5AYKEAgUGAI4AUIIdGhpbmtpbmcSDKcdGV9u10KLUQjQFRoMhnRLHCQrgBaViVQQIjBs0gfxZaLcjEddnuC18h0Ze4IDsrDwEGwYMkZUA8mFMi0vbhiUlYOjypun9evmHW0qgQaStB+xfYEd+BGIp+Yj2KvVr19iiDBpW1KM4TIPiRZIl0sKXLugLxiYIpSwOhghIU5tgZUQfdvhcg2zRTMrqDdeOyz9DhNA0k7d1zZ/+QKDhh1xodpMGlU04YBZ9xwALrtwRbT9TyL6BlBHaRYqmVzAcVJDBiIqT7wlkUrjYamECnTDfGwzIpemwUNN8iJQ9E8r9tPOWDAr4lMc23GmdNDd/dxtZ3rzZT5heuYPMA3z9jaWlL1AU4k02ZGKn/UoyAxKppweExzEwj95c0PYen8rlToL311YulNtljf5KerYd3VUOlNqx2wrw5YyFQHtoI9Wywq4BV6nli1dyOoWyFSAjbnDTbgKgINi5zLxvZbuhLewbUKnhnyx7X4k9nF5z+9coWVfoDtE5ToxaPNvoqmLZjqMMl3QQk9Qfvyf5aTNNHlFuEttEkpWwCuF1AAJ/KXUuox1tVcAyjJEhpS7D8dx9fSwZlbhbz2EBnWeP5q3ti7mcLtz8FrmJTQKE9e0dxJBME+kFsX/RMNXN3MYsqpe2ztjEPwGvLfNlUVAUmcI/VxSi9C6riXPX0fg0EJ89RvpMfsS+SW3lgqPjM+w/AL1h8nZJpYFgvc4OqYojZcll/9sYL4qiAmoY9ZgysHKP+SjE09V1JdC8bAOLIfcnuqWyj1qUDlLxANgwXenmCtdyH3BrYShU774W4SLMULPSNsbCSV1tCxdJbKMNmTJlb5HvDrBmATJPJJl/WfcdcdEa3MDs2Ek9F/YHjklsux5pvV9jkMi/z1xaohB3JE76Z5KkoctvVB4i8mg4UW/eiysJzjmEsYoH2PsQNwJ7X3SlQ6IkzGqBHksaIYUw65bes5TAOekkRic4sPXKzo4Rbn1r26kw52dUZL4Qf1YQzeRTKBpuPC0xPUKgS6zhwKLn/zwPAMKY/KkSHYzjj0EJwYbMqMIS737Wjn7xVo7/GRlYsBW58yYZkKtbxVijwJ9/onxfL/dQruU0mVGZCnL3Th/Bi90w+nVZkCn9l9oWlK7a38KGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GxPzyVhyBvxL41xWDi4VV7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "name": "map_service_get_directions",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'map_service_get_directions'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01GxPzyVhyBvxL41xWDi4VV7"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSwgYKEAgUGAI4AUIIdGhpbmtpbmcSDGcbRSgF5yMecXJw3BoMlHkS1UyI88YHdyFeIjAnH3yPSynWjN2G1bvRGm1jpbEl5FIwlHRkN3BPeUPzW7opYM7X0wMimWx+32WuTekq3wUllpzjBiJ02Wsd+PMZ1p0bMEvVSZZjt9XqHIZSGR2V9kY+MihBJAWK6VWVg7cicV2Qys3bwp6Gfi7HtgWerz9VNyMgOZ8HXXSIh9zaQ6tJRpIgBuOCN0TI2nNX5aMy8oYhVhWK3Uj3vcA83uXg1ZNLf+SAcUdyk0xEwa+uizc6Si9zKA5mqg37carkYDp6TRroDV4UDIsR4HpI65L7Lm0jeNl5iSjdW069jjE72743Q7/TdjRlfkIItWx3DiqeLZFm2dmBg9LiWSJqP2CYyKnGYasJbJZeiORm3D4G2ztFGA2cxz15cG+9SdpihHeHhdZ9iCWyUYppIZY9CdImqJattAkiYB0JuyBRYOEPXESdVhFdWVDQycUALrnBIX7PerQfBBNVHP0EIuUTxIek4xYetOig0F6V672EefMfLm7vUp0yc75T+59s2dZQE04nFfm+MHisHMwjQmOWAMtbduHKBEHCiSpw/1k4xyiZoGgYe735RuW7Vhbih0zgHyO3i6R4YhLTpVKLX4eXPrSmy/Z0rh06jv1KCwuLiolNlI842zkpGvlvu9h528Vmu7BpTMmy72zukMZNK4R/2w/4AuVXbi3RWseSV1txKV3o1aURlCvV8WkhE4/jIcmOhThR4cXvoV+lQWn9qZS2Ted4j3L4gzpp68DdqxqVKY7Ei7tCn4jnZYJzqanGJjT99Wj1WF7A4Nz7fqJf1y9rLQZ6khIf8u1J1O7EpuVR6xElp1hRpZfdFynIIjbslQ1nuhcvBj32YNyrJrj+xMFjpar1Nw5e2JECyWIU/2FwcDfHJ0LuSwxYskM4YoubrRlApmgd5fe5xmvTCnkpnuO61J3u9pfNWdgq1p7TqlBtcfEa1tbVE0KTgTHAeaKPnEDaFOd8GOYeVPJyt51YgSRXiYGsBL1bsoa40asoTXwwbKKtUMFv/sVT5J1MsZlW7PqTq/xKXbSOoQYfdxpe2yhlEtkF+9sYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01A3UQ3CdPo23JXApwdF5fqt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "start": "New York, ABD",
+            "end": "Los Angeles, ABD",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "name": "map_service_get_directions",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'map_service_get_directions'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01A3UQ3CdPo23JXApwdF5fqt"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSvgUKEAgUGAI4AUIIdGhpbmtpbmcSDPuq4CplKFNTc4E5uBoMsqcyyfBAaXSjZGIqIjCWgNZUi3T76ZawexwIdi9ikW4E5lOXCQc1Efcq/Wl0xVHkoNiuoYa3rEI50SiwxVgq2wRU3yVTNjNO9HW+UZhgwbSzXdM5GfnU9PdQ930C8psgqEkNUmEOaLUWtHxZmlW25uc1fQYqUcixBJcbhq0qvPpAhnG913D/Ke+W+05qWtrJemXlKPUC+xb+/it6PbgorhXxyBLqJRh/Y1bbIawq/hGeTKXDwNYhdRJgEISjn3LH8MMpCJ4qe3eHLvY6MLreIMMiHG+bfMr5n97WTeIc//aNPHZv1kQms0YiaFX0MmTZ3kf/bajqStqHNMwAtQA9LCAlqFy3LfbwzufH+jfar4WfOHTDkyPhVNlLn1l7WkBSIWKoKee1u0ncQXQr33CEqM0+hh217jLpN2uR9JvXxMTdSlVaHeYbemUh+gFC33Tt2ZF6R43iWsYSka104Djhwh56UkZ2Lm5TwP9tXWI0yVBGqHQG8Y0nYkBTjh1r9o/xLhEQxUV+GU/KPCh80wWGJC9m3ZYS0GdE393aHtCJFLj2QxNrvr7kf+JsZ5CiyODvNRAgMBfXqYAh80kbVGB8qugfHMvlVoIo5cydEVaWr8AZqXBSIeMp7uiQ6LG9F5lN4pMJHgmfrZh2YV6MvEKzzEmjkZIM1J2mheepiH4NUIH7EuAAqiMaEOxtsDbSqojvsG1K7327XI3U6M8bU4Xnh/ChaDSVYzB9/aov4SXfM2rXsLMiSGSwqcPzudPrzhR9/RhvFv7Qw4Tuzp/OLTBNAEhzPJAcvL+PYRRufnCz556deYAM1GJHYHBUX0Kf9cEFru2KJeqv0sDOxU7XiV9t5Q3M7k5uQduGsxXW4OaqKnivKUiA2zY9swkZftkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016TPtDzdxzPnY9VVS54x8GA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "start": "New York",
+            "end": "Los Angeles"
+          },
+          "name": "map_service_get_directions",
+          "type": "tool_use"
+        }
+      ]
+    }
+  ],
+  "system_prompt": [
+    {
+      "type": "text",
+      "text": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    }
+  ]
+}

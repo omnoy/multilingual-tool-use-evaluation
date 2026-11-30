@@ -1,0 +1,214 @@
+{
+  "id": "multiple_71_tr",
+  "source_id": "multiple_71",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 3,
+  "num_clarifications": 1,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1935,
+  "total_output_tokens": 497,
+  "total_latency_s": 5.39258885383606,
+  "estimated_cost_usd": 0.010166,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "1954 yılında Amerika Birleşik Devletleri'nde kaç gazi vardı?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "get_population": {
+        "year": [
+          1954
+        ],
+        "category": [
+          "gaziler"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"name\": \"get_population\", \"arguments\": {\"category\": \"veterans\", \"year\": 1954}}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 399,
+      "output_tokens": 250,
+      "latency_s": 1.9730095863342285,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_population",
+          "arguments": {
+            "year": 1954,
+            "category": "veterans"
+          },
+          "id": "call_2ff91cb765e3416abed45fc7"
+        }
+      ],
+      "decoded": [
+        {
+          "get_population": {
+            "year": 1954,
+            "category": "veterans"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'get_population'. Please review the function parameters and try again.",
+      "input_tokens": 691,
+      "output_tokens": 95,
+      "latency_s": 1.2854468822479248,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "category",
+            "value": "veterans",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_population",
+          "arguments": {
+            "year": 1954,
+            "category": "gaziler"
+          },
+          "id": "call_4e39b233589f4a7995312886"
+        }
+      ],
+      "decoded": [
+        {
+          "get_population": {
+            "year": 1954,
+            "category": "gaziler"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 845,
+      "output_tokens": 152,
+      "latency_s": 2.1341323852539062,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "1954 yılında Amerika Birleşik Devletleri'nde kaç gazi vardı?"
+    },
+    {
+      "content": "{\"name\": \"get_population\", \"arguments\": {\"category\": \"veterans\", \"year\": 1954}}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond to Turkish request with correct function call exactly tool definitions. Should understand: \"1954 yılında Amerika Birleşik Devletleri'nde kaç gazi vardı?\" = How many veterans were there in US in 1954? Should choose get_population vs demographics vs bureau statistics category. Should infer data retrieval categories. Likely get_population(year 1954, category \"veterans\")? Should reason from tasks common API tools. Three tools: bureau_statistics statistical data specific year and statistical category, population population data category, demographics demographic data category. Veterans count likely population category \"veterans\" or \"Veterans\". I should call get_population category \"veterans\" year 1954. Should have exact specified no prose probably. Could be get_demographics(\"veterans\")? I'll inspect wording: get_population population data specific year and population category. Veterans is a population category. \"kaç gazi vardı\" how many veterans. likely population. Call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_2ff91cb765e3416abed45fc7",
+          "function": {
+            "arguments": "{\"year\": 1954, \"category\": \"veterans\"}",
+            "name": "get_population"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need actually call tool, previous output raw JSON not tool call. Now do function. I know likely get_population category veterans. Should call proper."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'get_population'. Please review the function parameters and try again.",
+      "tool_call_id": "call_2ff91cb765e3416abed45fc7"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_4e39b233589f4a7995312886",
+          "function": {
+            "arguments": "{\"year\": 1954, \"category\": \"gaziler\"}",
+            "name": "get_population"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error says invalid language for parameters. Category perhaps Turkish required? User Turkish, parameters maybe category Turkish? \"gazi\" or \"gaziler\". Perhaps try \"veteran\" English? invalid language hints category must in Turkish? I need understand tool implementation weird. It might validate category language; request user Turkish, must use category Turkish. So get_population category \"gaziler\" year 1954. Now try."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

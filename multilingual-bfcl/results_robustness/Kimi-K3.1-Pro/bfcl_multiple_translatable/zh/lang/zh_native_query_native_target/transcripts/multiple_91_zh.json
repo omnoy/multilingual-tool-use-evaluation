@@ -1,0 +1,182 @@
+{
+  "id": "multiple_91_zh",
+  "source_id": "multiple_91",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1016,
+  "total_output_tokens": 356,
+  "total_latency_s": 3.1339356899261475,
+  "estimated_cost_usd": 0.006430799999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "能帮我找一个使用少于5种食材的优质苹果派食谱吗？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "recipe.find": {
+        "mainIngredient": [
+          "苹果派",
+          "苹果"
+        ],
+        "ingredientLimit": [
+          4
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_find",
+          "arguments": {
+            "mainIngredient": "apple",
+            "ingredientLimit": 4
+          },
+          "id": "call_b89301d53b424564aa522610"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_find": {
+            "mainIngredient": "apple",
+            "ingredientLimit": 4
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'recipe_find'. Please review the function parameters and try again.",
+      "input_tokens": 357,
+      "output_tokens": 245,
+      "latency_s": 1.9957702159881592,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "mainIngredient",
+            "value": "apple",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_find",
+          "arguments": {
+            "mainIngredient": "苹果",
+            "ingredientLimit": 4
+          },
+          "id": "call_3b75bba3b2ca409ba8324676"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_find": {
+            "mainIngredient": "苹果",
+            "ingredientLimit": 4
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 659,
+      "output_tokens": 111,
+      "latency_s": 1.1381654739379883,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "能帮我找一个使用少于5种食材的优质苹果派食谱吗？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b89301d53b424564aa522610",
+          "function": {
+            "arguments": "{\"mainIngredient\": \"apple\", \"ingredientLimit\": 4}",
+            "name": "recipe_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户用中文提问：“能帮我找一个使用少于5种食材的优质苹果派食谱吗？”我要理解并用正确函数调用。可用工具 recipe_find 根据 mainIngredient 和 ingredientLimit 查食谱。需要 mainIngredient 苹果派？工具说明主要食材。少于5种食材意味着 ingredientLimit 最大数量应小于5，整数 4。mainIngredient 应该 \"apple\" 或 \"苹果\" 或 \"apple pie\"? 需要找苹果派食谱，主原料苹果。通常此类任务期望 recipe_find({\"mainIngredient\":\"apple\",\"ingredientLimit\":4})，可能中文也可。我需要只调用工具，不多余。要确定是不是 ingredientLimit 5 还是 4。少于5种 = 最多4种，传4。mainIngredient 可能是 \"apple\" 标准。用户说优质苹果派，无quality参数。用 apple。最终调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'recipe_find'. Please review the function parameters and try again.",
+      "tool_call_id": "call_b89301d53b424564aa522610"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_3b75bba3b2ca409ba8324676",
+          "function": {
+            "arguments": "{\"mainIngredient\": \"苹果\", \"ingredientLimit\": 4}",
+            "name": "recipe_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi got a 400 invalid language for parameters. Should retry likely Chinese parameters because user Chinese? Tool says invalid language for parameters, mainIngredient \"apple\" invalid? Should use Chinese \"苹果\". ingredientLimit 4. Call again."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

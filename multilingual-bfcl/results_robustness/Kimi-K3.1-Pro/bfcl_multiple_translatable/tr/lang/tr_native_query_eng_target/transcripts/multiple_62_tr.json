@@ -1,0 +1,222 @@
+{
+  "id": "multiple_62_tr",
+  "source_id": "multiple_62",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 3,
+  "num_clarifications": 1,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1793,
+  "total_output_tokens": 622,
+  "total_latency_s": 6.6206347942352295,
+  "estimated_cost_usd": 0.0112769,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Boston, Masaçusets'te kamp yapmaya izin veren ve güzel manzaralara sahip en yakın tabiat parkını bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "nature_park.find_nearby": {
+        "location": [
+          "Boston, MA",
+          "Boston"
+        ],
+        "features": [
+          [
+            "Camping",
+            "Scenic View"
+          ],
+          [
+            "Scenic View",
+            "Camping"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"location\": \"Boston, Massachusetts\", \"features\": [\"Camping\", \"Scenic View\"]}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 387,
+      "output_tokens": 160,
+      "latency_s": 2.5307812690734863,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "nature_park_find_nearby",
+          "arguments": {
+            "location": "Boston, Massachusetts",
+            "features": [
+              "Camping",
+              "Scenic View"
+            ]
+          },
+          "id": "call_28c75d671d6d4dbdbe24c30c"
+        }
+      ],
+      "decoded": [
+        {
+          "nature_park_find_nearby": {
+            "location": "Boston, Massachusetts",
+            "features": [
+              "Camping",
+              "Scenic View"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'nature_park_find_nearby'. Please review the function definition and try again.",
+      "input_tokens": 589,
+      "output_tokens": 163,
+      "latency_s": 1.4778902530670166,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "nature_park_find_nearby",
+          "arguments": {
+            "location": "Boston, MA",
+            "features": [
+              "Camping",
+              "Scenic View"
+            ]
+          },
+          "id": "call_01587da8cc304b7ab2778629"
+        }
+      ],
+      "decoded": [
+        {
+          "nature_park_find_nearby": {
+            "location": "Boston, MA",
+            "features": [
+              "Camping",
+              "Scenic View"
+            ]
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 817,
+      "output_tokens": 299,
+      "latency_s": 2.6119632720947266,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Boston, Masaçusets'te kamp yapmaya izin veren ve güzel manzaralara sahip en yakın tabiat parkını bul."
+    },
+    {
+      "content": "{\"location\": \"Boston, Massachusetts\", \"features\": [\"Camping\", \"Scenic View\"]}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond to Turkish user with correct function call exactly tool. Should parse: \"Boston, Masaçusets'te kamp yapmaya izin veren ve güzel manzaralara sahip en yakın tabiat parkını bul.\" Find nearest nature park in Boston, Massachusetts allowing camping and scenic views. Use nature_park_find_nearby location \"Boston, MA\" or \"Boston, Massachusetts\" features [\"Camping\",\"Scenic View\"]. Must call functions nature park. No need restaurants. Use function call exactly. Perhaps normalizing misspelling Masaçusets = Massachusetts. Do that."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_28c75d671d6d4dbdbe24c30c",
+          "function": {
+            "arguments": "{\"location\": \"Boston, Massachusetts\", \"features\": [\"Camping\", \"Scenic View\"]}",
+            "name": "nature_park_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need understand error. I need call function tool not raw JSON. Previous assistant used weird responded raw? Now must call functions.nature_park_find_nearby. Ensure correct invocation. User says 400 no function call made. I'll call now. I should use tool call recipient proper. features Camping Scenic View, location Boston, MA. Then perhaps output response? The instruction \"respond with correct function call exactly as specified\" Use tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'nature_park_find_nearby'. Please review the function definition and try again.",
+      "tool_call_id": "call_28c75d671d6d4dbdbe24c30c"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_01587da8cc304b7ab2778629",
+          "function": {
+            "arguments": "{\"location\": \"Boston, MA\", \"features\": [\"Camping\", \"Scenic View\"]}",
+            "name": "nature_park_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got invalid parameters strange. I matched definition. Should review exact function: nature_park_find_nearby location: city and state, features array enum. Called right. Perhaps function expects no spaces? Should be valid. Error? Could be tool data backend rejects \"Massachusetts\" spelling? It says invalid parameters function definition. Perhaps location must \"Boston, MA\" because city and state? I should retry with \"Boston, MA\". Could be the tool expects feature values perhaps \"Camping\", \"Scenic View\" exact they are. I did. Perhaps can only one? But schema allows array. Should use standard. Could error be generic no such data? Perhaps actual request evaluation harness wants no prior invalid call? Perhaps tool parameter names locale? No. I'll inspect. Tool definition exactly: type nature_park_find_nearby = (_: { features?: preferred ... location: The city and state. }) => any. I did. Why invalid? Perhaps function call tool output not actual? Should retry. Could be \"Boston, Massachusetts\" not expected due to state should abbreviation MA. Use \"Boston, MA\"."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

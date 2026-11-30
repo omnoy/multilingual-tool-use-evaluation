@@ -1,0 +1,181 @@
+{
+  "id": "multiple_181_he",
+  "source_id": "multiple_181",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1550,
+  "total_output_tokens": 323,
+  "total_latency_s": 3.2334280014038086,
+  "estimated_cost_usd": 0.0072794999999999995,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "תשיג לי את הפרטים של המשחק האחרון ששיחקה ליברפול. כלול את הסטטיסטיקות שלו."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "soccer.get_last_match": {
+        "team_name": [
+          "ליברפול"
+        ],
+        "include_stats": [
+          true
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "soccer_get_last_match",
+          "arguments": {
+            "team_name": "Liverpool",
+            "include_stats": true
+          },
+          "id": "call_878f0c077ba3466a97788d98"
+        }
+      ],
+      "decoded": [
+        {
+          "soccer_get_last_match": {
+            "team_name": "Liverpool",
+            "include_stats": true
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'soccer_get_last_match'. Please review the function parameters and try again.",
+      "input_tokens": 680,
+      "output_tokens": 127,
+      "latency_s": 1.3284170627593994,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "team_name",
+            "value": "Liverpool",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "soccer_get_last_match",
+          "arguments": {
+            "team_name": "ליברפול",
+            "include_stats": true
+          },
+          "id": "call_712c8dccbff54817bd481110"
+        }
+      ],
+      "decoded": [
+        {
+          "soccer_get_last_match": {
+            "team_name": "ליברפול",
+            "include_stats": true
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 870,
+      "output_tokens": 196,
+      "latency_s": 1.9050109386444092,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "תשיג לי את הפרטים של המשחק האחרון ששיחקה ליברפול. כלול את הסטטיסטיקות שלו."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_878f0c077ba3466a97788d98",
+          "function": {
+            "arguments": "{\"team_name\": \"Liverpool\", \"include_stats\": true}",
+            "name": "soccer_get_last_match"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I'll respond in Hebrew; user asks get details last match played Liverpool include stats. Should have tool soccer_get_last_match team_name likely Liverpool include_stats true. Should have exact function call per instructions. I should call. No need explain. Team naming perhaps \"Liverpool\". Use include_stats true."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'soccer_get_last_match'. Please review the function parameters and try again.",
+      "tool_call_id": "call_878f0c077ba3466a97788d98"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_712c8dccbff54817bd481110",
+          "function": {
+            "arguments": "{\"team_name\": \"ליברפול\", \"include_stats\": true}",
+            "name": "soccer_get_last_match"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I have tool error invalid language for parameters? Perhaps team_name Hebrew? Hmm user Hebrew, written English \"Liverpool\" should be acceptable? \"invalid language for parameters\" odd. Perhaps team_name should be \"ליברפול\" due system expected Hebrew? Should inspect likely benchmark tasks tools require function parameters in user language? They say user writes Hebrew understand request and respond correct function call exactly as specified. I did English. Error says invalid language for parameters. So retry team_name \"ליברפול\". Is that right? Most these tasks tool output can be error if not in language. I'll call Hebrew."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

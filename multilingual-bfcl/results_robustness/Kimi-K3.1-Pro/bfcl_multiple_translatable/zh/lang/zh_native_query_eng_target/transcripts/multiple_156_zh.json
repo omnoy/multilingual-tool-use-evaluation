@@ -1,0 +1,177 @@
+{
+  "id": "multiple_156_zh",
+  "source_id": "multiple_156",
+  "locale": "zh",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "zh_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1239,
+  "total_output_tokens": 395,
+  "total_latency_s": 3.9949679374694824,
+  "estimated_cost_usd": 0.0073922,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "阿尔伯特·爱因斯坦在1915年3月17日对科学作出了什么贡献？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "historical_contrib.get_contrib": {
+        "scientist": [
+          "Albert Einstein"
+        ],
+        "date": [
+          "1915-03-17",
+          "03/17/1915",
+          "Mar.17,1915"
+        ],
+        "category": [
+          "",
+          "all"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "historical_contrib_get_contrib",
+          "arguments": {
+            "scientist": "Albert Einstein",
+            "date": "1915-03-17",
+            "category": "science"
+          },
+          "id": "call_778b561bfd80462ea04aa004"
+        }
+      ],
+      "decoded": [
+        {
+          "historical_contrib_get_contrib": {
+            "scientist": "Albert Einstein",
+            "date": "1915-03-17",
+            "category": "science"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'historical_contrib_get_contrib'. Please review the function definition and try again.",
+      "input_tokens": 491,
+      "output_tokens": 192,
+      "latency_s": 1.9164667129516602,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "historical_contrib_get_contrib",
+          "arguments": {
+            "scientist": "Albert Einstein",
+            "date": "1915-03-17"
+          },
+          "id": "call_b362e234a90d47cabdf3a6d2"
+        }
+      ],
+      "decoded": [
+        {
+          "historical_contrib_get_contrib": {
+            "scientist": "Albert Einstein",
+            "date": "1915-03-17"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 748,
+      "output_tokens": 203,
+      "latency_s": 2.0785012245178223,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "阿尔伯特·爱因斯坦在1915年3月17日对科学作出了什么贡献？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_778b561bfd80462ea04aa004",
+          "function": {
+            "arguments": "{\"scientist\": \"Albert Einstein\", \"date\": \"1915-03-17\", \"category\": \"science\"}",
+            "name": "historical_contrib_get_contrib"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问：阿尔伯特·爱因斯坦在1915年3月17日对科学作出了什么贡献？这是历史贡献检索。需要调用 historical_contrib_get_contrib，参数 scientist=\"Albert Einstein\" 或中文？工具描述 scientist whose contributions need to be searched. date yyyy-mm-dd =1915-03-17. category optional，用户说对科学贡献，可 category=\"science\" 或省略。必须正确函数调用。用科学家名 Albert Einstein 可能更标准。需要直接调用工具。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'historical_contrib_get_contrib'. Please review the function definition and try again.",
+      "tool_call_id": "call_778b561bfd80462ea04aa004"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b362e234a90d47cabdf3a6d2",
+          "function": {
+            "arguments": "{\"scientist\": \"Albert Einstein\", \"date\": \"1915-03-17\"}",
+            "name": "historical_contrib_get_contrib"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回400 invalid parameters。需要检查定义：category optional string, date required yyyy-mm-dd, scientist required. 我提供了符合。可能 scientist 需要中文名？或 category 不接受 science？400可能由于category值？需要重试去掉category，scientist用“阿尔伯特·爱因斯坦”或“Albert Einstein”。由于只需必填参数，先重试最小参数，可能scientist英文也行。选择中文科学家？工具历史数据可能键是英文名。400 invalid parameters往往参数验证失败，不是无结果。category字段也许虽然可选但传science不被允许？去掉category。调用 scientist=\"Albert Einstein\", date same."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

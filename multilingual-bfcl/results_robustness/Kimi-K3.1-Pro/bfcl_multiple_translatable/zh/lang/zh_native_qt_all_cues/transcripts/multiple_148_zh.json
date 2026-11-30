@@ -1,0 +1,176 @@
+{
+  "id": "multiple_148_zh",
+  "source_id": "multiple_148",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1131,
+  "total_output_tokens": 515,
+  "total_latency_s": 4.074793338775635,
+  "estimated_cost_usd": 0.008523800000000002,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "请提供苹果公司股票的详细信息。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "get_stock_info": {
+        "company_name": [
+          "苹果公司",
+          "苹果"
+        ],
+        "detail_level": [
+          "详细"
+        ],
+        "market": [
+          "纳斯达克",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_stock_info",
+          "arguments": {
+            "company_name": "苹果公司",
+            "detail_level": "详细",
+            "market": "美国"
+          },
+          "id": "call_047f494e49ee4b78aa998b7e"
+        }
+      ],
+      "decoded": [
+        {
+          "get_stock_info": {
+            "company_name": "苹果公司",
+            "detail_level": "详细",
+            "market": "美国"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'get_stock_info'. Please review the function definition and try again.",
+      "input_tokens": 358,
+      "output_tokens": 358,
+      "latency_s": 2.688788652420044,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_stock_info",
+          "arguments": {
+            "company_name": "苹果公司",
+            "detail_level": "详细"
+          },
+          "id": "call_d9ef6866a5494d1284e1d098"
+        }
+      ],
+      "decoded": [
+        {
+          "get_stock_info": {
+            "company_name": "苹果公司",
+            "detail_level": "详细"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 773,
+      "output_tokens": 157,
+      "latency_s": 1.3860046863555908,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "请提供苹果公司股票的详细信息。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_047f494e49ee4b78aa998b7e",
+          "function": {
+            "arguments": "{\"company_name\": \"苹果公司\", \"detail_level\": \"详细\", \"market\": \"美国\"}",
+            "name": "get_stock_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求提供苹果公司股票的详细信息。这是一个股票信息查询请求，应该使用get_stock_info工具。\n\n参数分析：\n- company_name: \"苹果公司\"（中文，符合工具要求的语言）\n- detail_level: 用户要求\"详细信息\"，所以应该传入\"详细\"或类似的值。工具描述说\"股票信息的详细程度。语言：中文\"，没有明确的枚举值，我可以传\"详细\"。\n- market: 感兴趣的股票市场，苹果公司在纳斯达克上市，属于美国市场。这个参数在required列表中没有出现（required只有company_name和detail_level），所以是可选的。但提供市场信息可以帮助检索更精确，可以传\"美国\"或\"纳斯达克\"。\n\n用户没有明确指定市场，但苹果是众所周知的美国纳斯达克上市公司。为了精确检索，我可以补充market参数为\"美国\"。不过按照原则，不应该凭空添加用户未提及的参数值……但这是基于常识的合理推断，有助于满足请求。通常这类任务中，market可以填\"美国\"或\"纳斯达克\"。考虑谨慎，market是可选参数，用户没提，可以省略；但补充也合理。我倾向于只提供必要参数加detail_level，避免编造。不过苹果公司美股是确定事实，不算编造。\n\n我决定调用：company_name=\"苹果公司\", detail_level=\"详细\", market=\"美国\"。这样更完整。\n\n然后基于工具返回结果回应。现在我先发起调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'get_stock_info'. Please review the function definition and try again.",
+      "tool_call_id": "call_047f494e49ee4b78aa998b7e"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d9ef6866a5494d1284e1d098",
+          "function": {
+            "arguments": "{\"company_name\": \"苹果公司\", \"detail_level\": \"详细\"}",
+            "name": "get_stock_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回400参数错误。可能是market参数值不被接受，或detail_level的值需要是特定枚举（如\"high\"/\"detailed\"等），但工具定义说语言中文。也可能可选参数market不应传，或者应传\"纳斯达克\"。\n\n尝试减少参数，仅传必需参数：company_name=\"苹果公司\", detail_level=\"详细\"。如果还失败，再调整detail_level为\"高\"或\"详细信息\"。\n\n我先试去掉market。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

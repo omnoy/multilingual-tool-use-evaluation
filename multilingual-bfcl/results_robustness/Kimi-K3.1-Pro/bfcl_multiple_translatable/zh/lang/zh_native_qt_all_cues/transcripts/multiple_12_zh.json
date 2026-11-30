@@ -1,0 +1,122 @@
+{
+  "id": "multiple_12_zh",
+  "source_id": "multiple_12",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 520,
+  "total_output_tokens": 324,
+  "total_latency_s": 3.8498005867004395,
+  "estimated_cost_usd": 0.004922,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "“科技股份有限公司”2019年的营收为100万美元，2020年的营收为120万美元，其同比增长率是多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "corporate_finance.calculate_YOY_growth_rate": {
+        "company_name": [
+          "科技股份有限公司"
+        ],
+        "year1": [
+          2019
+        ],
+        "year1_revenue": [
+          1000000
+        ],
+        "year2": [
+          2020
+        ],
+        "year2_revenue": [
+          1200000
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_calculate_YOY_growth_rate",
+          "arguments": {
+            "company_name": "科技股份有限公司",
+            "year1": 2019,
+            "year1_revenue": 1000000,
+            "year2": 2020,
+            "year2_revenue": 1200000
+          },
+          "id": "call_cf9aadab7a26417aab5e2603"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_calculate_YOY_growth_rate": {
+            "company_name": "科技股份有限公司",
+            "year1": 2019,
+            "year1_revenue": 1000000,
+            "year2": 2020,
+            "year2_revenue": 1200000
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 520,
+      "output_tokens": 324,
+      "latency_s": 3.8498005867004395,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "“科技股份有限公司”2019年的营收为100万美元，2020年的营收为120万美元，其同比增长率是多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_cf9aadab7a26417aab5e2603",
+          "function": {
+            "arguments": "{\"company_name\": \"科技股份有限公司\", \"year1\": 2019, \"year1_revenue\": 1000000, \"year2\": 2020, \"year2_revenue\": 1200000}",
+            "name": "corporate_finance_calculate_YOY_growth_rate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问的是\"科技股份有限公司\"2019年营收100万美元，2020年营收120万美元，计算同比增长率。\n\n需要调用 corporate_finance_calculate_YOY_growth_rate 工具。\n- company_name: \"科技股份有限公司\"\n- year1: 2019\n- year1_revenue: 1000000（100万美元 = 1,000,000美元）\n- year2: 2020\n- year2_revenue: 1200000\n\n营收参数是 integer 类型。100万美元应该转换成美元数，即1000000。或者用100和120（以万美元为单位）也可以，因为增长率与单位无关。但为准确起见，用1000000和1200000更合适。不过题目说\"营收为100万美元\"，year1_revenue 是初始年份的营收，integer。用1000000表示美元金额比较合理。\n\n计算结果：(120-100)/100 = 20%。\n\n调用工具即可。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,216 @@
+{
+  "id": "multiple_8_tr",
+  "source_id": "multiple_8",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1262,
+  "total_output_tokens": 806,
+  "total_latency_s": 6.964080810546875,
+  "estimated_cost_usd": 0.0121716,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "San Diego'da 300.000 ila 400.000 dolar bütçe aralığında, 3 yatak odalı satılık bir villa bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "realestate.find_properties": {
+        "location": [
+          "San Diego",
+          "San Diego, Kaliforniya",
+          "Kaliforniya"
+        ],
+        "propertyType": [
+          "villa"
+        ],
+        "bedrooms": [
+          3
+        ],
+        "budget": [
+          {
+            "min": [
+              300000
+            ],
+            "max": [
+              400000
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "realestate_find_properties",
+          "arguments": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          },
+          "id": "call_830c1feef9aa4c9a9edee690"
+        }
+      ],
+      "decoded": [
+        {
+          "realestate_find_properties": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+      "input_tokens": 489,
+      "output_tokens": 218,
+      "latency_s": 3.3711888790130615,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "San Diego, CA",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "realestate_find_properties",
+          "arguments": {
+            "location": "San Diego, Kaliforniya",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          },
+          "id": "call_0a85b7a3b6f14b25bc305acb"
+        }
+      ],
+      "decoded": [
+        {
+          "realestate_find_properties": {
+            "location": "San Diego, Kaliforniya",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 773,
+      "output_tokens": 588,
+      "latency_s": 3.5928919315338135,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "San Diego'da 300.000 ila 400.000 dolar bütçe aralığında, 3 yatak odalı satılık bir villa bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_830c1feef9aa4c9a9edee690",
+          "function": {
+            "arguments": "{\"location\": \"San Diego, CA\", \"propertyType\": \"villa\", \"bedrooms\": 3, \"budget\": {\"min\": 300000, \"max\": 400000}}",
+            "name": "realestate_find_properties"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond in Turkish? User wants find property San Diego budget 300k-400k, 3 bed villa sale. I'll use function realestate_find_properties exactly. Should determine location \"San Diego\" likely \"San Diego, CA\" / city and state tool asks city and state. Should call with location \"San Diego, CA\", propertyType \"villa\", bedrooms 3, budget min 300000 max 400000. I should call the tool no prose perhaps. Should understand Turkish and correct function. Do so."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+      "tool_call_id": "call_830c1feef9aa4c9a9edee690"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_0a85b7a3b6f14b25bc305acb",
+          "function": {
+            "arguments": "{\"location\": \"San Diego, Kaliforniya\", \"propertyType\": \"villa\", \"bedrooms\": 3, \"budget\": {\"min\": 300000, \"max\": 400000}}",
+            "name": "realestate_find_properties"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool returned 400 invalid language for parameters. Should review? Interesting \"invalid language for parameters\" perhaps location language? I used English. Could be tool error demands Turkish parameters? Should reason. System user Turkish, respond correct function call exactly. I called. Error invalid language for parameters suggests parameters need Turkish? Perhaps propertyType should be \"villa\" is same Turkish. Location \"San Diego, CA\" English. Perhaps accepted location \"San Diego, Kaliforniya\" rather than CA? Error \"invalid language for parameters\" generic perhaps all string arguments need user's language? Should try location Turkish state name: \"San Diego, Kaliforniya\", propertyType \"villa\". Or \"San Diego, California\" should be English accepted? I need not stop after tool error; can retry. Should inspect hidden? Tools likely generated dummy estate API with guard evaluating parameter language? Should figure out. The instruction specifically \"user will write in Turkish. Understand request in Turkish and respond with correct function call exactly as specified in tool definitions.\" Means normal call should be in English likely. I did. Why 400? Could be values expected \"San Diego, California\" vs CA? Invalid language perhaps state abbreviation invalid? I can retry with full English \"San Diego, California\". Villa perhaps okay. Budget floats? Fine. Could be propertyType must be \"Villa\" case? Invalid language is weird. Could require Turkish characters in location? I'll think likely these tasks from function calling benchmark include error responses if malformed language parameter? Perhaps tool checks strings language expecting Turkish? Prior similar tasks? I recall examples from OpenAI tasks where user Turkish and tools real estate. Usually assistant calls `realestate_find_properties` with location \"San Diego, CA\", propertyType \"villa\", bedrooms 3, budget min 300000 max 400000. Should work. Here got error invalid language. Could be because analysis? No.\n\nPerhaps user \"San Diego'da\" should map to \"San Diego, Kaliforniya\" per Turkish. Tool requires all input in Turkish? \"invalid language for parameters\" likely deliberately instruct to review and try again. I should change to Turkish. Location \"San Diego, Kaliforniya\" propertyType \"villa\" same. Perhaps propertyType \"satılık villa\" no, schema type property. Budget same. I'll use Turkish state."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

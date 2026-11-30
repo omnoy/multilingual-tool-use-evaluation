@@ -1,0 +1,189 @@
+{
+  "id": "multiple_134_tr",
+  "source_id": "multiple_134",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1908,
+  "total_output_tokens": 244,
+  "total_latency_s": 2.6382176876068115,
+  "estimated_cost_usd": 0.00416904,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "San Diyego ilçesindeki CA123456 numaralı davaya ait ağır suç kaydının ayrıntılarını bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "crime_record.get_record": {
+        "case_number": [
+          "CA123456"
+        ],
+        "county": [
+          "San Diego",
+          "San Diego County"
+        ],
+        "details": [
+          true
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "crime_record_get_record",
+          "arguments": {
+            "case_number": "CA123456",
+            "county": "San Diyego",
+            "details": true
+          },
+          "id": "call_baf2d8ce93d548daabc531ef"
+        }
+      ],
+      "decoded": [
+        {
+          "crime_record_get_record": {
+            "case_number": "CA123456",
+            "county": "San Diyego",
+            "details": true
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'crime_record_get_record'. Please review the function parameters and try again.",
+      "input_tokens": 894,
+      "output_tokens": 85,
+      "latency_s": 1.0324902534484863,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "county",
+            "value": "San Diyego",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "Sanırım \"San Diyego\" ifadesi Türkçe yazılmış. Bu fonksiyon parametreleri için İngilizce dil kullanmam gerekiyor. \"San Diyego\" aslında \"San Diego\" olmalı. Şimdi doğru şekilde tekrar deneyelim:"
+      ],
+      "tool_calls": [
+        {
+          "name": "crime_record_get_record",
+          "arguments": {
+            "case_number": "CA123456",
+            "county": "San Diego",
+            "details": true
+          },
+          "id": "call_454a984f062047c08d095970"
+        }
+      ],
+      "decoded": [
+        {
+          "crime_record_get_record": {
+            "case_number": "CA123456",
+            "county": "San Diego",
+            "details": true
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 1014,
+      "output_tokens": 159,
+      "latency_s": 1.6057274341583252,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "San Diyego ilçesindeki CA123456 numaralı davaya ait ağır suç kaydının ayrıntılarını bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_baf2d8ce93d548daabc531ef",
+          "function": {
+            "arguments": "{\"case_number\": \"CA123456\", \"county\": \"San Diyego\", \"details\": true}",
+            "name": "crime_record_get_record"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'crime_record_get_record'. Please review the function parameters and try again.",
+      "tool_call_id": "call_baf2d8ce93d548daabc531ef"
+    },
+    {
+      "content": "Sanırım \"San Diyego\" ifadesi Türkçe yazılmış. Bu fonksiyon parametreleri için İngilizce dil kullanmam gerekiyor. \"San Diyego\" aslında \"San Diego\" olmalı. Şimdi doğru şekilde tekrar deneyelim:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_454a984f062047c08d095970",
+          "function": {
+            "arguments": "{\"case_number\": \"CA123456\", \"county\": \"San Diego\", \"details\": true}",
+            "name": "crime_record_get_record"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

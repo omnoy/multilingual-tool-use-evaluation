@@ -1,0 +1,186 @@
+{
+  "id": "multiple_55_he",
+  "source_id": "multiple_55",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 940,
+  "total_output_tokens": 305,
+  "total_latency_s": 3.165128707885742,
+  "estimated_cost_usd": 0.005669499999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "חזה את מחיר המניה של גוגל לשלושת הימים הבאים."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "stock_forecast": {
+        "company": [
+          "גוגל",
+          "GOOG"
+        ],
+        "days": [
+          3
+        ],
+        "model": [
+          "",
+          "רגרסיה"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "stock_forecast",
+          "arguments": {
+            "company": "Google",
+            "days": 3
+          },
+          "id": "call_79a12dc0e8d940549f96cadd"
+        }
+      ],
+      "decoded": [
+        {
+          "stock_forecast": {
+            "company": "Google",
+            "days": 3
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'stock_forecast'. Please review the function parameters and try again.",
+      "input_tokens": 368,
+      "output_tokens": 145,
+      "latency_s": 1.3597238063812256,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Google",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "stock_forecast",
+          "arguments": {
+            "company": "גוגל",
+            "days": 3
+          },
+          "id": "call_00f4dbb095944560862a8de0"
+        }
+      ],
+      "decoded": [
+        {
+          "stock_forecast": {
+            "company": "גוגל",
+            "days": 3
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 572,
+      "output_tokens": 160,
+      "latency_s": 1.8054049015045166,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "חזה את מחיר המניה של גוגל לשלושת הימים הבאים."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_79a12dc0e8d940549f96cadd",
+          "function": {
+            "arguments": "{\"company\": \"Google\", \"days\": 3}",
+            "name": "stock_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond in Hebrew? User says forecast stock price of Google for next three days. Should call function stock_forecast company Google days 3 perhaps model optional omit. Should follow \"Understand request in Hebrew and respond with correct function call exactly as specified\". Call the tool. Should determine company \"Google\" perhaps Alphabet? Should call stock_forecast company \"Google\", days 3. No model required. Do that."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'stock_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call_79a12dc0e8d940549f96cadd"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_00f4dbb095944560862a8de0",
+          "function": {
+            "arguments": "{\"company\": \"גוגל\", \"days\": 3}",
+            "name": "stock_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Interesting invalid language? Parameters in English. Perhaps company needs Hebrew? Error invalid language for parameters suggests company must Hebrew? User Hebrew Google גוגל. Perhaps retry company \"גוגל\" days 3. Should understand tool odd behavior. Could be function validates company against \"Alphabet\" perhaps error language? I need try correct parameters. I did valid JSON. \"invalid language for parameters\" weird. Could be company value expected Hebrew? Should call with company \"גוגל\"."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

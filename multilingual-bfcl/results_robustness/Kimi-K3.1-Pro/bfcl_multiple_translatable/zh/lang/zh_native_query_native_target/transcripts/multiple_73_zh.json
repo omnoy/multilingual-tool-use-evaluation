@@ -1,0 +1,205 @@
+{
+  "id": "multiple_73_zh",
+  "source_id": "multiple_73",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 3,
+  "num_clarifications": 1,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1505,
+  "total_output_tokens": 366,
+  "total_latency_s": 4.061142683029175,
+  "estimated_cost_usd": 0.0076705,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "佛教的创始人是谁，起源于哪里？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "religion.get_origin": {
+        "religion": [
+          "佛教"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 303,
+      "output_tokens": 173,
+      "latency_s": 1.5767133235931396,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "religion_get_origin",
+          "arguments": {
+            "religion": "Buddhism"
+          },
+          "id": "call_fc4cc879fd09443896fdf1e4"
+        }
+      ],
+      "decoded": [
+        {
+          "religion_get_origin": {
+            "religion": "Buddhism"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'religion_get_origin'. Please review the function parameters and try again.",
+      "input_tokens": 521,
+      "output_tokens": 99,
+      "latency_s": 1.267906665802002,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "religion",
+            "value": "Buddhism",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "religion_get_origin",
+          "arguments": {
+            "religion": "佛教"
+          },
+          "id": "call_a8d42d175aa14b71bd1cb02c"
+        }
+      ],
+      "decoded": [
+        {
+          "religion_get_origin": {
+            "religion": "佛教"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 681,
+      "output_tokens": 94,
+      "latency_s": 1.2165226936340332,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "佛教的创始人是谁，起源于哪里？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "用户问的是佛教的创始人是谁，起源于哪里。这个问题正好对应 `religion_get_origin` 工具，它检索指定宗教的创始人和起源信息。宗教名称应该用\"佛教\"还是\"Buddhism\"？工具描述是英文的，但用户用中文提问。通常这类工具调用，传入\"佛教\"或\"Buddhism\"都可以，但更稳妥的是传入工具能识别的名称。考虑到参数描述\"Name of the religion\"，我倾向于用\"Buddhism\"以确保工具识别，不过中文\"佛教\"也可能被支持。在这种任务设定里，一般直接传用户提到的宗教名即可，常见做法是传\"Buddhism\"。我选\"Buddhism\"。\n\n只需要调用 religion_get_origin，不需要 core_beliefs。调用后根据返回结果用中文回复。"
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_fc4cc879fd09443896fdf1e4",
+          "function": {
+            "arguments": "{\"religion\": \"Buddhism\"}",
+            "name": "religion_get_origin"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户提示必须通过函数调用回答。需要调用 religion_get_origin，宗教名 Buddhism 或 佛教。用户问佛教创始人与起源，直接调用。不要传无关参数。之后可根据返回中文回应，但当前只需调用工具。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'religion_get_origin'. Please review the function parameters and try again.",
+      "tool_call_id": "call_fc4cc879fd09443896fdf1e4"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a8d42d175aa14b71bd1cb02c",
+          "function": {
+            "arguments": "{\"religion\": \"佛教\"}",
+            "name": "religion_get_origin"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "需要重试，参数语言无效，可能需中文“佛教”。用户中文，开发说理解中文并正确调用。之前用 Buddhism 报 invalid language，说明参数需要中文。调用 religion_get_origin religion 佛教。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

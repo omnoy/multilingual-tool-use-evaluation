@@ -1,0 +1,221 @@
+{
+  "id": "multiple_184_tr",
+  "source_id": "multiple_184",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1371,
+  "total_output_tokens": 539,
+  "total_latency_s": 3.9499330520629883,
+  "estimated_cost_usd": 0.0093518,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Bana 2 porsiyonluk peynirli vejetaryen makarna tarifi ver."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "recipe_search": {
+        "dietary_restriction": [
+          "Vejetaryen"
+        ],
+        "ingredients": [
+          [
+            "makarna",
+            "peynir"
+          ],
+          [
+            "peynir",
+            "makarna"
+          ]
+        ],
+        "servings": [
+          2
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "dietary_restriction": "vegetarian",
+            "ingredients": [
+              "pasta",
+              "cheese"
+            ],
+            "servings": 2
+          },
+          "id": "call_9cb07c0e0e77457b963c1ff1"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "dietary_restriction": "vegetarian",
+            "ingredients": [
+              "pasta",
+              "cheese"
+            ],
+            "servings": 2
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.",
+      "input_tokens": 480,
+      "output_tokens": 353,
+      "latency_s": 2.396974802017212,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "dietary_restriction",
+            "value": "vegetarian",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          },
+          {
+            "param": "ingredients",
+            "value": [
+              "pasta",
+              "cheese"
+            ],
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "dietary_restriction": "vejetaryen",
+            "ingredients": [
+              "makarna",
+              "peynir"
+            ],
+            "servings": 2
+          },
+          "id": "call_51f7272b26804589bb7fc0af"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "dietary_restriction": "vejetaryen",
+            "ingredients": [
+              "makarna",
+              "peynir"
+            ],
+            "servings": 2
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 891,
+      "output_tokens": 186,
+      "latency_s": 1.5529582500457764,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Bana 2 porsiyonluk peynirli vejetaryen makarna tarifi ver."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9cb07c0e0e77457b963c1ff1",
+          "function": {
+            "arguments": "{\"dietary_restriction\": \"vegetarian\", \"ingredients\": [\"pasta\", \"cheese\"], \"servings\": 2}",
+            "name": "recipe_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kullanıcı Türkçe yazmış: \"Bana 2 porsiyonluk peynirli vejetaryen makarna tarifi ver.\" Çevirisi: \"Bana 2 porsiyonluk peynirli vejetaryen makarna tarifi ver.\" Yani \"Give me a recipe for 2 servings of cheesy vegetarian pasta.\"\n\nAraçlar: recipe_search(dietary_restriction, ingredients, servings). Bunu kullanmam gerekiyor. dietary_restriction: \"vegetarian\" (veya \"vejetaryen\"). ingredients: [\"pasta\", \"cheese\"] (veya [\"makarna\", \"peynir\"]). servings: 2.\n\nTürkçe girdi ama tool parametreleri İngilizce olabilir; genelde İngilizce değerler daha iyi çalışır. Ancak instructions \"Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions.\" Yani sadece function call yapmam gerekiyor. recipe_search çağıracağım: dietary_restriction \"vegetarian\", ingredients [\"pasta\", \"cheese\"], servings 2. Bu makul."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.",
+      "tool_call_id": "call_9cb07c0e0e77457b963c1ff1"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_51f7272b26804589bb7fc0af",
+          "function": {
+            "arguments": "{\"dietary_restriction\": \"vejetaryen\", \"ingredients\": [\"makarna\", \"peynir\"], \"servings\": 2}",
+            "name": "recipe_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got error: 400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.\n\nInteresting: invalid language for parameters. Perhaps it wants Turkish parameters? Since user writes Turkish, perhaps tool expects Turkish? Error says invalid language for parameters. I used English. So likely need Turkish values: dietary_restriction \"vejetaryen\", ingredients [\"makarna\",\"peynir\"], servings 2. I'll try Turkish."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

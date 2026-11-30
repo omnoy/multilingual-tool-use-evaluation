@@ -1,0 +1,145 @@
+{
+  "id": "multiple_85_de",
+  "source_id": "multiple_85",
+  "locale": "de",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "de_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1107,
+  "total_output_tokens": 222,
+  "total_latency_s": 3.339548110961914,
+  "estimated_cost_usd": 0.0050991,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Rufe die Fußballergebnisse der Spiele von Real Madrid in La Liga für die letzten 5 Spieltage ab."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "soccer_scores.get_scores": {
+        "team": [
+          "Real Madrid"
+        ],
+        "league": [
+          "La Liga"
+        ],
+        "rounds": [
+          5
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"team\": \"Real Madrid\", \"league\": \"La Liga\", \"rounds\": 5}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 490,
+      "output_tokens": 85,
+      "latency_s": 1.7973017692565918,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "soccer_scores_get_scores",
+          "arguments": {
+            "team": "Real Madrid",
+            "league": "La Liga",
+            "rounds": 5
+          },
+          "id": "call_7edb10f82ded40998e743364"
+        }
+      ],
+      "decoded": [
+        {
+          "soccer_scores_get_scores": {
+            "team": "Real Madrid",
+            "league": "La Liga",
+            "rounds": 5
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 617,
+      "output_tokens": 137,
+      "latency_s": 1.5422463417053223,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Rufe die Fußballergebnisse der Spiele von Real Madrid in La Liga für die letzten 5 Spieltage ab."
+    },
+    {
+      "content": "{\"team\": \"Real Madrid\", \"league\": \"La Liga\", \"rounds\": 5}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "Kimi should call soccer scores team Real Madrid league La Liga rounds 5. I'll respond exactly with the function call, likely no prose. User German. Should understand specified \"letzten 5 Spieltage\" rounds 5. Call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7edb10f82ded40998e743364",
+          "function": {
+            "arguments": "{\"team\": \"Real Madrid\", \"league\": \"La Liga\", \"rounds\": 5}",
+            "name": "soccer_scores_get_scores"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need handle user feedback. Prior assistant output JSON rather than tool invocation? Kimi must call the function tool now. They say 400 bad request no function call made. Must respond by calling one available function. So call soccer_scores_get_scores with params. No prose."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

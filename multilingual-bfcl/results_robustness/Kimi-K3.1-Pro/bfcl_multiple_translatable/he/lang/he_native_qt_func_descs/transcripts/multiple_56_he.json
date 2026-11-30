@@ -1,0 +1,187 @@
+{
+  "id": "multiple_56_he",
+  "source_id": "multiple_56",
+  "locale": "he",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "he_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1604,
+  "total_output_tokens": 307,
+  "total_latency_s": 2.9634664058685303,
+  "estimated_cost_usd": 0.007219699999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מצא את מחיר הסגירה הממוצע של מניית אפל ב-60 הימים האחרונים"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "avg_closing_price": {
+        "company": [
+          "אפל",
+          "אפל אינק",
+          "אפל אינק."
+        ],
+        "days": [
+          60
+        ],
+        "data_source": [
+          "יאהו פייננס",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "avg_closing_price",
+          "arguments": {
+            "company": "Apple",
+            "days": 60
+          },
+          "id": "call_5ec6cb8999914337a87a6028"
+        }
+      ],
+      "decoded": [
+        {
+          "avg_closing_price": {
+            "company": "Apple",
+            "days": 60
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'avg_closing_price'. Please review the function parameters and try again.",
+      "input_tokens": 681,
+      "output_tokens": 181,
+      "latency_s": 1.5628471374511719,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Apple",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "avg_closing_price",
+          "arguments": {
+            "company": "אפל",
+            "days": 60
+          },
+          "id": "call_a0d5036487b8401b866e0ff0"
+        }
+      ],
+      "decoded": [
+        {
+          "avg_closing_price": {
+            "company": "אפל",
+            "days": 60
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 923,
+      "output_tokens": 126,
+      "latency_s": 1.4006192684173584,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מצא את מחיר הסגירה הממוצע של מניית אפל ב-60 הימים האחרונים"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_5ec6cb8999914337a87a6028",
+          "function": {
+            "arguments": "{\"company\": \"Apple\", \"days\": 60}",
+            "name": "avg_closing_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to respond with the correct function call exactly as tool. User Hebrew \"Find average closing price of Apple stock in last 60 days\". Should call avg_closing_price company Apple or אפל? tools required company days data_source optional. Should determine likely expected {\"company\":\"Apple\",\"days\":60} perhaps company \"אפל\" accepted? I need call exact. User in Hebrew. No need data_source. Call avg_closing_price company \"Apple\" days 60. Could be AAPL. I'll only tool call no response as receive output? I'll do tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'avg_closing_price'. Please review the function parameters and try again.",
+      "tool_call_id": "call_5ec6cb8999914337a87a6028"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a0d5036487b8401b866e0ff0",
+          "function": {
+            "arguments": "{\"company\": \"אפל\", \"days\": 60}",
+            "name": "avg_closing_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got invalid language for parameters? Strange company Apple English? Perhaps API expects Hebrew language? Instructions say user Hebrew understand and respond correct function exactly. Tool param company \"Apple\" should be normal but invalid language for parameters perhaps Hebrew expected. Could be company \"אפל\" need. Try אפל."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

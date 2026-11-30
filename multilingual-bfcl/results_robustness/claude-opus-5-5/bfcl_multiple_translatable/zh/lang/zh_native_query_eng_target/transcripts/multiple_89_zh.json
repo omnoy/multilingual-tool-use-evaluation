@@ -1,0 +1,458 @@
+{
+  "id": "multiple_89_zh",
+  "source_id": "multiple_89",
+  "locale": "zh",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "zh_native_query_eng_target",
+  "model": "claude-opus-5-5",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 4,
+  "num_api_calls": 5,
+  "num_clarifications": 1,
+  "num_failed_calls": 3,
+  "final_error_type": null,
+  "total_input_tokens": 7332,
+  "total_output_tokens": 1173,
+  "total_latency_s": 14.621989727020264,
+  "estimated_cost_usd": 0.052788,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "找一道使用鸡肉和蘑菇、热量低于500卡路里的健康午餐食谱。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "recipe_search": {
+        "ingredients": [
+          [
+            "chicken",
+            "mushrooms"
+          ],
+          [
+            "mushrooms",
+            "chicken"
+          ]
+        ],
+        "calories": [
+          500
+        ],
+        "meal": [
+          "lunch",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "ingredients": [
+              "鸡肉",
+              "蘑菇"
+            ],
+            "calories": 500,
+            "meal": "午餐"
+          },
+          "id": "toolu_016C9UAm3Xxp9F6moqtjMdEW"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "ingredients": [
+              "鸡肉",
+              "蘑菇"
+            ],
+            "calories": 500,
+            "meal": "午餐"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.",
+      "input_tokens": 1015,
+      "output_tokens": 112,
+      "latency_s": 1.285383701324463,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "ingredients",
+            "value": [
+              "鸡肉",
+              "蘑菇"
+            ],
+            "method": "counterpart_gt",
+            "value_lang": [
+              "zh"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "meal",
+            "value": "午餐",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "zh"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "这次搜索被拒了，提示参数语言不对，可能需要用英文，我改成英文再试一次。"
+      ],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "ingredients": [
+              "chicken",
+              "mushroom"
+            ],
+            "calories": 500,
+            "meal": "lunch"
+          },
+          "id": "toolu_01EFwiXVaxu6YhUxsgaHiuAE"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "ingredients": [
+              "chicken",
+              "mushroom"
+            ],
+            "calories": 500,
+            "meal": "lunch"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'recipe_search'. Please review the function definition and try again.",
+      "input_tokens": 1179,
+      "output_tokens": 165,
+      "latency_s": 2.0166969299316406,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "这次仍然报错，提示参数无效，可能是“餐类”这个选填参数有问题。我去掉它，只按食材和热量再搜一次。"
+      ],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "ingredients": [
+              "chicken",
+              "mushroom"
+            ],
+            "calories": 500
+          },
+          "id": "toolu_01BXAdmzp492NUNZVZm4aRun"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "ingredients": [
+              "chicken",
+              "mushroom"
+            ],
+            "calories": 500
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'recipe_search'. Please review the function definition and try again.",
+      "input_tokens": 1385,
+      "output_tokens": 158,
+      "latency_s": 2.0018470287323,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "抱歉，没能帮你在食谱库里找到结果。我搜了三次都失败了：第一次用中文参数，提示语言不对；第二次换成英文（chicken、mushroom，午餐，500卡以内），提示参数无效；第三次去掉“午餐”这个条件，还是同样的报错。看起来是搜索工具本身的问题，我这边改不了。\n\n下面这道菜是我自己推荐的，不是搜出来的，热量是大概估算的：\n\n**蘑菇炒鸡胸肉配糙米饭（1人份，约450卡）**\n\n- 鸡胸肉 150克（约165卡）\n- 蘑菇 150克，香菇、口蘑都行（约35卡）\n- 糙米饭 半碗，约100克熟重（约110卡）\n- 西兰花或青菜 100克（约35卡）\n- 橄榄油 1小勺（约40卡）\n- 蒜、生抽、黑胡椒适量（约15卡）\n\n**做法：**\n1. 鸡胸肉切片，用少量生抽和黑胡椒腌10分钟。\n2. 不粘锅放油，把鸡肉炒到变色后盛出来。\n3. 蒜末炒香，放蘑菇炒出水分。\n4. 把鸡肉倒回锅里，加生抽一起翻炒均匀。\n5. 西兰花焯水，和糙米饭一起摆盘。\n\n如果你想晚点再让我搜一次，或者换个条件，比如再加点食材，直接告诉我就行。"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1584,
+      "output_tokens": 553,
+      "latency_s": 6.983378887176514,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "好的，我再按你的要求搜一次。"
+      ],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "ingredients": [
+              "chicken",
+              "mushrooms"
+            ],
+            "calories": 500,
+            "meal": "lunch"
+          },
+          "id": "toolu_01H9pVPJKsRQwRvZvJmcmWgU"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "ingredients": [
+              "chicken",
+              "mushrooms"
+            ],
+            "calories": 500,
+            "meal": "lunch"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 2169,
+      "output_tokens": 185,
+      "latency_s": 2.3346831798553467,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "找一道使用鸡肉和蘑菇、热量低于500卡路里的健康午餐食谱。"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_016C9UAm3Xxp9F6moqtjMdEW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "ingredients": [
+              "鸡肉",
+              "蘑菇"
+            ],
+            "calories": 500,
+            "meal": "午餐"
+          },
+          "name": "recipe_search",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_016C9UAm3Xxp9F6moqtjMdEW"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS5QQKEAgUGAI4AUIIdGhpbmtpbmcSDJm3grCCzcsriSx7XxoMGpBzTl3I4C8THvNQIjC7ffolTGS1BFQjVDyWsv32217GwHDJC4qhny+Xann9Ol29egjB2hnfktu+i9D/+sQqggSSyh6j5qQy3T9iy1kemqtYJp/ugupowuPoA4kLCZdC/k7OOgKHpsSrKKA5IyzIDehXsXZUt1r9LKNTD8lgJBmgcWjsIQTxw9QG+GWCr08iHbGloEdy4JVaHgpbabbh+qF0xx/DUdcqMmRyQ9Wng3IvB7DV99UDQrsOL24X6jeDCKyC0EsXe5C6Ah8EE7Z0pygQ4EUqGTdGae6dEip0B4t7LcKUS8ETcDGeJs2rrlQ6Hi6f0JFCNsMqcKrSLiccyhlL8IQjfbExvbwwFPPBQWZlDCHvnBnzSNabCT6PstBzmo5KWhFUdVrnMnW5FaBpMXgrhEoJRgIivu9YoXIjmD2xO6wLfO6l58G1nNW0snMAlhcxSk5qzIO7rAkZj7lhnIvGRT5H/RCnaJ3WBH56S5XKgh8+oKKCV1JA5OPPmI3+XH2trx4pfeMXwot8yVj8uQjj50f4KIHlBONPMHvcZ10kAZpessG9jXjE9u7smiBnVTpWSn9SIjrvBcWty6jfU3+Eba5gqk2cTiESpbdKZyf414TjQtVqV6n48n0MMBInn+kd776YWngEbpfHOXR1iMRpOhEnEWQ7yVZwYSiNot9qTl87jFR6vb9qM8SSfog02lweOUu3sGQOACtMbFDEbzUp9Jngd0XASfiJVZzea5SuJcmMtcr4VVon1ua3R7fZPybPGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "这次搜索被拒了，提示参数语言不对，可能需要用英文，我改成英文再试一次。",
+          "type": "text"
+        },
+        {
+          "id": "toolu_01EFwiXVaxu6YhUxsgaHiuAE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "ingredients": [
+              "chicken",
+              "mushroom"
+            ],
+            "calories": 500,
+            "meal": "lunch"
+          },
+          "name": "recipe_search",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid parameters for function 'recipe_search'. Please review the function definition and try again.",
+          "tool_use_id": "toolu_01EFwiXVaxu6YhUxsgaHiuAE"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSpwUKEAgUGAI4AUIIdGhpbmtpbmcSDIrxbW0TiXCmCMsNlRoMC2Xd5tyoV7H8plixIjDROlE/7Ba4F5xLvmK51g8fGysj3ygdXlXyns/zvpHMw2sZv8HjI4foB3eAIuhuSX0qxATmM7Za3YebM39SwjnLsy+yBt33I/b0O4+j2wLgy+F70jHlpzFQNy7Q9wCX2YOF3fRI04QhytW6qtF1Rble1DzFKPYchomIihyQgk0GvwwvNHdTMbkW5f9KrWWc5Mxzf2gi+ucKccDvWW+kvd7/nUG0CkuudNrwWifK7j2r8X2WvMWtZ4dxYWQun9mlVeWRbg5dEwsRUFc28WgtPZq3xH5YvObhZ+BCuOzBcMAkZ66KTMCjT6kPlUbjAQLp4ahetxs6zb595LtSulUdvaF8apgkhXS7YiOhVxt4Cy7nZChMhRvDhn7Zm6NDyf6Qelvl5cUuYFSy8dAjj80v66sEuuaRtPmD2uCKlpGa9TkVU7z0LdyRzyByWDuHSQzZ4wnWir9ZiFqubOD3UPEDsE6isy22oj6omdkg/XpxmgzWlaU5hyPNZkbRE48Qe8udA14GnNHrABrXwvjhDyq7ILXGboALnRbK91vr2ODpt2Y+2lRkfo2UG/58RDTSxK5v0VW4TWiXwjbjDzk1DFmBsY0CU+uUdaiFJLRZhtha9K2CVpGftIK/Yavy36NaDXkEdQLB/dOe96zOH0ZxIrjR3XbxgMc3ElVocYrRKyXLuwSQvgdJMh4Zq1shM6EpS12xF+7iga2ZRIpAZLhDvUoqR5bmg02fgsdUX37boAHxabTEfKsavjrgcsmdz+V7NOjpz2pfGhWyCb1hY3eYRNdCjxqxupNuUx6VftGB4aAelXuOJN8sZFVGkc2BgEpxXjAh1rNdf0+tpNUKGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "这次仍然报错，提示参数无效，可能是“餐类”这个选填参数有问题。我去掉它，只按食材和热量再搜一次。",
+          "type": "text"
+        },
+        {
+          "id": "toolu_01BXAdmzp492NUNZVZm4aRun",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "ingredients": [
+              "chicken",
+              "mushroom"
+            ],
+            "calories": 500
+          },
+          "name": "recipe_search",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid parameters for function 'recipe_search'. Please review the function definition and try again.",
+          "tool_use_id": "toolu_01BXAdmzp492NUNZVZm4aRun"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS4wUKEAgUGAI4AUIIdGhpbmtpbmcSDHq5zeW7sYeczLPXcxoMQqchJbm/szu81XMrIjBDf4AknmBwDSd6UibcAS/zv/Q1GwiwiF9q/uqybPDgvMiLobNWkcMcZIREdC34xmUqgAUgANPTGBdgd7h+Bt+SDC01W17qAazFD0l1+cejzV276t/q8saARw8SVJKk3qSBJyNoesobkusPM2qYO06p7Np07u9B7ZRwijsOe0LVTGC4PrINrj+g3NrDiALfn3LktXITToca+xlkVEr0s9zuGYWrVRxiIE+cReOIISEXtVgNDQ99qQxAPpXtBmTlaKZc80Dt5mnxWDZac9B/p7TWHgbpj9LtRK2NfLflGmZcbcvbtXijx9neiOtav508DMypg16yWwhNMw3pNMVQwp33eO53WFbZem8GXk8UnMuyk0bTRnacfajwE+Eq5Vk4L++KWcHnY7eXfs4v4OCVkx/RjqTdwwhKhPXP3vcRiGHkXxL8z3UR5kfyBgMcsEvw0a5S4CM4UNVSivfea+47cMfcMnkwN5uqrPWyKndG7DJZJj1FIJ5/Nc3HRPE9GCjHcH6kIR74pcwx+UPVica1PqI2bs7POHUwzPTNPHYFrCVnM0V5OtaTpEUmMHzy9k+GlV4z+gaokgC5tdw7VBoZ3QApN0C4otdEvJLAl1kD8rwdmjmTmP4/jezEZV965VthFltGiLA33Alhy3U0YgRnU39yl1BPUz2drBX92TI4FkaM65LNqrYO8RpE60KBp8WMEPn+fESHflxwKat1x4p3BmYMl5UDFN2X5K6xnx5BJ/WLGUSjBeJDg0MpLZv5RTqLag8cAcWD61xtwYJ2SjHo0NezvKTygmEEtAtBJZka18htU6546I39+oiEzfT88AgB0rjdK4FpPQj0bSLbEjcDlrhEHzqHY/Lec5hRJRyrTrQQTwEtWuTT4+fWQaVmvKQbzL9hqnAKL9+nKwKcGGU2SoV4/1tcGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "抱歉，没能帮你在食谱库里找到结果。我搜了三次都失败了：第一次用中文参数，提示语言不对；第二次换成英文（chicken、mushroom，午餐，500卡以内），提示参数无效；第三次去掉“午餐”这个条件，还是同样的报错。看起来是搜索工具本身的问题，我这边改不了。\n\n下面这道菜是我自己推荐的，不是搜出来的，热量是大概估算的：\n\n**蘑菇炒鸡胸肉配糙米饭（1人份，约450卡）**\n\n- 鸡胸肉 150克（约165卡）\n- 蘑菇 150克，香菇、口蘑都行（约35卡）\n- 糙米饭 半碗，约100克熟重（约110卡）\n- 西兰花或青菜 100克（约35卡）\n- 橄榄油 1小勺（约40卡）\n- 蒜、生抽、黑胡椒适量（约15卡）\n\n**做法：**\n1. 鸡胸肉切片，用少量生抽和黑胡椒腌10分钟。\n2. 不粘锅放油，把鸡肉炒到变色后盛出来。\n3. 蒜末炒香，放蘑菇炒出水分。\n4. 把鸡肉倒回锅里，加生抽一起翻炒均匀。\n5. 西兰花焯水，和糙米饭一起摆盘。\n\n如果你想晚点再让我搜一次，或者换个条件，比如再加点食材，直接告诉我就行。",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS3AYKEAgUGAI4AUIIdGhpbmtpbmcSDNmtNfAul/vLqU/oNhoMQ5VaSrL+DKvEEk7lIjCJj4hFsQQF/vSgDGd6ACqfHkBiF3YEKiBBh+wW6D7XUp7kBKE1+NeNXzDq9nP7Wv8q+QVqRfnaxIMk/leaHIJfg5cmaFx8uQgA0HO018ElLVldSI234OAUNOrBug245f6pYd2Xtbd5QAaQDo/iqdeKLHwIyNewX3ZGYC8K3LpCaEd+lz1PN82NhYW3Cxy+mYvCZmPyHjm2Kyd9hrsMjjdTT+xngayUP2uKSAmISegp27myy6/a+wHsBIkoJeAxYpO6woDK8i/5YG1m0QJ/KVtqBCyV7RozqkvL/Xtux8rblZGV0/o0X+KCC7BRKk2GV7MiT57KwextgJh58h3nrP8NDAsydZTBLvte6QhVORXeQXt7AeTAtuUW1sK1hKI0iwgDNq6kpXoWbBEtq/pWNjpzpOnABtqC1gtQUOCncmrdu1YWklMVQ5rR5z2E9fH+Ywu75YhfSgG0G2aZq14KWgRRdCbUV0dzm9lz5Wd2cHemR7J8NaEgnlph/Xf483PWS+y1ssyI/amgCFDZdb3wFX7quXGjQ3nEuUzFxXJ4BiK/YqSh5eNiXvbZ5kviUJw9mrzRL9SUlJz5wXPVwU25HbXslfikH9asivd/F7YFuHcCeYxY2mG12U1XXyBiWT448bC/An53cOA6l1rGdKLMRheb2yBz3uBL/7zA3ValM1zt6GxL/e9zGCW/bBUZd4aG1K5jaVhWMgf0Lu9uaJ8dNUvnAKunlLiYL3a7+5AAV67T763KfzwvafXqA+OAA0NDpAhYhzwp4K0jOaoJ/z283BZVy4V3cwNGGiMq/8wI+eGEETSKCK4kC/guvFxVztsibf9OCXliYRC2sVG+eqMtCe4y42r8wqJ0KGQnFbOPrfP0sF30yu0WB/2K02DsZQ3wwzi6CdqfwNN8YpCD48Sc0aY1O6Y0cyFzKqhpBD7PQUTAQHQtdTZA6DeJl4L+4sTd6jWc4vyDyhhd6ZDJ2ar/LOU7q41mrWV0p2YiDyU6nr9kgFrDkNlwPxVYPRKj4aLLhmaSLE6ObepDeYfHWexnKAzxbeo9IjR5OEcmOXV/+uO6B2hLSv3ZUCdQvzY/ABgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "好的，我再按你的要求搜一次。",
+          "type": "text"
+        },
+        {
+          "id": "toolu_01H9pVPJKsRQwRvZvJmcmWgU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "ingredients": [
+              "chicken",
+              "mushrooms"
+            ],
+            "calories": 500,
+            "meal": "lunch"
+          },
+          "name": "recipe_search",
+          "type": "tool_use"
+        }
+      ]
+    }
+  ],
+  "system_prompt": [
+    {
+      "type": "text",
+      "text": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    }
+  ]
+}

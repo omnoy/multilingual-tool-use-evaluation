@@ -1,0 +1,187 @@
+{
+  "id": "multiple_76_de",
+  "source_id": "multiple_76",
+  "locale": "de",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "de_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1407,
+  "total_output_tokens": 620,
+  "total_latency_s": 3.836897611618042,
+  "estimated_cost_usd": 0.0103661,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Ich möchte eine individuell angefertigte Bronzeskulptur eines Pferdes bestellen. Welche Materialien stehen zur Auswahl?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "sculpture.create_custom": {
+        "item": [
+          "horse",
+          "Horse"
+        ],
+        "material": [
+          "Bronze",
+          "bronze"
+        ],
+        "size": [
+          "",
+          12
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_create_custom",
+          "arguments": {
+            "item": "Pferd",
+            "material": "Bronze"
+          },
+          "id": "call_1f119598089c4d898f5dfbdc"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_create_custom": {
+            "item": "Pferd",
+            "material": "Bronze"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'sculpture_create_custom'. Please review the function parameters and try again.",
+      "input_tokens": 419,
+      "output_tokens": 506,
+      "latency_s": 2.6036579608917236,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "item",
+            "value": "Pferd",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_create_custom",
+          "arguments": {
+            "item": "Horse",
+            "material": "Bronze"
+          },
+          "id": "call_ee662643991641a98851eec6"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_create_custom": {
+            "item": "Horse",
+            "material": "Bronze"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 988,
+      "output_tokens": 114,
+      "latency_s": 1.2332396507263184,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Ich möchte eine individuell angefertigte Bronzeskulptur eines Pferdes bestellen. Welche Materialien stehen zur Auswahl?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_1f119598089c4d898f5dfbdc",
+          "function": {
+            "arguments": "{\"item\": \"Pferd\", \"material\": \"Bronze\"}",
+            "name": "sculpture_create_custom"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to respond in German to user request. Should understand: \"Ich möchte eine individuell angefertigte Bronzeskulptur eines Pferdes bestellen. Welche Materialien stehen zur Auswahl?\" User wants order custom bronze sculpture of horse. Ask which materials available. Tools: sculpture_create_custom item subject, material enum Bronze Marble Terracotta Wood Stone, size optional. Painting tool irrelevant. Should probably have function call exactly as specified? Instructions: user writes German. Understand request German and respond with correct function call exactly as specified in tool definitions. I need decide call sculpture_create_custom with item Pferd, material Bronze? User explicitly wants individual bronze sculpture horse order and asks materials selection. Could respond available materials and perhaps call order? Should interpret typical tasks: These are function calling tasks, user asks order plus question. Should call correct function. User wants custom bronze sculpture of horse, so material Bronze specified. Ask which materials are available; likely list enum, and perhaps call function? User says \"Ich möchte ... bestellen. Welche Materialien stehen zur Auswahl?\" I should answer materials: Bronze, Marmor, Terrakotta, Holz und Stein. Since Bronze specified, no need clarification? Could execute order? Tool only creates custom sculpture, returns order likely. The task expects function call with item \"Pferd\", material \"Bronze\". Perhaps respond no text? I'll analyze patterns from benchmark? This seems API tool use simple. User wants order and asks material options. Perhaps tool call all required parameters known. User explicitly says bronze, horse. Size optional default. Correct call `sculpture_create_custom` with `{\"item\":\"Pferd\",\"material\":\"Bronze\"}`. Could also mention materials after result? Usually these tasks from \"function calling\" require invoke function based on request even if ask available materials. Should obey \"respond with the correct function call exactly as specified in tool definitions.\" That strongly suggests just call. I should call sculpture_create_custom. User did ask what materials available; could after tool output give list. But tool may perform order, which user says wants. I'll call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'sculpture_create_custom'. Please review the function parameters and try again.",
+      "tool_call_id": "call_1f119598089c4d898f5dfbdc"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ee662643991641a98851eec6",
+          "function": {
+            "arguments": "{\"item\": \"Horse\", \"material\": \"Bronze\"}",
+            "name": "sculpture_create_custom"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error invalid language parameters. Perhaps item in English \"horse\" rather than Pferd. I'll retry. Material enum Bronze okay. Item Horse or horse? Error invalid language for parameters suggests use English. Should call item \"Horse\". Do so."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

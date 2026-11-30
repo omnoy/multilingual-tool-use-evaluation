@@ -1,0 +1,181 @@
+{
+  "id": "multiple_44_zh",
+  "source_id": "multiple_44",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1109,
+  "total_output_tokens": 315,
+  "total_latency_s": 3.7294797897338867,
+  "estimated_cost_usd": 0.0061732,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "如果我在地球上的体重是70千克，那么我在火星上的体重是多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "calculate.weight_in_space": {
+        "weight_earth_kg": [
+          70
+        ],
+        "planet": [
+          "火星"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_weight_in_space",
+          "arguments": {
+            "weight_earth_kg": 70,
+            "planet": "Mars"
+          },
+          "id": "call_042a80d790484a728ecd9a33"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_weight_in_space": {
+            "weight_earth_kg": 70,
+            "planet": "Mars"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'calculate_weight_in_space'. Please review the function parameters and try again.",
+      "input_tokens": 465,
+      "output_tokens": 118,
+      "latency_s": 1.3798785209655762,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "planet",
+            "value": "Mars",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_weight_in_space",
+          "arguments": {
+            "weight_earth_kg": 70,
+            "planet": "火星"
+          },
+          "id": "call_f1eefbeb94fc4b6e9675ad6d"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_weight_in_space": {
+            "weight_earth_kg": 70,
+            "planet": "火星"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 644,
+      "output_tokens": 197,
+      "latency_s": 2.3496012687683105,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "如果我在地球上的体重是70千克，那么我在火星上的体重是多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_042a80d790484a728ecd9a33",
+          "function": {
+            "arguments": "{\"weight_earth_kg\": 70, \"planet\": \"Mars\"}",
+            "name": "calculate_weight_in_space"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "User Chinese: If weight on Earth 70 kg, what weight on Mars? Kimi will call calculate_weight_in_space with planet Mars and 70. I need understand tool returns perhaps weight? I'll respond exactly the specified tool call. Call the tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'calculate_weight_in_space'. Please review the function parameters and try again.",
+      "tool_call_id": "call_042a80d790484a728ecd9a33"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f1eefbeb94fc4b6e9675ad6d",
+          "function": {
+            "arguments": "{\"weight_earth_kg\": 70, \"planet\": \"火星\"}",
+            "name": "calculate_weight_in_space"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error invalid language for parameters. Perhaps planet Chinese? Interesting \"invalid language for parameters\" perhaps expected English? I used Mars Earth weight. Perhaps planet parameter \"火星\" because user Chinese? Usually tool error perhaps expects planet name in English lowercase? I'll think. calculate_weight_in_space target perhaps valid planets Chinese? I should retry using \"火星\" perhaps. Error says invalid language for parameters. Could mean actual tool validation disallows English? User Chinese instruction \"Understand request in Chinese and respond with correct function call exactly as specified\". Many tasks in this environment, tool errors with invalid language if input English instead of Chinese? Should adapt. Call planet \"火星\"."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

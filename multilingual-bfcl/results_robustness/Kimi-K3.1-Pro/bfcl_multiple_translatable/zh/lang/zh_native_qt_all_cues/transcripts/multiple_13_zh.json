@@ -1,0 +1,177 @@
+{
+  "id": "multiple_13_zh",
+  "source_id": "multiple_13",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1002,
+  "total_output_tokens": 617,
+  "total_latency_s": 6.031936883926392,
+  "estimated_cost_usd": 0.0094001,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "corporate_finance.revenue_forecast": {
+        "company": [
+          "XYZ"
+        ],
+        "product": [
+          "A",
+          "产品A"
+        ],
+        "sales_units_increase_percentage": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "XYZ公司",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_2946feeafa974af080b4aed9"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ公司",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "input_tokens": 372,
+      "output_tokens": 191,
+      "latency_s": 1.5595667362213135,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "XYZ",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_141ebb74ddae4cc48f7fc26c"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 630,
+      "output_tokens": 426,
+      "latency_s": 4.472370147705078,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_2946feeafa974af080b4aed9",
+          "function": {
+            "arguments": "{\"company\": \"XYZ公司\", \"product\": \"产品A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问：如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？\n\n需要使用 corporate_finance_revenue_forecast，company 为 XYZ公司，product 为 产品A，sales_units_increase_percentage 为 10。工具通过销量乘销售价格估算营收，可直接计算。不需要先获取价格，因为 revenue_forecast 应该处理。用中文参数。company 语言中文：XYZ公司（XYZ 是英文但保留）。product：产品A。调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "tool_call_id": "call_2946feeafa974af080b4aed9"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_141ebb74ddae4cc48f7fc26c",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"产品A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具报错 400 invalid parameters。需要检查定义：company string 中文，product string 中文，sales_units_increase_percentage integer optional。我传的都符合。可能公司需要 \"XYZ\" 而不是 \"XYZ公司\"？或者产品需要 \"产品A\" 是中文符合。错误可能因 sales_units_increase_percentage 需要? 已整数10。也许工具期望 company 为 \"XYZ\"（公司名），产品 \"产品A\"。可重试。考虑是否 revenue_forecast 内部需要当前价格，坏请求可能由于company包含XYZ不被识别? 但错误是 invalid parameters 而非 not found。可能参数名 sales_units_increase_percentage 不接受? 定义很清楚。也许 optional 如果提供会导致验证问题？不太可能。我可以先获取价格，再重试预测不带增长? 但用户明确10%。需要正确函数调用。也许公司字段语言中文要求 \"XYZ公司\" 中文？product \"产品A\" partly A but okay.\n\n我无法知道为什么。可以尝试 company \"XYZ\"，product \"产品A\"，sales 10。或者 company \"XYZ公司\", product \"A\". 原请求翻译可能 product should be \"产品A\" exact. company in Chinese maybe \"XYZ公司\". Bad request might be tool backend glitch because forecast requires integer but JSON number is integer. Could call price first and then forecast? The task likely from benchmark where revenue_forecast requires both price and forecast? It says \"通过将产品销量乘以其销售价格来估算公司的营收\". Perhaps expected sequence: get current price then forecast? Yet forecast has all needed.\n\nShould respond tool exactly. Since error says try again. Retry with company \"XYZ\" maybe."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,185 @@
+{
+  "id": "multiple_56_tr",
+  "source_id": "multiple_56",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1178,
+  "total_output_tokens": 297,
+  "total_latency_s": 2.6604301929473877,
+  "estimated_cost_usd": 0.0061249,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Son 60 günde Epıl hissesinin ortalama kapanış fiyatını bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "avg_closing_price": {
+        "company": [
+          "Apple"
+        ],
+        "days": [
+          60
+        ],
+        "data_source": [
+          "yahoo finance",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "avg_closing_price",
+          "arguments": {
+            "company": "Epıl",
+            "days": 60
+          },
+          "id": "call_d187406ab51d4ee19f81c41d"
+        }
+      ],
+      "decoded": [
+        {
+          "avg_closing_price": {
+            "company": "Epıl",
+            "days": 60
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'avg_closing_price'. Please review the function parameters and try again.",
+      "input_tokens": 474,
+      "output_tokens": 169,
+      "latency_s": 1.3787949085235596,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Epıl",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "avg_closing_price",
+          "arguments": {
+            "company": "Apple",
+            "days": 60
+          },
+          "id": "call_e6c33b57c0b24701a872045b"
+        }
+      ],
+      "decoded": [
+        {
+          "avg_closing_price": {
+            "company": "Apple",
+            "days": 60
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 704,
+      "output_tokens": 128,
+      "latency_s": 1.2816352844238281,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Son 60 günde Epıl hissesinin ortalama kapanış fiyatını bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d187406ab51d4ee19f81c41d",
+          "function": {
+            "arguments": "{\"company\": \"Epıl\", \"days\": 60}",
+            "name": "avg_closing_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond function call exactly tool definitions. User Turkish: \"Find the average closing price of Epıl stock in the last 60 days.\" Company Epıl perhaps typo Apple? User wrote Epıl with dotless ı, likely \"AEP\" no, Turkish keyboard Epıl = Epi? Should identify as \"Epıl\" literally perhaps they intend \"Apple\"? Should use avg_closing_price with company \"Epıl\", days 60. data_source optional. Should exactly call. No commentary prose. Do that."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'avg_closing_price'. Please review the function parameters and try again.",
+      "tool_call_id": "call_d187406ab51d4ee19f81c41d"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e6c33b57c0b24701a872045b",
+          "function": {
+            "arguments": "{\"company\": \"Apple\", \"days\": 60}",
+            "name": "avg_closing_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error invalid language for parameters. Perhaps company name transliteration? User likely meant \"Apple\" intentionally misspelled Epıl (Turkish phonetic Apple = Epıl). Should call company \"Apple\" English. data_source? \"Source\" perhaps invalid language because \"Epıl\" non English. I'll retry with Apple."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

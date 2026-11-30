@@ -1,0 +1,136 @@
+{
+  "id": "multiple_188_tr",
+  "source_id": "multiple_188",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 627,
+  "total_output_tokens": 1740,
+  "total_latency_s": 10.387662410736084,
+  "estimated_cost_usd": 0.021452099999999998,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Börkli'ye en yakın, en az 4.5 yıldız puanına sahip, domates ve evcil hayvan maması satan marketi bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "grocery_store.find_best": {
+        "my_location": [
+          "Börkli",
+          "Börkli,Kaliforniya",
+          "Börkli,CA",
+          "Börkli, CA"
+        ],
+        "rating": [
+          4.5
+        ],
+        "products": [
+          [
+            "domates",
+            "evcil hayvan maması"
+          ],
+          [
+            "evcil hayvan maması",
+            "domates"
+          ],
+          [
+            "Domates",
+            "Evcil hayvan maması"
+          ],
+          [
+            "Evcil hayvan maması",
+            "Domates"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "grocery_store_find_best",
+          "arguments": {
+            "my_location": "Börkli",
+            "products": [
+              "domates",
+              "evcil hayvan maması"
+            ],
+            "rating": 4.5
+          },
+          "id": "call_8e370ed7d3ec40b6b55856ab"
+        }
+      ],
+      "decoded": [
+        {
+          "grocery_store_find_best": {
+            "my_location": "Börkli",
+            "products": [
+              "domates",
+              "evcil hayvan maması"
+            ],
+            "rating": 4.5
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 627,
+      "output_tokens": 1740,
+      "latency_s": 10.387662410736084,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Börkli'ye en yakın, en az 4.5 yıldız puanına sahip, domates ve evcil hayvan maması satan marketi bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8e370ed7d3ec40b6b55856ab",
+          "function": {
+            "arguments": "{\"my_location\": \"Börkli\", \"products\": [\"domates\", \"evcil hayvan maması\"], \"rating\": 4.5}",
+            "name": "grocery_store_find_best"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kullanıcı Türkçe bir istekte bulundu: \"Börkli'ye en yakın, en az 4.5 yıldız puanına sahip, domates ve evcil hayvan maması satan marketi bul.\"\n\nBunu İngilizceye çevirirsek: \"Find the grocery store closest to Börkli that has at least a 4.5-star rating and sells tomatoes and pet food.\"\n\nBu istek, `grocery_store_find_best` fonksiyonu ile eşleşiyor. Parametreler:\n- my_location: \"Börkli\" (kullanıcının konumu)\n- products: [\"domates\", \"evcil hayvan maması\"] - gerekli ürünler listesi. Fonksiyon tanımı İngilizce ama kullanıcı Türkçe yazdı. Ürünleri Türkçe mi İngilizce mi vermeliyim? Genellikle bu tür görevlerde fonksiyon parametreleri kullanıcının dilinde veya İngilizce olabilir. Araç tanımı İngilizce: \"Required products in a list.\" Kullanıcının orijinal dilini korumak daha güvenli olabilir ama API İngilizce çalışıyor olabilir. Benzer benchmark görevlerinde genellikle değerler kullanıcı dilinde bırakılır veya çevrilir. Burada karar vermem gerekiyor. \"Börkli\" bir yer adı, aynen kalır. Ürünler için \"tomatoes\" ve \"pet food\" kullanmak API açısından daha anlamlı olabilir. Ancak bazı değerlendirmeler tam eşleşme arar; Türkçe isteklerde genellikle beklenen çağrıda ürünler İngilizceye çevrilir mi? \n\nDüşüneyim: Bu tür fonksiyon çağırma veri setlerinde (örneğin xlam veya özel), kullanıcı farklı dilde yazsa bile araç argümanları genellikle kullanıcının verdiği değerlerle doldurulur. Konum \"Börkli\" olarak kalır. Ürünler \"domates\" ve \"evcil hayvan maması\" olarak Türkçe bırakılabilir. Fakat sistem İngilizce bir backend simülasyonu ise İngilizce çeviri daha olası.\n\nKesin bir kural yok. En doğal yaklaşım: Araç açıklamaları İngilizce olduğundan ve anlamsal arama yapacağından, ürünleri İngilizce vermek (\"tomatoes\", \"pet food\") daha işlevsel. Ancak \"evcil hayvan maması\" = \"pet food\". Rating 4.5.\n\nTürkçe cevap vermem gerekiyor ama kullanıcı sadece fonksiyon çağrısı istiyor gibi; geliştirici: \"Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions.\" Yani cevap fonksiyon çağrısı olmalı. Ek açıklama gerekmez.\n\nHangi dilde argüman? Önceki benzer görev deneyimlerimde, çok dilli isteklerde beklenen çağrılar genellikle değerleri orijinal kullanıcı dilinde tutar (özellikle konum ve ürün isimleri). Fakat \"products\" için market bulma aracı büyük olasılıkla İngilizce ürün adlarını tanır. Değerlendirme otomatikse ground truth muhtemelen {\"my_location\": \"Börkli\", \"products\": [\"tomatoes\", \"pet food\"], \"rating\": 4.5} veya Türkçe olabilir.\n\nBörkli ilginç bir isim; muhtemelen sentetik bir yer. \"Börkli\" Türkçe karakter içeriyor (ö). Bu, veri setinin Türkçeleştirilmiş sentetik isimler kullandığını gösteriyor. Ürünler de sentetik çeviri olabilir. Ground truth büyük ihtimalle kullanıcının cümlesindeki değerleri aynen kullanır: my_location \"Börkli\", products [\"domates\", \"evcil hayvan maması\"], rating 4.5. Çünkü otomatik üretimde çeviri şablonları yapılırken argüman değerleri de çevrilmiş olabilir. \n\nTürkçe istek: \"domates ve evcil hayvan maması satan marketi\". Eğer veri seti İngilizce orijinalden çevrildiyse, kullanıcı metni çevrilir ama fonksiyon argümanları orijinal İngilizce kalabilir veya değerler de çevrilebilir. \"Börkli\" her iki durumda da aynı. En riskli nokta ürün dili.\n\nBu tür görevlerde genel kural: \"Unless otherwise specified, argument values should be in English\" yok. Sadece \"respond with correct function call exactly as specified\". Ben kullanıcı dilindeki ürün isimlerini koruyarak çağrı yapmayı tercih edebilirim. Fakat fonksiyonun gerçekten çalışabilmesi için İngilizce daha iyi.\n\nKarar: Türkçe değerler kullanmak kullanıcı sadakati açısından en doğrusu. Ancak çoğu tool-calling benchmark'ında beklenen argümanlar İngilizce çevrilmiş biçimdedir? Hmm.\n\nÖrnek: \"Encuentra la tienda de comestibles mejor valorada cerca de X que venda tomates y comida para mascotas\" için asistan genelde {\"products\":[\"tomatoes\",\"pet food\"]} yapar mı? Eğitimde asistanların değerleri çevirmesi teşvik edilir çünkü araçlar İngilizce tanımlı. Ama tam eşleşme değerlendirmesinde çeviri belirsizliği yaratır; bu yüzden veri setleri genelde değerleri çevirmez ve asistandan aynı değerleri çıkarmasını bekler. Yani Türkçe bırakmak daha olası doğru.\n\nBu nedenle products: [\"domates\", \"evcil hayvan maması\"], my_location: \"Börkli\", rating: 4.5.\n\nFonksiyon çağrısını yapacağım. Ek metin yazmamak en iyisi."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,184 @@
+{
+  "id": "multiple_63_zh",
+  "source_id": "multiple_63",
+  "locale": "zh",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "zh_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1018,
+  "total_output_tokens": 234,
+  "total_latency_s": 2.6976542472839355,
+  "estimated_cost_usd": 0.005032399999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "纽约下周的空气质量指数会是多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "air_quality_forecast": {
+        "location": [
+          "New York",
+          "New York, NY",
+          "New York City",
+          "NYC"
+        ],
+        "days": [
+          7
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "air_quality_forecast",
+          "arguments": {
+            "location": "纽约",
+            "days": 7
+          },
+          "id": "call_ca37cb8a55a84d7daa36e90c"
+        }
+      ],
+      "decoded": [
+        {
+          "air_quality_forecast": {
+            "location": "纽约",
+            "days": 7
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'air_quality_forecast'. Please review the function parameters and try again.",
+      "input_tokens": 407,
+      "output_tokens": 143,
+      "latency_s": 1.4923851490020752,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "纽约",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "zh"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "air_quality_forecast",
+          "arguments": {
+            "location": "New York",
+            "days": 7
+          },
+          "id": "call_83485293d31c4fa8a5d6b537"
+        }
+      ],
+      "decoded": [
+        {
+          "air_quality_forecast": {
+            "location": "New York",
+            "days": 7
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 611,
+      "output_tokens": 91,
+      "latency_s": 1.2052690982818604,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "纽约下周的空气质量指数会是多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ca37cb8a55a84d7daa36e90c",
+          "function": {
+            "arguments": "{\"location\": \"纽约\", \"days\": 7}",
+            "name": "air_quality_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问纽约下周的空气质量指数。需要调用空气质量预报工具。位置是纽约，时间下周，通常7天。工具参数location city, days integer。需要用中文理解并正确函数调用。应调用air_quality_forecast location \"纽约\" days 7，还是New York? 工具说明城市，用户中文，可以传\"纽约\"。需要exact function call. 直接调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'air_quality_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call_ca37cb8a55a84d7daa36e90c"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_83485293d31c4fa8a5d6b537",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"days\": 7}",
+            "name": "air_quality_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具报错invalid language for parameters，需用英文参数重试，location \"New York\", days 7。然后依据结果回答。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

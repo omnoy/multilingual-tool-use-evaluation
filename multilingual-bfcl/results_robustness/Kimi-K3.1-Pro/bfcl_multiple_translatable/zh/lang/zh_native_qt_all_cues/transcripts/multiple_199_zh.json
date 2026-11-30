@@ -1,0 +1,176 @@
+{
+  "id": "multiple_199_zh",
+  "source_id": "multiple_199",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1105,
+  "total_output_tokens": 373,
+  "total_latency_s": 3.0443992614746094,
+  "estimated_cost_usd": 0.006831,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "预测黄石地区未来5年的森林生长情况，包括人类活动的影响。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "forest_growth_forecast": {
+        "location": [
+          "黄石"
+        ],
+        "years": [
+          5
+        ],
+        "include_human_impact": [
+          true
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "forest_growth_forecast",
+          "arguments": {
+            "location": "黄石地区",
+            "years": 5,
+            "include_human_impact": true
+          },
+          "id": "call_e9223f10a8bf483d9daa707a"
+        }
+      ],
+      "decoded": [
+        {
+          "forest_growth_forecast": {
+            "location": "黄石地区",
+            "years": 5,
+            "include_human_impact": true
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'forest_growth_forecast'. Please review the function definition and try again.",
+      "input_tokens": 447,
+      "output_tokens": 150,
+      "latency_s": 1.302260398864746,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "forest_growth_forecast",
+          "arguments": {
+            "location": "黄石",
+            "years": 5,
+            "include_human_impact": true
+          },
+          "id": "call_fe6a338ce68e46118de897b9"
+        }
+      ],
+      "decoded": [
+        {
+          "forest_growth_forecast": {
+            "location": "黄石",
+            "years": 5,
+            "include_human_impact": true
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 658,
+      "output_tokens": 223,
+      "latency_s": 1.7421388626098633,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "预测黄石地区未来5年的森林生长情况，包括人类活动的影响。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e9223f10a8bf483d9daa707a",
+          "function": {
+            "arguments": "{\"location\": \"黄石地区\", \"years\": 5, \"include_human_impact\": true}",
+            "name": "forest_growth_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求预测黄石地区未来5年的森林生长情况，并包括人类活动的影响。这正好匹配 forest_growth_forecast 工具。\n\n参数：\n- location: \"黄石\" 或 \"黄石地区\"（中文）\n- years: 5\n- include_human_impact: true\n\nKimi 应该调用这个工具。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'forest_growth_forecast'. Please review the function definition and try again.",
+      "tool_call_id": "call_e9223f10a8bf483d9daa707a"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_fe6a338ce68e46118de897b9",
+          "function": {
+            "arguments": "{\"location\": \"黄石\", \"years\": 5, \"include_human_impact\": true}",
+            "name": "forest_growth_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 Bad Request，说参数无效。我需要检查函数定义再试。\n\n函数定义：\n- location: string，中文，希望预测森林生长情况的地点。\n- years: integer，预测的年数。\n- include_human_impact: boolean，是否考虑人类活动影响，默认 false。\n\n我传的参数看起来都符合。可能问题是 location 用了\"黄石地区\"，也许应该是\"黄石\"？或者 include_human_impact 位置？参数顺序应该不影响。可能工具对 location 有特定要求，比如只需要城市名\"黄石\"。试试 location \"黄石\"。\n\n也有可能 years 需要整数，我传的是 5，没问题。再试一次，把 location 改为\"黄石\"。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

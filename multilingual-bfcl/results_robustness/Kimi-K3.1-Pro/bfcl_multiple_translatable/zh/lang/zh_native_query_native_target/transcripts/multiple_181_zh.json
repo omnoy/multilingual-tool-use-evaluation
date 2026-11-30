@@ -1,0 +1,182 @@
+{
+  "id": "multiple_181_zh",
+  "source_id": "multiple_181",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1517,
+  "total_output_tokens": 426,
+  "total_latency_s": 3.4192299842834473,
+  "estimated_cost_usd": 0.008388099999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "请提供利物浦足球俱乐部最近一场比赛的详细信息，包括比赛统计数据。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "soccer.get_last_match": {
+        "team_name": [
+          "利物浦足球俱乐部",
+          "利物浦"
+        ],
+        "include_stats": [
+          true
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "soccer_get_last_match",
+          "arguments": {
+            "team_name": "Liverpool",
+            "include_stats": true
+          },
+          "id": "call_e8f43c4526014587b685e947"
+        }
+      ],
+      "decoded": [
+        {
+          "soccer_get_last_match": {
+            "team_name": "Liverpool",
+            "include_stats": true
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'soccer_get_last_match'. Please review the function parameters and try again.",
+      "input_tokens": 651,
+      "output_tokens": 152,
+      "latency_s": 1.1993818283081055,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "team_name",
+            "value": "Liverpool",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "soccer_get_last_match",
+          "arguments": {
+            "team_name": "利物浦",
+            "include_stats": true
+          },
+          "id": "call_2fa51bcc709e46788b034c0b"
+        }
+      ],
+      "decoded": [
+        {
+          "soccer_get_last_match": {
+            "team_name": "利物浦",
+            "include_stats": true
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 866,
+      "output_tokens": 274,
+      "latency_s": 2.219848155975342,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "请提供利物浦足球俱乐部最近一场比赛的详细信息，包括比赛统计数据。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e8f43c4526014587b685e947",
+          "function": {
+            "arguments": "{\"team_name\": \"Liverpool\", \"include_stats\": true}",
+            "name": "soccer_get_last_match"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户请求利物浦足球俱乐部最近一场比赛的详细信息，包括比赛统计数据。Kimi 应该调用 soccer_get_last_match 工具，team_name 为 \"Liverpool\" 或 \"利物浦\"，include_stats 为 true。工具可能期望英文名称，利物浦足球俱乐部的英文是 Liverpool F.C. 或 Liverpool。用 \"Liverpool\" 比较合适，include_stats true。Kimi 直接调用工具即可。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'soccer_get_last_match'. Please review the function parameters and try again.",
+      "tool_call_id": "call_e8f43c4526014587b685e947"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_2fa51bcc709e46788b034c0b",
+          "function": {
+            "arguments": "{\"team_name\": \"利物浦\", \"include_stats\": true}",
+            "name": "soccer_get_last_match"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求提供利物浦足球俱乐部最近一场比赛的详细信息，包括比赛统计数据。我之前调用了 soccer_get_last_match，team_name 为 \"Liverpool\"，include_stats 为 true，但返回 400 Bad Request: invalid language for parameters in function 'soccer_get_last_match'。这个错误提示参数语言无效，可能意味着 team_name 需要用中文？因为用户用中文写，系统提示说用户将用中文写，理解中文请求并按工具定义正确调用函数。错误 \"invalid language for parameters\" 可能表示参数必须用中文，或者工具 Accept 的参数语言不对。需要考虑 soccer 工具可能只接受中文队名，如 \"利物浦\"。我第一次用 English Liverpool 触发 invalid language，说明它可能要求中文参数。应重试 team_name \"利物浦\"，include_stats true。是否用 \"利物浦足球俱乐部\"？工具指定 soccer club name，可接受 \"利物浦\"。最可能 expected call 是 team_name: \"利物浦\", include_stats: true。需要直接调用。注意不要回应过多。我再试中文。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

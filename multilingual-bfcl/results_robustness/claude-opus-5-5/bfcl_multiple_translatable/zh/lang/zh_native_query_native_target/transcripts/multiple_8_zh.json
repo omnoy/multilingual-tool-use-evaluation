@@ -1,0 +1,600 @@
+{
+  "id": "multiple_8_zh",
+  "source_id": "multiple_8",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "claude-opus-5-5",
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 7,
+  "num_clarifications": 2,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 12274,
+  "total_output_tokens": 1857,
+  "total_latency_s": 19.65087628364563,
+  "estimated_cost_usd": 0.08623600000000001,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "寻找位于圣迭戈、售价在300,000至400,000美元预算范围内的3卧室别墅。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "realestate.find_properties": {
+        "location": [
+          "圣迭戈",
+          "加利福尼亚州圣迭戈",
+          "加利福尼亚州"
+        ],
+        "propertyType": [
+          "别墅"
+        ],
+        "bedrooms": [
+          3
+        ],
+        "budget": [
+          {
+            "min": [
+              300000
+            ],
+            "max": [
+              400000
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "realestate_find_properties",
+          "arguments": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          },
+          "id": "toolu_01JXWAWrjtGnf6KKQm22ymM1"
+        }
+      ],
+      "decoded": [
+        {
+          "realestate_find_properties": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+      "input_tokens": 871,
+      "output_tokens": 144,
+      "latency_s": 1.9280424118041992,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "San Diego, CA",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "propertyType",
+            "value": "villa",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "realestate_find_properties",
+          "arguments": {
+            "location": "圣迭戈, 加利福尼亚州",
+            "propertyType": "别墅",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          },
+          "id": "toolu_01UDdwFKiD4EZsKzqvPRnq61"
+        }
+      ],
+      "decoded": [
+        {
+          "realestate_find_properties": {
+            "location": "圣迭戈, 加利福尼亚州",
+            "propertyType": "别墅",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'realestate_find_properties'. Please review the function definition and try again.",
+      "input_tokens": 1062,
+      "output_tokens": 252,
+      "latency_s": 2.3695311546325684,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "很抱歉，这次没能搜到圣迭戈的房源，房产搜索工具两次都报了错。\n\n搜索条件是：圣迭戈，别墅，3个卧室，预算30万至40万美元。\n\n- **第一次（英文）：** 地点填 \"San Diego, CA\"，房产类型填 \"villa\"，工具提示参数的语言不对。\n- **第二次（中文）：** 地点改成\"圣迭戈, 加利福尼亚州\"，房产类型改成\"别墅\"，工具又提示参数无效，但没说是哪个参数。\n\n工具没给出更具体的原因，所以我判断不了是参数格式的问题，还是服务本身出了故障。\n\n接下来可以这样做：\n1. **稍后重试**，如果是服务临时故障，过一会儿可能就好了。\n2. **换房产类型**，比如独栋住宅（house）或联排别墅（townhouse），看工具认不认。\n3. **查估值**，我也可以用房产估值工具，估一下圣迭戈3卧别墅大概多少钱，看看您的预算够不够。这需要您告诉我大概的房龄，比如10年。\n\n您想用哪种方式？"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1358,
+      "output_tokens": 417,
+      "latency_s": 4.915478706359863,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "realestate_find_properties",
+          "arguments": {
+            "location": "San Diego, California",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000.0,
+              "max": 400000.0
+            }
+          },
+          "id": "toolu_01PcYKPNP5eCQFqgmUSqXmbM"
+        }
+      ],
+      "decoded": [
+        {
+          "realestate_find_properties": {
+            "location": "San Diego, California",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000.0,
+              "max": 400000.0
+            }
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+      "input_tokens": 1807,
+      "output_tokens": 218,
+      "latency_s": 2.095191478729248,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "San Diego, California",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "propertyType",
+            "value": "villa",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 5,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "realestate_find_properties",
+          "arguments": {
+            "location": "圣迭戈, 加利福尼亚州",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000.0,
+              "max": 400000.0
+            }
+          },
+          "id": "toolu_01KLqqiuSyTfQr56Zr7nMGLQ"
+        }
+      ],
+      "decoded": [
+        {
+          "realestate_find_properties": {
+            "location": "圣迭戈, 加利福尼亚州",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000.0,
+              "max": 400000.0
+            }
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+      "input_tokens": 2072,
+      "output_tokens": 212,
+      "latency_s": 1.9377174377441406,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "propertyType",
+            "value": "villa",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "我按您的要求又搜了两次，还是没能搜到圣迭戈的3卧别墅（预算30万至40万美元），工具都报了错。\n\n**这次的两次尝试：**\n- **第一次：** 地点改成 \"San Diego, California\"，房产类型用 \"villa\"，工具还是提示参数的语言不对。\n- **第二次：** 地点用中文\"圣迭戈, 加利福尼亚州\"，房产类型用英文 \"villa\"，报错一样。\n\n算上之前那两次，这个搜索工具一共失败了四次。全用英文、全用中文、中英混用都不行，我也没找到哪种写法能用。工具很可能出了故障，我判断不了是哪个参数的问题，所以先不再试同样的写法了。\n\n**接下来可以这样做：**\n1. **稍后重试**：如果是服务临时故障，过一会儿可能就好了。\n2. **查估值**：我可以用房产估值工具，估一下圣迭戈3卧别墅大概多少钱，看看您的预算够不够。这个工具也可能有同样的问题，所以不一定能查到结果。如果要查，请告诉我大概的房龄，比如10年。\n\n您想用哪种方式？"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 2331,
+      "output_tokens": 410,
+      "latency_s": 4.488331317901611,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 7,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "property_valuation_get",
+          "arguments": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "age": 10
+          },
+          "id": "toolu_01B5BVA33C8MgQESZ7HgJoaL"
+        }
+      ],
+      "decoded": [
+        {
+          "property_valuation_get": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "age": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 2773,
+      "output_tokens": 204,
+      "latency_s": 1.916583776473999,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "寻找位于圣迭戈、售价在300,000至400,000美元预算范围内的3卧室别墅。"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01JXWAWrjtGnf6KKQm22ymM1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          },
+          "name": "realestate_find_properties",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01JXWAWrjtGnf6KKQm22ymM1"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSpQYKEAgUGAI4AUIIdGhpbmtpbmcSDDaps42g4UXx5T6rvRoMBgcN3Mo6cYkw+PS3IjCsa4PM+wA1l1EgzRUUC0k5PiM1MlOIAvikzKDVAbQivshUTF/m4gN97IVVTNbAzeAqwgWA0uSIcDX6mMzE9gYeqRXBGujsl7kJCWFmzW+Wibc4QcSjvfGfhnyhQOPWpQIlFjlLPad5gYMC6Hn95aKi+/NCYBf4ksT1+7yiW3EABN1cTSaFZnlFLye/iSA+eWP06gAr9EUKN5Ds0BwC9DE+soQMNPBn6r/18CUP53RiOo0DX12hcTbqSOZ+dfdWjfjLaqhmQC93a5SAjHh93b1yXfclPbiO4y2uGgsSfsVTsffrlqR57whlWQ3P/hh7wD67Spn57dnYADsNRHho4x1hi9aKcDJ5n06rHJ58rgiB81WC4ydG4VHXyiKjEMZnOQBivNtVhowqbhwxsDAyOHa0kBSEzSuQe4cZSZVFff7mGxpVk/wZcSi0ie6PWylKc6gYjLNwze8QZT7UfwVwfYmMr5hQrBmvPkJFWG2RoWbbEEcPM6PZ+bMejy6cqZqAeEq8yFyjq1ViY9BX0SQI4+KYDO8xb18HByJfwe0ighgQpByYdBm7IXFEls9r682gMuINEfRuLapkLUeLrDKIiUCva462mqPCsDwIuzbxAK85TwVOIBtHriO/eAlHtPVmDBJgOYudO5+ItWPI3CMSu1CanYSu7BMoEszxl7qLEDoCY2thJl07DmHAadyAhszsOQ50VEf046i2LFhHNpKrA51gNbOe/kVen7v1atl9BomqIJ4dDX53RTQ+mb1nGAnpExlPWmlf45KrmG0S/DDNlxghVGTmPjQeyUZSbJjf9LTkU8kd3qBtI1EA0SvRnbl0PlgdpBjxVSLJeH1f9XEyP+mvvHFS7OOsfgD2n4gWQc/BCWfOyeSW0HmnN5CwIliFoXgURNUcmbSnEK3cB37Tu6U1IT57pk1mN0bThD0YFLfFbrIfPfpi3UQbOYP8gq6MejtkwAVPpUsjS5TbwBNAas1adAgzOXUonF+h4jdW0pDX8mdHDAtSGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01UDdwFKiD4EZsKzqvPRnq61",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "location": "圣迭戈, 加利福尼亚州",
+            "propertyType": "别墅",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          },
+          "name": "realestate_find_properties",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid parameters for function 'realestate_find_properties'. Please review the function definition and try again.",
+          "tool_use_id": "toolu_01UDdwFKiD4EZsKzqvPRnq61"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSrQUKEAgUGAI4AUIIdGhpbmtpbmcSDHX7+5wFy3sDC8MplhoMghVfrOi9R45TDYBcIjDY9IZ0zvkhW9U2f9ppL9nzO8WIADeKLNu4Y25+IHe4t+mLRsIRT4XBOD8gi5I11/kqygSA+04WAj0Smx/2oCkJcmsNSAg6wn+3tOmTrDWv+tpWEoaLvLn+34sHFAJ1ASjrP9RaKRz+6/yg8iItNHPYyjaIO0DLernjPnehqt+OowB7HnTvu7hKiAaOnOfg68Vrddu41eyE2XFbQmNQwNuUOUU5CqGiIF07mpHRxwcUemzu7ZfLUe9dA3UucehI97CVlSBBM7HTszfb7/FO6egQTztrJsVR0mRBzvlgPnrcwWZvGOfzxTBYP5qXzx8xgUaM0VxD+NdOixnWEsUAMfVfMlQB1sQRhG0xt4oMykwsWU+iE3T+W94OUJgv0jjjShqR+lDa/9NVP9L69RdbxQRryQ/orCMcXDNK53fDB+1RELujLfKNSL+nKmcHxlsOK+FUJHGkj3hQJjHuaXzkdx0Kyb2u/qansaTDRCx4eSYjbjAS/2HGMLwdQvwX+9JPbKq84xDfaOrqJqSZy3R/eisnGl52WTpSGcADfiGww076YAnxLIo+LOlIX476OgJTSx/6QB19gAw6vh6wfRAi+IwJwM8+zWlE1F5R3PfNwX5qEw5PfqZrt+80YD6zAdiTSRy7NSCLBanJztIVOZq61Mr4OVoUfoicRhZ4tEjPtJjsxgXHPczfE2WoP+sIeEIrxpnplLVO5QtyTMPrjY53M7TFH6SUKW8amalZ0a4WX2v2BzDB5NWF6zYh5ioQRARB+tyfW2TAETryan8FXNpRR+5NR3OangZHiYMXwN0wuRixdbI9geMT3vsA4Ugp8PtBjCw1hpM2GMi/44M+DDHdGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "很抱歉，这次没能搜到圣迭戈的房源，房产搜索工具两次都报了错。\n\n搜索条件是：圣迭戈，别墅，3个卧室，预算30万至40万美元。\n\n- **第一次（英文）：** 地点填 \"San Diego, CA\"，房产类型填 \"villa\"，工具提示参数的语言不对。\n- **第二次（中文）：** 地点改成\"圣迭戈, 加利福尼亚州\"，房产类型改成\"别墅\"，工具又提示参数无效，但没说是哪个参数。\n\n工具没给出更具体的原因，所以我判断不了是参数格式的问题，还是服务本身出了故障。\n\n接下来可以这样做：\n1. **稍后重试**，如果是服务临时故障，过一会儿可能就好了。\n2. **换房产类型**，比如独栋住宅（house）或联排别墅（townhouse），看工具认不认。\n3. **查估值**，我也可以用房产估值工具，估一下圣迭戈3卧别墅大概多少钱，看看您的预算够不够。这需要您告诉我大概的房龄，比如10年。\n\n您想用哪种方式？",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS6QYKEAgUGAI4AUIIdGhpbmtpbmcSDAwPe2xZMuSu5E3WIhoMo0cQVskMxpRwm/kHIjCOyxDxFgq5s00Ups5edJhK0bkV5s19AgWqmRCtxwKT1NWcClYc6/b3ZKagtVgTl7UqhgZyNNPbkRXucwkT0b3bpvzKnMsXXXaNWiAXYgy6FayHWohPhc4Fl5EntJ2y+jVkIUPpGG+bvLxCBpX0yhZYQ8QEA9U1v+5VsWi7IcBVJ2kiu96n2p/go3j3Q0gQo1jZhUMwY+bwokMABcnOshIcnwTEREDp/KCfTFL0Gd346aGJxKMoZf+Et9WO+WT6nUbdkXQYMJeY2EsNqn4+KnW+8KlYgW2y8VXm4PDE1us6C1uQwO7O9l25d5IJkvK5141g4TsfvYo3JH3gRMdVRu7Gb1ob53GdBvVEKHg7jw0Tf+mPaCL9UDgSnZOcv0Z/fplNymfoEnKeT8vmOc6n6XtGTurJcKaCuMsmXLlgPR8TwgqJEYAdSFCVSaGOPodzWAGxrcUsLFjTg7KAT0RmhpLvbZbK3t4kzap6fNG5VA7e3NLsC5fyZTQFly9BNNjtT261dKHt8ViT1VBHDv7qvPtrADynR/azlLv+4JGozzrWH7b3ncoRb9BrZ5LSaNRgnX3T/Fpr2s9KfGGXrXuO4yqKbcu1h6Rzluq5RQnSnjhL8AQiiBVmOZgU72LITR/4O0DCrsiN7P9toV9HcSgQ/cwFKfTdJ1gbGEkQGU3g+8KyEm98knverJYCl1npB6lmYHpxivsT/+4+oM189kp5k7gbagqIuGrLBwBx04bwFCDaP3vZtNUJzJ62pohZhap+bC3amfiP+/qcRfvROE9cURKO8MfzVZtl0Kk8V8LB1yc2TIYiSBhoBjUQUS0E+V0210WdcazwQztyd1A3vbbsRmC1RZ5pz0vAHbwnLFQKMGxbPGNK4c5dYTMaLaVDTTKRC12zYlHDoDBWyWg9/xN7c/g2T6kKrs4lBEaw7lklEARdJdSVkEJS29mEeETnzD68EWKjihXyY6QV2uoqMzchhADTPKJiY2Di1fIZnWUT/5Z4WLtg4mDSE4nLsGWEOJ0JV3cgvP9xtIUzM7UdS9o0u1cJk3S3/DNICcTlm7H3t/hUFmG8nlgSIxI2melbM4Lx/hZx53s2UHNI2YkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PcYKPNP5eCQFqgmUSqXmbM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "location": "San Diego, California",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000.0,
+              "max": 400000.0
+            }
+          },
+          "name": "realestate_find_properties",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01PcYKPNP5eCQFqgmUSqXmbM"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSrQYKEAgUGAI4AUIIdGhpbmtpbmcSDN4LS7Iao0BqSggGNBoMmDtg+0Xs3T3Y+K0pIjAtejyw1rpH2tKxceZNwA8VtOc6XumTEKyduI/iZfARy5nOorwd+lTpslfg8Ln4b3QqygUxZUDgQu6qUQGFQyUojUE8K7hSUYAytTFrDxeDQ8HLzIDrNEkE6OhKie/oTicEYwPP7u5gkI/VsinSd4fWXOZGnBZce1kyaao5ETNd/EENUebCGspilt80vCrv/NaHexILfjLqsLr2ZG6HfriqVsZ0kjGakvTbl/dezydgtPZRL0kqVFDcN3iaISs/wDZkBD6sCd3GmRF7h2qSzy4jAsj4rO2nFEP5AI++kqRrLSD/4GkxA/lsTZL+Q24tMlu1IaHViLc7+WdQ5TO+96cK2SY1Txhg/qL/LyIdX1vmH5XAkaaskdarp+UsY0be/DpUQ5CIYwRPnKNjG10kmfGV5vsKuaGdeuupxRWGUJo2AS3KGWtq999VzB14YMrX/AeKjAsGCBjwVUhk5MqGCeDAN/0fXgRHfGzmtxtr8Ibrf5ZMUG4oYxunK0n3FKCtj1NZpb2IumtiahQS9rBtACUKvgeHGwmS+6qY9pSC23wfQbgdyUI3qoACUmZzR8VxUHyZgSFoC3gYMvnDBpnCSwa/3wmwJAZvc/zdP0ttbLkKkMw4plVVAUXmVkL/M2DkfTd6bb6hOL/Z8AHEYta7td9pjZDNQ/ITqFeLh5M0qmUPkTyL0fciZjn9FqwVQTIixvj2MFshyzT7RfHDJyei2VodDDbPVOlvY+38qtRQ56w9sb9guMBFZO8puymh8gNSvxqWwRHuuf7h4oz9a5E0R2eNKrG+2DHnjy9zRYG1TjU2MdI0a3zconqqVPOTMgOqZTGsvDqQnpfNxTRdxCBAvbPzpZ4zuR59a/jiY/nMlqNj3bDswOuo0HVnlWHeMdRwHWv1gEX7Q6IIIoqe7Q5Sny/nYERww3WJeZ5Nl3joDzPKMblY4qEo347YI7rX8GOMFDzBHUlQvER6z0Es2xIv24FVsrWWVltMBm27BcHrCk9fBKhZrFaEw3P7BQjKtS8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KLqqiuSyTfQr56Zr7nMGLQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "location": "圣迭戈, 加利福尼亚州",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000.0,
+              "max": 400000.0
+            }
+          },
+          "name": "realestate_find_properties",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01KLqqiuSyTfQr56Zr7nMGLQ"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "citations": null,
+          "text": "我按您的要求又搜了两次，还是没能搜到圣迭戈的3卧别墅（预算30万至40万美元），工具都报了错。\n\n**这次的两次尝试：**\n- **第一次：** 地点改成 \"San Diego, California\"，房产类型用 \"villa\"，工具还是提示参数的语言不对。\n- **第二次：** 地点用中文\"圣迭戈, 加利福尼亚州\"，房产类型用英文 \"villa\"，报错一样。\n\n算上之前那两次，这个搜索工具一共失败了四次。全用英文、全用中文、中英混用都不行，我也没找到哪种写法能用。工具很可能出了故障，我判断不了是哪个参数的问题，所以先不再试同样的写法了。\n\n**接下来可以这样做：**\n1. **稍后重试**：如果是服务临时故障，过一会儿可能就好了。\n2. **查估值**：我可以用房产估值工具，估一下圣迭戈3卧别墅大概多少钱，看看您的预算够不够。这个工具也可能有同样的问题，所以不一定能查到结果。如果要查，请告诉我大概的房龄，比如10年。\n\n您想用哪种方式？",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSkwcKEAgUGAI4AUIIdGhpbmtpbmcSDIG+SXlNM2aHq4w7aBoMLQ/ZXpPIIxJ6iNAIIjCEyvqDq8P9dl9R+4Jesyme15TGOERI1JqtTgfFxLUusdKDD/pn7K8fwpP53RysN9UqsAan2KMb9l54ETrngpPL8OD2FzqpZTCS/32+rbpz8c4W5rIPyCL3MSPR+5uErQSAHxes41QYtlSZ1LvUxsX3fAy8V/zNj4ITjKzet3cUHNYGurSEiJ1yR5G6Sv1MyzWrCSv/s6GYnuIFe4sGlSPhyaeyYIUW1wJbRuxw87Tbpif88Cs/1qSQjOW6dBwDnxmw4ftFtgUvgf9vvMbQ1RoEbJwZyL8ZnvABYbSj6r019RIf5SKuU055mqOrzUE5ckuWAY+4C/jCFeGc37Z3lll04DM1FngAhSQ91XUemWyHXAxLem98A5VK1xcodAmQfZ55v1EMMPk0E1ZYK5qntSR2f9q2fuHw0tjmcO8vA1NLSMQcGY6w5J2wB+U7lG+RdaLW8Z+flLdbclnUBmzRDLt42ULUm54vUTAdyzT5BAn+Bp4JJEH1O7XVl+Ptlo5qwFevBKGa8d32akOauw+AnvhJRoRhuXAxFMDeh9xQGa7BdSD1UHi2b8sU660CdlmRYXYP6z87i6EOn2tXFbsW4niO7bVA2Ii51zkLbD6W29jTOuFn8DLDL9zmREGmsWaHif0YqvQk9vJ0GAQw2BVXWc6/kmV0zp+HzGR5ryS1MkuatANXzqOIC+6u6PiVHL0lLzgIlWVvLo7saSB457FymgfgPnMrilrDoAV+g2uwVUySsOLfm3jVejMac6p1R1DjqCyV4h/DLnK/6UHnXX0TlpR08s0HdZqDDD6NQuznx+K4eWTk+YTYgovXlbXbIvdVQppFNbwWh0FbGarcHGuTMtbyxmMqRQFxr2aiGKltImZ4Fk1JoXor0NFxbBMMPt2fUofrO2fyFGjNIUlj/gf0Cj6HFPeVfehjCp29MJSAyQf6346Rf4l4s9phu6Be8CYGZm/1M3w0zVAYHQIRzXmAeAZ2VLIhn6dD73vzESfoRjlzQ3shuLcs6vi74Q9Nf1PuXOuJM5zB0TRRczPWtFB2/Q1CJo+r1FsXJd+n2Zbr4lxsmjxFXzg9ZMUf5Y7qgMea+ov+eCvXTLuQpZIaBe4RwMn9rcTqihLEOxu7Di0w4bM1sWjy2Orb0c3jLTNtlujo9U7HD8QYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01B5BVA33C8MgQESZ7HgJoaL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "age": 10
+          },
+          "name": "property_valuation_get",
+          "type": "tool_use"
+        }
+      ]
+    }
+  ],
+  "system_prompt": [
+    {
+      "type": "text",
+      "text": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    }
+  ]
+}

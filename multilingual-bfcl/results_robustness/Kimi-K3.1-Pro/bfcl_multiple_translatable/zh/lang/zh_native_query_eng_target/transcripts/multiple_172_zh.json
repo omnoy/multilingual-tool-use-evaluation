@@ -1,0 +1,143 @@
+{
+  "id": "multiple_172_zh",
+  "source_id": "multiple_172",
+  "locale": "zh",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "zh_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1518,
+  "total_output_tokens": 267,
+  "total_latency_s": 2.9478647708892822,
+  "estimated_cost_usd": 0.0065619,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "帮我查找篮球运动员勒布朗·詹姆斯的详细资料。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "sports_db.find_athlete": {
+        "name": [
+          "Lebron James"
+        ],
+        "sport": [
+          "Basketball"
+        ],
+        "team": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"name\": \"LeBron James\", \"sport\": \"Basketball\"}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 667,
+      "output_tokens": 142,
+      "latency_s": 1.7459044456481934,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sports_db_find_athlete",
+          "arguments": {
+            "name": "LeBron James",
+            "sport": "Basketball"
+          },
+          "id": "call_5f5a6c04939b46b3b2861c89"
+        }
+      ],
+      "decoded": [
+        {
+          "sports_db_find_athlete": {
+            "name": "LeBron James",
+            "sport": "Basketball"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 851,
+      "output_tokens": 125,
+      "latency_s": 1.2019603252410889,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "帮我查找篮球运动员勒布朗·詹姆斯的详细资料。"
+    },
+    {
+      "content": "{\"name\": \"LeBron James\", \"sport\": \"Basketball\"}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "用户请求：帮我查找篮球运动员勒布朗·詹姆斯的详细资料。需要调用 sports_db_find_athlete。name full name 勒布朗·詹姆斯？工具描述 full name，运动 Basketball，team默认空可省略。需要确定英文名 LeBron James 还是中文名。 athlete full name based on full name. User Chinese. 通常这类调用用 name: \"LeBron James\", sport:\"Basketball\". 可 team \"Los Angeles Lakers\"? 用户没指定，默认空；不需要。直接调用。必须只正确函数调用，不多余。"
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_5f5a6c04939b46b3b2861c89",
+          "function": {
+            "arguments": "{\"name\": \"LeBron James\", \"sport\": \"Basketball\"}",
+            "name": "sports_db_find_athlete"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to user asks basketball athlete LeBron James detailed profile. I previously apparently output JSON plain not tool call. Now must call sports_db_find_athlete. Should have exact tool. Name perhaps \"LeBron James\", sport Basketball. Team optional omit. Do tool call."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,199 @@
+{
+  "id": "multiple_94_zh",
+  "source_id": "multiple_94",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1319,
+  "total_output_tokens": 424,
+  "total_latency_s": 3.3897650241851807,
+  "estimated_cost_usd": 0.0079097,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "我想在纽约希尔顿酒店预订一间配有大号床的套房，住3晚。你能帮我查一下价格吗？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "hotel_room_pricing.get": {
+        "hotelName": [
+          "纽约希尔顿酒店"
+        ],
+        "roomType": [
+          "配有大号床的套房"
+        ],
+        "nights": [
+          3
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "hotel_room_pricing_get",
+          "arguments": {
+            "hotelName": "New York Hilton",
+            "roomType": "Suite with Queen Bed",
+            "nights": 3
+          },
+          "id": "call_9f236e1a144a4197bb171577"
+        }
+      ],
+      "decoded": [
+        {
+          "hotel_room_pricing_get": {
+            "hotelName": "New York Hilton",
+            "roomType": "Suite with Queen Bed",
+            "nights": 3
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'hotel_room_pricing_get'. Please review the function parameters and try again.",
+      "input_tokens": 495,
+      "output_tokens": 266,
+      "latency_s": 2.0445923805236816,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "hotelName",
+            "value": "New York Hilton",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "roomType",
+            "value": "Suite with Queen Bed",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "hotel_room_pricing_get",
+          "arguments": {
+            "hotelName": "纽约希尔顿酒店",
+            "roomType": "配有大号床的套房",
+            "nights": 3
+          },
+          "id": "call_c8dc30f03ef1496d81f42358"
+        }
+      ],
+      "decoded": [
+        {
+          "hotel_room_pricing_get": {
+            "hotelName": "纽约希尔顿酒店",
+            "roomType": "配有大号床的套房",
+            "nights": 3
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 824,
+      "output_tokens": 158,
+      "latency_s": 1.345172643661499,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "我想在纽约希尔顿酒店预订一间配有大号床的套房，住3晚。你能帮我查一下价格吗？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9f236e1a144a4197bb171577",
+          "function": {
+            "arguments": "{\"hotelName\": \"New York Hilton\", \"roomType\": \"Suite with Queen Bed\", \"nights\": 3}",
+            "name": "hotel_room_pricing_get"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想在纽约希尔顿酒店预订一间配有大号床的套房，住3晚，查询价格。\n\n需要调用 hotel_room_pricing_get：\n- hotelName: 纽约希尔顿酒店，可以用英文 \"New York Hilton\" 或中文。工具没有具体限制，通常使用酒店名称。我可以用 \"New York Hilton\" 或 \"纽约希尔顿酒店\"。考虑工具可能期望英文或任意字符串。根据用户中文，保留中文也可，但为了匹配酒店名称，一般用 \"New York Hilton\"。房间类型：\"配有大号床的套房\" = \"Suite with Queen Bed\" 或者 \"Queen Bed Suite\"。nights: 3。\n\n需要注意大号床 = queen bed（queen 通常是大号床，king 是特大床）。所以 roomType = \"Suite with Queen Bed\"。\n\n直接调用工具，无需额外解释。最终应只返回函数调用，按指定格式。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'hotel_room_pricing_get'. Please review the function parameters and try again.",
+      "tool_call_id": "call_9f236e1a144a4197bb171577"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_c8dc30f03ef1496d81f42358",
+          "function": {
+            "arguments": "{\"hotelName\": \"纽约希尔顿酒店\", \"roomType\": \"配有大号床的套房\", \"nights\": 3}",
+            "name": "hotel_room_pricing_get"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 invalid language for parameters，说明参数语言不对，可能要求中文参数？酒店名我用了英文，房间类型英文。错误是 invalid language，可能要求使用中文，因为用户中文。需要重试用中文：hotelName \"纽约希尔顿酒店\"，roomType \"配有大号床的套房\"，nights 3。再试。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

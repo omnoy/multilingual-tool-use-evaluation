@@ -1,0 +1,178 @@
+{
+  "id": "multiple_27_he",
+  "source_id": "multiple_27",
+  "locale": "he",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "he_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1075,
+  "total_output_tokens": 414,
+  "total_latency_s": 3.356213092803955,
+  "estimated_cost_usd": 0.0072334999999999995,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מהו המסלול הקצר ביותר מפריז, צרפת לרומא, איטליה באמצעות תחבורה ציבורית?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "maps.shortest_path": {
+        "start_location": [
+          "Paris, France",
+          "Paris"
+        ],
+        "end_location": [
+          "Rome, Italy",
+          "Rome"
+        ],
+        "mode": [
+          "transit"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "maps_shortest_path",
+          "arguments": {
+            "start_location": "Paris, France",
+            "end_location": "Rome, Italy",
+            "mode": "public transportation"
+          },
+          "id": "call_0011f05420c5403d825b47cb"
+        }
+      ],
+      "decoded": [
+        {
+          "maps_shortest_path": {
+            "start_location": "Paris, France",
+            "end_location": "Rome, Italy",
+            "mode": "public transportation"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'maps_shortest_path'. Please review the function definition and try again.",
+      "input_tokens": 386,
+      "output_tokens": 244,
+      "latency_s": 2.043668031692505,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "maps_shortest_path",
+          "arguments": {
+            "start_location": "Paris, France",
+            "end_location": "Rome, Italy",
+            "mode": "transit"
+          },
+          "id": "call_8e9c848c99af4f1fa6055172"
+        }
+      ],
+      "decoded": [
+        {
+          "maps_shortest_path": {
+            "start_location": "Paris, France",
+            "end_location": "Rome, Italy",
+            "mode": "transit"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 689,
+      "output_tokens": 170,
+      "latency_s": 1.3125450611114502,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מהו המסלול הקצר ביותר מפריז, צרפת לרומא, איטליה באמצעות תחבורה ציבורית?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_0011f05420c5403d825b47cb",
+          "function": {
+            "arguments": "{\"start_location\": \"Paris, France\", \"end_location\": \"Rome, Italy\", \"mode\": \"public transportation\"}",
+            "name": "maps_shortest_path"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond function call exactly as specified. User Hebrew: \"What is the shortest route from Paris, France to Rome, Italy using public transportation?\" I'll call maps_shortest_path start_location \"פריז, צרפת\" or original? Tool expects names. End Rome. Mode public transportation. Perhaps mode \"public transportation\". Route string? Shortest path args start_location end_location mode. I should call. No need other. Should adhere respond function exactly. Use mode perhaps \"transit\" versus \"public transportation\". Tool description generic string, user phrasing. Likely values driving, walking, bicycling, transit? tools unknown. Use \"public transportation\". Could use English place names best. \"Paris, France\", \"Rome, Italy\". Should respond with only the tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'maps_shortest_path'. Please review the function definition and try again.",
+      "tool_call_id": "call_0011f05420c5403d825b47cb"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8e9c848c99af4f1fa6055172",
+          "function": {
+            "arguments": "{\"start_location\": \"Paris, France\", \"end_location\": \"Rome, Italy\", \"mode\": \"transit\"}",
+            "name": "maps_shortest_path"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got 400 invalid parameters. Should investigate likely mode expected \"transit\". I should retry with \"transit\". Start end perhaps Hebrew? Function definition okay. Use \"public_transport\" maybe. Should reason about tool underlying maps - common benchmark uses mode \"driving\", \"walking\", \"bicycling\", \"transit\". Google Maps API modes. User asking public transit, likely \"transit\". Call retry."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,177 @@
+{
+  "id": "multiple_13_zh",
+  "source_id": "multiple_13",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 960,
+  "total_output_tokens": 642,
+  "total_latency_s": 5.551870346069336,
+  "estimated_cost_usd": 0.009590999999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "corporate_finance.revenue_forecast": {
+        "company": [
+          "XYZ"
+        ],
+        "product": [
+          "A",
+          "产品A"
+        ],
+        "sales_units_increase_percentage": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "XYZ公司",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_22fab599bacc496c95f54e1a"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ公司",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "input_tokens": 352,
+      "output_tokens": 189,
+      "latency_s": 1.8243088722229004,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "XYZ",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_274ae2c474094f3092fab797"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 608,
+      "output_tokens": 453,
+      "latency_s": 3.7275614738464355,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_22fab599bacc496c95f54e1a",
+          "function": {
+            "arguments": "{\"company\": \"XYZ公司\", \"product\": \"产品A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问的是：如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？\n\n这需要估算营收，工具 `corporate_finance_revenue_forecast` 正好符合：通过将产品销量乘以其销售价格来估算公司的营收。参数：\n- company: \"XYZ公司\"\n- product: \"产品A\"\n- sales_units_increase_percentage: 10\n\n是否需要先调用价格工具？不需要，revenue_forecast 工具本身就可以完成。直接调用即可。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "tool_call_id": "call_22fab599bacc496c95f54e1a"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_274ae2c474094f3092fab797",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"产品A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 Bad Request，参数无效。可能需要公司名用英文 \"XYZ\"，产品名用 \"Product A\" 或 \"A\"？或者这个工具需要先查询价格？让我审视一下。\n\n函数定义：\n- company: string 要计算营收的公司\n- product: string 该公司销售的产品\n- sales_units_increase_percentage: integer 可选\n\n我传的都是符合类型的。可能是公司/产品名称不被识别？数据里可能是 \"XYZ\" 和 \"Product A\"。用户中文说 XYZ公司、产品A。常见这类 benchmark（如 Berkeley function calling? 实际是中文工具任务）中公司可能为 \"XYZ\"，产品 \"A\" 或 \"产品A\"。\n\n我可以先调用价格工具试试，以找到正确的命名？但也可能报错。尝试 revenue_forecast 用 company \"XYZ\"，product \"产品A\"。或者 product \"A\"。\n\n选择：先试 company \"XYZ公司\" 保留? 错误是 invalid parameters，不是未找到产品。也许整数需要？已传 10。\n\n可能这个环境模拟工具要求 company 必须为特定值，如 \"XYZ\"。产品可能 \"A\"。我尝试 XYZ / 产品A? 为减少调用，一次试一个最可能：company \"XYZ\", product \"产品A\"。但也有可能价格工具能获取当前售价，提供线索。\n\n考虑在不知道价格情况下，直接再调用 revenue_forecast 用英文名也许最可能。用户明确中文，工具描述中文，但很多任务数据中的公司取值往往是 \"XYZ公司\"，产品 \"产品A\"，原本是直接应该成功的。出现400可能后端期望 sales_units_increase_percentage 不传? 不，传整数没问题。\n\n也许参数错误因为公司字符串需要 \"XYZ\"（不带公司）。我尝试 company \"XYZ\", product \"产品A\", 10。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

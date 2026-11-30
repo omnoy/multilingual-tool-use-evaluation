@@ -1,0 +1,200 @@
+{
+  "id": "multiple_146_he",
+  "source_id": "multiple_146",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 995,
+  "total_output_tokens": 780,
+  "total_latency_s": 12.670807600021362,
+  "estimated_cost_usd": 0.011258500000000001,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מצא מסעדות בקרבתי ברדיוס של 10 מייל שמציעות מטבח סיני בסיאטל."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "restaurant.find_nearby": {
+        "location": [
+          "סיאטל",
+          "סיאטל, וושינגטון"
+        ],
+        "cuisine": [
+          "סיני"
+        ],
+        "max_distance": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          },
+          "id": "call_4bd5c6707f8941809dca8de4"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'restaurant_find_nearby'. Please review the function parameters and try again.",
+      "input_tokens": 396,
+      "output_tokens": 140,
+      "latency_s": 9.091272115707397,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "Seattle, WA",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "cuisine",
+            "value": "Chinese",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "סיאטל, וושינגטון",
+            "cuisine": "סיני",
+            "max_distance": 10
+          },
+          "id": "call_e6165428931e4f0b9bf4743a"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "סיאטל, וושינגטון",
+            "cuisine": "סיני",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 599,
+      "output_tokens": 640,
+      "latency_s": 3.579535484313965,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מצא מסעדות בקרבתי ברדיוס של 10 מייל שמציעות מטבח סיני בסיאטל."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_4bd5c6707f8941809dca8de4",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, WA\", \"cuisine\": \"Chinese\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need understand Hebrew: \"Find restaurants near me within a 10 mile radius that offer Chinese cuisine in Seattle.\" Should call restaurant_find_nearby cuisine Chinese location Seattle, WA max_distance 10. I'll respond with exactly the correct function call, no prose likely. Call the tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'restaurant_find_nearby'. Please review the function parameters and try again.",
+      "tool_call_id": "call_4bd5c6707f8941809dca8de4"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e6165428931e4f0b9bf4743a",
+          "function": {
+            "arguments": "{\"location\": \"סיאטל, וושינגטון\", \"cuisine\": \"סיני\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got invalid language? I used English. Perhaps location \"Seattle, Washington\" cuisine \"סיני\"? But invalid language for parameters odd. The user in Hebrew, correct call as specified. Perhaps should use location \"Seattle\" or \"סיאטל\"? The tool expects city and state. \"Seattle, WA\" English. Invalid language could indicate tool requiring user language? Should retry? Error says invalid language parameters. Could be cuisine must Hebrew? Function description English yet says invalid language. Should infer from these benchmark tasks: Sometimes tool errors if args include language unexpected? In previous tasks, typical call restaurant_find_nearby with cuisine \"Chinese\", location \"Seattle, WA\", max_distance 10 should be correct. I did. Why error? Could be enum? No. \"invalid language for parameters\" could require Hebrew values? I'll examine. User says \"מטבח סיני בסיאטל\" Chinese cuisine in Seattle. Tool wants city and state. I gave WA. Perhaps tool natural language parameter validation expects location \"Seattle, Washington\", cuisine \"סיני\"? Yet invalid language means perhaps Chinese value should be \"סיני\"? Perhaps retry with Hebrew? But developer specifically understand request Hebrew and respond correct function call exactly specified. Could be tools only accept args in same language as request? Usually benchmark multi-lingual tool use, error \"invalid language for parameters in function\" if supplied parameters wrong language? They may want English? Hmm.\n\nI'll think system generated: Tools synthetic, descriptions English. Functions return errors when language of parameters not matching? The expected response maybe call with location \"Seattle, WA\", cuisine \"Chinese\", max_distance 10. Mine exactly. Could be because max_distance integer? yes 10. Perhaps function doesn't accept WA abbreviation, and uses error generic. Retry using \"Seattle, Washington\". That is still English. If invalid language due WA? \"Seattle, WA\" is valid. Perhaps use cuisine \"סיני\" and location \"סיאטל, וושינגטון\". But then function may process? I should try once. User wants response. Tool error means review and try again. Should do so. Most plausible translate params to Hebrew per error. But function location city and state; Hebrew state could \"וושינגטון\". cuisine \"Chinese\" not invalid language. Hmm.\n\nPerhaps \"Chinese\" flagged because language should be \"Mandarin\"? No cuisine free string. \"invalid language for parameters\" could mean English not allowed in Hebrew context. So use Hebrew values: location \"סיאטל, וושינגטון\", cuisine \"סיני\". I'll call."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

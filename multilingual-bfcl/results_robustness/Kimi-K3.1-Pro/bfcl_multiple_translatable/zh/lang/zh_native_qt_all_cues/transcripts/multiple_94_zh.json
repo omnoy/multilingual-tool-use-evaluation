@@ -1,0 +1,112 @@
+{
+  "id": "multiple_94_zh",
+  "source_id": "multiple_94",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 494,
+  "total_output_tokens": 295,
+  "total_latency_s": 2.4759891033172607,
+  "estimated_cost_usd": 0.0045287,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "我想在纽约希尔顿酒店预订一间配有大号床的套房，住3晚。你能帮我查一下价格吗？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "hotel_room_pricing.get": {
+        "hotelName": [
+          "纽约希尔顿酒店"
+        ],
+        "roomType": [
+          "配有大号床的套房"
+        ],
+        "nights": [
+          3
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "hotel_room_pricing_get",
+          "arguments": {
+            "hotelName": "纽约希尔顿酒店",
+            "roomType": "配有大号床的套房",
+            "nights": 3
+          },
+          "id": "call_757eefd40d41430c9cdede5d"
+        }
+      ],
+      "decoded": [
+        {
+          "hotel_room_pricing_get": {
+            "hotelName": "纽约希尔顿酒店",
+            "roomType": "配有大号床的套房",
+            "nights": 3
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 494,
+      "output_tokens": 295,
+      "latency_s": 2.4759891033172607,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "我想在纽约希尔顿酒店预订一间配有大号床的套房，住3晚。你能帮我查一下价格吗？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_757eefd40d41430c9cdede5d",
+          "function": {
+            "arguments": "{\"hotelName\": \"纽约希尔顿酒店\", \"roomType\": \"配有大号床的套房\", \"nights\": 3}",
+            "name": "hotel_room_pricing_get"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想在纽约希尔顿酒店预订一间配有大号床的套房，住3晚，询问价格。需要使用工具 hotel_room_pricing_get。酒店名称中文，客房类型中文。需要把“配有大号床的套房”映射为 roomType，可能是“大床套房”或“大号床套房”。工具参数只有酒店名、晚数、房型，没有地点单独参数，所以 hotelName 应该为“纽约希尔顿酒店”。nights=3。roomType 要准确表达用户要求：“配有大号床的套房”。中文可写“大号床套房”。需要考虑酒店客房典型类型：“特大床套房”是 king suite，“大床套房” queen suite。用户明确“大号床” = queen bed? 在美式英语中 Queen size 通常译为大号床/大床，King 为特大号床。套房配有大号床 = 大号床套房。不要改成“特大床”。直接调用。无需其他工具。最终调用工具即可，工具返回后再回答。当前先 function call。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

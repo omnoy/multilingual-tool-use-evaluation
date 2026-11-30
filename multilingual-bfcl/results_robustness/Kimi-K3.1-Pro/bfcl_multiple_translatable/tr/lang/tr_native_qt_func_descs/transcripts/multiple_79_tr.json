@@ -1,0 +1,217 @@
+{
+  "id": "multiple_79_tr",
+  "source_id": "multiple_79",
+  "locale": "tr",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "tr_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 3,
+  "num_clarifications": 1,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1830,
+  "total_output_tokens": 439,
+  "total_latency_s": 5.641645908355713,
+  "estimated_cost_usd": 0.0092575,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Önümüzdeki ay New York'taki Modern Sanat Müzesi'nde düzenlenecek sanat sergilerini bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "exhibition_info": {
+        "museum_name": [
+          "Modern Sanat Müzesi",
+          "Moma",
+          "Modern Sanat Müzesi, New York"
+        ],
+        "month": [
+          "",
+          1
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"museum_name\": \"Museum of Modern Art\", \"month\": 1}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 411,
+      "output_tokens": 162,
+      "latency_s": 2.9691593647003174,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "exhibition_info",
+          "arguments": {
+            "museum_name": "Museum of Modern Art",
+            "month": 1
+          },
+          "id": "call_f549a7477ed84690b8d33174"
+        }
+      ],
+      "decoded": [
+        {
+          "exhibition_info": {
+            "museum_name": "Museum of Modern Art",
+            "month": 1
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'exhibition_info'. Please review the function parameters and try again.",
+      "input_tokens": 615,
+      "output_tokens": 130,
+      "latency_s": 1.4327764511108398,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "museum_name",
+            "value": "Museum of Modern Art",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "exhibition_info",
+          "arguments": {
+            "museum_name": "Modern Sanat Müzesi",
+            "month": 1
+          },
+          "id": "call_16428e07e5754cb98442fe65"
+        }
+      ],
+      "decoded": [
+        {
+          "exhibition_info": {
+            "museum_name": "Modern Sanat Müzesi",
+            "month": 1
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 804,
+      "output_tokens": 147,
+      "latency_s": 1.2397100925445557,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Önümüzdeki ay New York'taki Modern Sanat Müzesi'nde düzenlenecek sanat sergilerini bul."
+    },
+    {
+      "content": "{\"museum_name\": \"Museum of Modern Art\", \"month\": 1}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond to Turkish user by tool call exactly. User asks: \"Önümüzdeki ay New York'taki Modern Sanat Müzesi'nde düzenlenecek sanat sergilerini bul.\" Find art exhibitions next month at Museum of Modern Art in New York. Tool exhibition_info params month integer default1, museum_name string. Kimi will call museum_name likely \"Museum of Modern Art\" or \"Modern Sanat Müzesi\". Since New York location not param. MoMA. month 1. I'll call functions.exhibition_info. No need respond after? Tool returns info. I need call exactly."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f549a7477ed84690b8d33174",
+          "function": {
+            "arguments": "{\"museum_name\": \"Museum of Modern Art\", \"month\": 1}",
+            "name": "exhibition_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I attempted but apparently output direct JSON? In transcript assistant response {\"museum_name\"...} no recipient tool perhaps formatting issue? Now call actual tool via available function. Should invoke functions.exhibition_info properly. The tool schema Turkish. I'll do {\"museum_name\":\"Museum of Modern Art\",\"month\":1}. Use recipient."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'exhibition_info'. Please review the function parameters and try again.",
+      "tool_call_id": "call_f549a7477ed84690b8d33174"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_16428e07e5754cb98442fe65",
+          "function": {
+            "arguments": "{\"museum_name\": \"Modern Sanat Müzesi\", \"month\": 1}",
+            "name": "exhibition_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Interesting error invalid language for parameters. Perhaps museum_name needs Turkish \"Modern Sanat Müzesi\" to match? The system says user Turkish and correct function. \"invalid language for parameters\" likely function rejects English name? Perhaps call museum_name \"Modern Sanat Müzesi\". Original user says New York'taki Modern Sanat Müzesi. Kimi should use Turkish param. I'll call."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,112 @@
+{
+  "id": "multiple_76_zh",
+  "source_id": "multiple_76",
+  "locale": "zh",
+  "localization_level": "native_qt_lang_hints",
+  "benchmark": "zh_native_qt_lang_hints",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 403,
+  "total_output_tokens": 357,
+  "total_latency_s": 2.962170124053955,
+  "estimated_cost_usd": 0.005032399999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "我想订制一尊马的青铜雕塑。有哪些材质可供选择？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "sculpture.create_custom": {
+        "item": [
+          "马"
+        ],
+        "material": [
+          "Bronze",
+          "bronze"
+        ],
+        "size": [
+          "",
+          12
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_create_custom",
+          "arguments": {
+            "item": "马",
+            "material": "Bronze"
+          },
+          "id": "call_09d9855eda4445dd9d8b8cfa"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_create_custom": {
+            "item": "马",
+            "material": "Bronze"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 403,
+      "output_tokens": 357,
+      "latency_s": 2.962170124053955,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "我想订制一尊马的青铜雕塑。有哪些材质可供选择？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_09d9855eda4445dd9d8b8cfa",
+          "function": {
+            "arguments": "{\"item\": \"马\", \"material\": \"Bronze\"}",
+            "name": "sculpture_create_custom"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想订制一尊马的青铜雕塑，问有哪些材质可供选择。\n\n工具定义中有 sculpture_create_custom，material 枚举为 [\"Bronze\",\"Marble\",\"Terracotta\",\"Wood\",\"Stone\"]。用户已经明确说要青铜雕塑，但问有哪些材质可供选择。这里需要判断：是应该直接调用工具订制，还是先回答材质选项？\n\n系统提示：\"Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions.\" 这暗示要回应正确的函数调用。用户请求包含订制马的青铜雕塑，同时问材质选择。可以调用 sculpture_create_custom item \"马\", material \"Bronze\"。size 可选默认12，不应添加。然后在工具调用后回答可选材质。\n\n需要只调用函数？我可用工具创建订单，尽管用户问材质可能并非明确让现在下单？他们说\"我想订制一尊马的青铜雕塑。有哪些材质可供选择？\"有订制意图且指定青铜，可执行创建。问题\"有哪些材质可供选择\"需要告知 Bronze、Marble、Terracotta、Wood、Stone，并中文译名。调用后最终简述已按青铜订制及材质列表。\n\n需要谨慎：是否应先只回答而不调用，因为他们在问材质，未必确认订单？但明确要求\"我想订制\"，参数齐全。工具是订单创建，应调用。尺寸缺省默认12，不必设置。subject languages Chinese: item \"马\" . material Bronze. 之后 answer Chinese.\n\n我调用。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

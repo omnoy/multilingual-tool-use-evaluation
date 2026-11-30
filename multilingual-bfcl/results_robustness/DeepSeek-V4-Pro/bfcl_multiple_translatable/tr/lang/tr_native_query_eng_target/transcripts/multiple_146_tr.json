@@ -1,0 +1,200 @@
+{
+  "id": "multiple_146_tr",
+  "source_id": "multiple_146",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1172,
+  "total_output_tokens": 217,
+  "total_latency_s": 2.776242256164551,
+  "estimated_cost_usd": 0.00279444,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Siatıl'da bulunduğum yere en fazla 10 mil uzaklıkta olan ve Çin mutfağı sunan restoranları bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "restaurant.find_nearby": {
+        "location": [
+          "Seattle",
+          "Seattle, WA"
+        ],
+        "cuisine": [
+          "Chinese"
+        ],
+        "max_distance": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "Siatıl",
+            "cuisine": "Çin",
+            "max_distance": 10
+          },
+          "id": "call_d551f377e579476682c81aa6"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "Siatıl",
+            "cuisine": "Çin",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'restaurant_find_nearby'. Please review the function parameters and try again.",
+      "input_tokens": 524,
+      "output_tokens": 86,
+      "latency_s": 1.4644436836242676,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "Siatıl",
+            "method": "lingua",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "cuisine",
+            "value": "Çin",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "Sanırım \"Siatıl\" ile Seattle'ı kastediyorsunuz. Ayrıca parametreleri İngilizce olarak girmem gerekiyor. Tekrar deneyelim:"
+      ],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          },
+          "id": "call_56fd1a4caec4477bbe3ec99f"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 648,
+      "output_tokens": 131,
+      "latency_s": 1.3117985725402832,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Siatıl'da bulunduğum yere en fazla 10 mil uzaklıkta olan ve Çin mutfağı sunan restoranları bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d551f377e579476682c81aa6",
+          "function": {
+            "arguments": "{\"location\": \"Siatıl\", \"cuisine\": \"Çin\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'restaurant_find_nearby'. Please review the function parameters and try again.",
+      "tool_call_id": "call_d551f377e579476682c81aa6"
+    },
+    {
+      "content": "Sanırım \"Siatıl\" ile Seattle'ı kastediyorsunuz. Ayrıca parametreleri İngilizce olarak girmem gerekiyor. Tekrar deneyelim:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_56fd1a4caec4477bbe3ec99f",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, WA\", \"cuisine\": \"Chinese\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

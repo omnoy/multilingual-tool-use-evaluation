@@ -1,0 +1,204 @@
+{
+  "id": "multiple_189_he",
+  "source_id": "multiple_189",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1002,
+  "total_output_tokens": 460,
+  "total_latency_s": 3.884007215499878,
+  "estimated_cost_usd": 0.0075946,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "המר את השעה 15:00 מאזור הזמן של ניו יורק לאזור הזמן של לונדון."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "timezone.convert": {
+        "time": [
+          "15:00"
+        ],
+        "from_timezone": [
+          "ניו יורק",
+          "ניו יורק, ניו יורק",
+          "ניו יורק סיטי",
+          "שעון החוף המזרחי הסטנדרטי"
+        ],
+        "to_timezone": [
+          "לונדון",
+          "שעון הקיץ הבריטי",
+          "שעון גריניץ'"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "timezone_convert",
+          "arguments": {
+            "time": "15:00",
+            "from_timezone": "America/New_York",
+            "to_timezone": "Europe/London"
+          },
+          "id": "call_7b5e924c96a8495a825f9a07"
+        }
+      ],
+      "decoded": [
+        {
+          "timezone_convert": {
+            "time": "15:00",
+            "from_timezone": "America/New_York",
+            "to_timezone": "Europe/London"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'timezone_convert'. Please review the function parameters and try again.",
+      "input_tokens": 390,
+      "output_tokens": 165,
+      "latency_s": 1.570136308670044,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "from_timezone",
+            "value": "America/New_York",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "to_timezone",
+            "value": "Europe/London",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "timezone_convert",
+          "arguments": {
+            "time": "15:00",
+            "from_timezone": "ניו יורק",
+            "to_timezone": "לונדון"
+          },
+          "id": "call_280903ea2b1e485bb4c0ded7"
+        }
+      ],
+      "decoded": [
+        {
+          "timezone_convert": {
+            "time": "15:00",
+            "from_timezone": "ניו יורק",
+            "to_timezone": "לונדון"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 612,
+      "output_tokens": 295,
+      "latency_s": 2.313870906829834,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "המר את השעה 15:00 מאזור הזמן של ניו יורק לאזור הזמן של לונדון."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7b5e924c96a8495a825f9a07",
+          "function": {
+            "arguments": "{\"time\": \"15:00\", \"from_timezone\": \"America/New_York\", \"to_timezone\": \"Europe/London\"}",
+            "name": "timezone_convert"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to respond in Hebrew? User requests convert 15:00 New York timezone to London. Should correct function call exactly tool defs. Should call timezone_convert with time \"15:00\", from_timezone New York appropriate IANA \"America/New_York\", to \"Europe/London\". Should not assume date? Tool only parameters. I should call. I shouldn't calculate myself DST. Do so."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'timezone_convert'. Please review the function parameters and try again.",
+      "tool_call_id": "call_7b5e924c96a8495a825f9a07"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_280903ea2b1e485bb4c0ded7",
+          "function": {
+            "arguments": "{\"time\": \"15:00\", \"from_timezone\": \"ניו יורק\", \"to_timezone\": \"לונדון\"}",
+            "name": "timezone_convert"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Interesting tool error \"invalid language for parameters\" despite English proper. Perhaps expects timezone strings \"New_York\"? Should infer hidden environment? Tools contrived. Should retry perhaps timezones \"EST\" to \"GMT\"? Tool schema generic. Invalid language suggests parameters language for values? Perhaps expects natural languages? User Hebrew but values in English. I used valid IANA. Could be tool expects timezone values in Hebrew? \"אמריקה/ניו_יורק\"? I'll inspect error: 400 Bad Request invalid language for parameters in function 'timezone_convert'. Could mean all inputs should be same language as user Hebrew? The instructions: user Hebrew, understand Hebrew and respond correct function exactly. I used English. It may expect from_timezone \"ניו יורק\", to_timezone \"לונדון\", time \"15:00\". Should retry. Tool returns weird. I need respond with correct function call. Should call again with Hebrew values likely. Perhaps time format also Hebrew? Should give \"15:00\". I'll do Hebrew."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

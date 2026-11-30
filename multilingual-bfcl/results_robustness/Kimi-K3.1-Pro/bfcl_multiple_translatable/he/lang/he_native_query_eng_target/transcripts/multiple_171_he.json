@@ -1,0 +1,226 @@
+{
+  "id": "multiple_171_he",
+  "source_id": "multiple_171",
+  "locale": "he",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "he_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 3,
+  "num_clarifications": 1,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1772,
+  "total_output_tokens": 477,
+  "total_latency_s": 4.705778360366821,
+  "estimated_cost_usd": 0.0095611,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מי ניצח במשחק הכדורסל בין הלייקרס לקליפרס ב-28 בינואר 2021?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "game_result.get_winner": {
+        "teams": [
+          [
+            "Lakers",
+            "Clippers"
+          ],
+          [
+            "Clippers",
+            "Lakers"
+          ]
+        ],
+        "date": [
+          "2021-01-28",
+          "01/28/2021",
+          "Jan.28,2021"
+        ],
+        "venue": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"date\": \"2021-01-28\", \"teams\": [\"Los Angeles Lakers\", \"Los Angeles Clippers\"]}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 398,
+      "output_tokens": 168,
+      "latency_s": 1.4098522663116455,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "game_result_get_winner",
+          "arguments": {
+            "teams": [
+              "Los Angeles Lakers",
+              "Los Angeles Clippers"
+            ],
+            "date": "2021-01-28"
+          },
+          "id": "call_f9fc587382044bb3a78fa62c"
+        }
+      ],
+      "decoded": [
+        {
+          "game_result_get_winner": {
+            "teams": [
+              "Los Angeles Lakers",
+              "Los Angeles Clippers"
+            ],
+            "date": "2021-01-28"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'game_result_get_winner'. Please review the function definition and try again.",
+      "input_tokens": 608,
+      "output_tokens": 97,
+      "latency_s": 1.384124994277954,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "game_result_get_winner",
+          "arguments": {
+            "teams": [
+              "Lakers",
+              "Clippers"
+            ],
+            "date": "2021-01-28"
+          },
+          "id": "call_633fbb29b52146848f3ffbd8"
+        }
+      ],
+      "decoded": [
+        {
+          "game_result_get_winner": {
+            "teams": [
+              "Lakers",
+              "Clippers"
+            ],
+            "date": "2021-01-28"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 766,
+      "output_tokens": 212,
+      "latency_s": 1.9118010997772217,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מי ניצח במשחק הכדורסל בין הלייקרס לקליפרס ב-28 בינואר 2021?"
+    },
+    {
+      "content": "{\"date\": \"2021-01-28\", \"teams\": [\"Los Angeles Lakers\", \"Los Angeles Clippers\"]}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond to Hebrew request, call correct function exactly as specified. Should parse: \"מי ניצח במשחק הכדורסל בין הלייקרס לקליפרס ב-28 בינואר 2021?\" Who won basketball game between Lakers and Clippers Jan 28 2021? I'll call game_result_get_winner date 2021-01-28 teams [\"Lakers\",\"Clippers\"] perhaps exact names? Tool expects teams list strings. Use \"Los Angeles Lakers\",\"Los Angeles Clippers\". I'll respond with the function call only likely. I should call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f9fc587382044bb3a78fa62c",
+          "function": {
+            "arguments": "{\"teams\": [\"Los Angeles Lakers\", \"Los Angeles Clippers\"], \"date\": \"2021-01-28\"}",
+            "name": "game_result_get_winner"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Should correct myself, actually tool call. Should call functions.game_result_get_winner with JSON."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'game_result_get_winner'. Please review the function definition and try again.",
+      "tool_call_id": "call_f9fc587382044bb3a78fa62c"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_633fbb29b52146848f3ffbd8",
+          "function": {
+            "arguments": "{\"teams\": [\"Lakers\", \"Clippers\"], \"date\": \"2021-01-28\"}",
+            "name": "game_result_get_winner"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I have error invalid params. Should review definition: teams list string, date required, venue optional. I passed proper? Perhaps tool wants \"Lakers\",\"Clippers\" exact? Or team names? Should infer. Error perhaps system generated due ordering? Shouldn't. Could be expected actual function interface? I should retry exactly with teams [\"Lakers\",\"Clippers\"] and date. The user original Hebrew. Could include venue? Not needed. Perhaps parameter list names? date then teams, JSON order irrelevant. Could user expect \"Los Angeles Lakers\" and \"Los Angeles Clippers\"? Yet invalid parameters perhaps only teams particular format e.g. \"Lakers\", \"Clippers\". Should try."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

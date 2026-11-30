@@ -1,0 +1,181 @@
+{
+  "id": "multiple_70_de",
+  "source_id": "multiple_70",
+  "locale": "de",
+  "localization_level": "native_query_native_target",
+  "benchmark": "de_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1177,
+  "total_output_tokens": 309,
+  "total_latency_s": 2.5914881229400635,
+  "estimated_cost_usd": 0.0062606,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Wer waren die Könige Frankreichs im 18. Jahrhundert?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "european_history.get_monarchs": {
+        "country": [
+          "Frankreich"
+        ],
+        "century": [
+          18
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "european_history_get_monarchs",
+          "arguments": {
+            "country": "France",
+            "century": 18
+          },
+          "id": "call_7556f4c9fced4ee489f828a0"
+        }
+      ],
+      "decoded": [
+        {
+          "european_history_get_monarchs": {
+            "country": "France",
+            "century": 18
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'european_history_get_monarchs'. Please review the function parameters and try again.",
+      "input_tokens": 482,
+      "output_tokens": 146,
+      "latency_s": 1.1661710739135742,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "country",
+            "value": "France",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "de"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "european_history_get_monarchs",
+          "arguments": {
+            "country": "Frankreich",
+            "century": 18
+          },
+          "id": "call_d38e6b25b10949009c6740f4"
+        }
+      ],
+      "decoded": [
+        {
+          "european_history_get_monarchs": {
+            "country": "Frankreich",
+            "century": 18
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 695,
+      "output_tokens": 163,
+      "latency_s": 1.4253170490264893,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Wer waren die Könige Frankreichs im 18. Jahrhundert?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7556f4c9fced4ee489f828a0",
+          "function": {
+            "arguments": "{\"country\": \"France\", \"century\": 18}",
+            "name": "european_history_get_monarchs"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond with the correct function call exactly as specified. User German: \"Wer waren die Könige Frankreichs im 18. Jahrhundert?\" Who were kings of France in 18th century? I'll call european_history_get_monarchs country France century 18. I should call the tool, no prose likely. Should reason mapping country likely \"France\". Function schema. Call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'european_history_get_monarchs'. Please review the function parameters and try again.",
+      "tool_call_id": "call_7556f4c9fced4ee489f828a0"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d38e6b25b10949009c6740f4",
+          "function": {
+            "arguments": "{\"country\": \"Frankreich\", \"century\": 18}",
+            "name": "european_history_get_monarchs"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool says invalid language parameters. Perhaps country German \"Frankreich\"? User German and instructions understand German respond correct call. I used English France but perhaps tool expects country in German? \"invalid language for parameters\" Weird. Should retry with Frankreich. Could mean parameters language accepted native? I'll inspect other tools? Country name. The function likely generated requiring country in specific language? User German. Usually these tasks require function call and tool errors possibly country translation. Should call with Frankreich."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

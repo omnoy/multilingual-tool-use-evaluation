@@ -1,0 +1,221 @@
+{
+  "id": "multiple_184_zh",
+  "source_id": "multiple_184",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1239,
+  "total_output_tokens": 408,
+  "total_latency_s": 3.275320053100586,
+  "estimated_cost_usd": 0.0075417,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "给我一份供2人食用的奶酪素食意大利面食谱。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "recipe_search": {
+        "dietary_restriction": [
+          "素食"
+        ],
+        "ingredients": [
+          [
+            "意大利面",
+            "奶酪"
+          ],
+          [
+            "奶酪",
+            "意大利面"
+          ]
+        ],
+        "servings": [
+          2
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "dietary_restriction": "vegetarian",
+            "ingredients": [
+              "cheese",
+              "pasta"
+            ],
+            "servings": 2
+          },
+          "id": "call_8bfde37c83434fabb1b25411"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "dietary_restriction": "vegetarian",
+            "ingredients": [
+              "cheese",
+              "pasta"
+            ],
+            "servings": 2
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.",
+      "input_tokens": 468,
+      "output_tokens": 245,
+      "latency_s": 1.7897908687591553,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "dietary_restriction",
+            "value": "vegetarian",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "ingredients",
+            "value": [
+              "cheese",
+              "pasta"
+            ],
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_search",
+          "arguments": {
+            "dietary_restriction": "素食",
+            "ingredients": [
+              "奶酪",
+              "意大利面"
+            ],
+            "servings": 2
+          },
+          "id": "call_3e8e9e50e0ee41c0b048252c"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_search": {
+            "dietary_restriction": "素食",
+            "ingredients": [
+              "奶酪",
+              "意大利面"
+            ],
+            "servings": 2
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 771,
+      "output_tokens": 163,
+      "latency_s": 1.4855291843414307,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "给我一份供2人食用的奶酪素食意大利面食谱。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8bfde37c83434fabb1b25411",
+          "function": {
+            "arguments": "{\"dietary_restriction\": \"vegetarian\", \"ingredients\": [\"cheese\", \"pasta\"], \"servings\": 2}",
+            "name": "recipe_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想要一份供2人食用的奶酪素食意大利面食谱。我需要使用recipe_search工具来搜索。\n\n参数分析：\n- dietary_restriction: 素食，应该是\"vegetarian\"\n- ingredients: 奶酪素食意大利面，主要食材包括奶酪（cheese）、意大利面（pasta）\n- servings: 2\n\n工具定义要求ingredients是字符串数组。用户提到\"奶酪素食意大利面\"，所以食材应该是奶酪和意大利面，即 [\"cheese\", \"pasta\"] 或者中文。通常这类工具用英文更稳妥，但用户用中文，工具参数没有明确语言要求。我可以使用 [\"cheese\", \"pasta\"]，dietary_restriction 用 \"vegetarian\"，servings 为 2。\n\n直接调用工具。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'recipe_search'. Please review the function parameters and try again.",
+      "tool_call_id": "call_8bfde37c83434fabb1b25411"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_3e8e9e50e0ee41c0b048252c",
+          "function": {
+            "arguments": "{\"dietary_restriction\": \"素食\", \"ingredients\": [\"奶酪\", \"意大利面\"], \"servings\": 2}",
+            "name": "recipe_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 Bad Request: invalid language for parameters，说明参数语言不对。可能需要用中文参数？用户是中文请求，工具可能期望中文参数。之前我用了英文 \"vegetarian\", [\"cheese\", \"pasta\"]，报 invalid language。那就改用中文：\"素食\"，食材 [\"奶酪\", \"意大利面\"]，servings 2。重试。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

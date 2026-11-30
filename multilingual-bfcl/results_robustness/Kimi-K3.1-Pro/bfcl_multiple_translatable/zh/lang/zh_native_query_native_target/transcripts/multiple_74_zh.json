@@ -1,0 +1,111 @@
+{
+  "id": "multiple_74_zh",
+  "source_id": "multiple_74",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 383,
+  "total_output_tokens": 397,
+  "total_latency_s": 2.7095587253570557,
+  "estimated_cost_usd": 0.0054464,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "查找梵高的画作《星月夜》在所有拍卖平台上的价格。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "art_auction.fetch_artwork_price": {
+        "artwork_name": [
+          "星月夜"
+        ],
+        "artist": [
+          "梵高"
+        ],
+        "platform": [
+          "所有",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "art_auction_fetch_artwork_price",
+          "arguments": {
+            "artwork_name": "星月夜",
+            "artist": "梵高"
+          },
+          "id": "call_7ba9c101b1bb4400b84c4fd7"
+        }
+      ],
+      "decoded": [
+        {
+          "art_auction_fetch_artwork_price": {
+            "artwork_name": "星月夜",
+            "artist": "梵高"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 383,
+      "output_tokens": 397,
+      "latency_s": 2.7095587253570557,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "查找梵高的画作《星月夜》在所有拍卖平台上的价格。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7ba9c101b1bb4400b84c4fd7",
+          "function": {
+            "arguments": "{\"artwork_name\": \"星月夜\", \"artist\": \"梵高\"}",
+            "name": "art_auction_fetch_artwork_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想查找梵高的画作《星月夜》在所有拍卖平台上的价格。Kimi 需要先理解工具的能力和限制。\n\n工具：art_auction_fetch_artwork_price，参数 artist、artwork_name、platform（可选）。用户说所有拍卖平台，platform 未指定具体平台，工具描述是 Fetch the price of a specific artwork on the auction platform，platform 可选。没有工具可以列出所有平台，也不知道有哪些平台。应调用工具一次，artist 梵高，artwork_name 星月夜（或 The Starry Night）。用户用中文，正确函数调用，platform 省略以表示所有/未指定？需要谨慎：如果 platform 可选，省略可让默认平台? 但用户明确要求所有拍卖平台。工具只支持 specific artwork on the auction platform，并不能保证所有。可用单条调用不填 platform，也许能获取所有? 需按照工具定义，不输出额外内容。根据指令 \"Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions.\" 所以只调用 art_auction_fetch_artwork_price，artist 梵高，artwork_name 《星月夜》? 参数是名称，通常不应带书名号。用 \"星月夜\"。梵高油画英文常名 The Starry Night，但请求中文可传中文。工具可能需要精确 artwork。考虑名称是《星月夜》，也译《星空》《星夜》。最好 artwork_name \"星月夜\"，artist \"梵高\"。platform 不填，因所有平台无法枚举，且可选。是否需 platform \"all\"? 不能编造取值。省略。直接调用。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,213 @@
+{
+  "id": "multiple_81_zh",
+  "source_id": "multiple_81",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1075,
+  "total_output_tokens": 744,
+  "total_latency_s": 6.077298641204834,
+  "estimated_cost_usd": 0.0110285,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "预订一张埃米纳姆即将在纽约市举行的演唱会门票，我想要带后台通行权限的票。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "concert.book_ticket": {
+        "artist": [
+          "埃米纳姆"
+        ],
+        "location": [
+          "纽约市"
+        ],
+        "add_ons": [
+          [
+            "Backstage Pass"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "我来为您预订埃米纳姆在纽约市的演唱会门票，并添加后台通行权限。"
+      ],
+      "tool_calls": [
+        {
+          "name": "concert_book_ticket",
+          "arguments": {
+            "artist": "Eminem",
+            "location": "New York City",
+            "add_ons": [
+              "Backstage Pass"
+            ]
+          },
+          "id": "call_ce28ea43c7714b0e8b05cf00"
+        }
+      ],
+      "decoded": [
+        {
+          "concert_book_ticket": {
+            "artist": "Eminem",
+            "location": "New York City",
+            "add_ons": [
+              "Backstage Pass"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'concert_book_ticket'. Please review the function parameters and try again.",
+      "input_tokens": 426,
+      "output_tokens": 162,
+      "latency_s": 1.4593777656555176,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "artist",
+            "value": "Eminem",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "location",
+            "value": "New York City",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "刚才的参数语言未通过校验，我改用中文名称重新提交预订。"
+      ],
+      "tool_calls": [
+        {
+          "name": "concert_book_ticket",
+          "arguments": {
+            "artist": "埃米纳姆",
+            "location": "纽约市",
+            "add_ons": [
+              "Backstage Pass"
+            ]
+          },
+          "id": "call_9b3be875ec84488bafff8f07"
+        }
+      ],
+      "decoded": [
+        {
+          "concert_book_ticket": {
+            "artist": "埃米纳姆",
+            "location": "纽约市",
+            "add_ons": [
+              "Backstage Pass"
+            ]
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 649,
+      "output_tokens": 582,
+      "latency_s": 4.617920875549316,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "预订一张埃米纳姆即将在纽约市举行的演唱会门票，我想要带后台通行权限的票。"
+    },
+    {
+      "content": "我来为您预订埃米纳姆在纽约市的演唱会门票，并添加后台通行权限。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ce28ea43c7714b0e8b05cf00",
+          "function": {
+            "arguments": "{\"artist\": \"Eminem\", \"location\": \"New York City\", \"add_ons\": [\"Backstage Pass\"]}",
+            "name": "concert_book_ticket"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求预订埃米纳姆（Eminem）在纽约市的演唱会门票，需要后台通行权限，即Backstage Pass。使用concert_book_ticket工具，artist=Eminem，location=New York City，add_ons=[\"Backstage Pass\"]。直接调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'concert_book_ticket'. Please review the function parameters and try again.",
+      "tool_call_id": "call_ce28ea43c7714b0e8b05cf00"
+    },
+    {
+      "content": "刚才的参数语言未通过校验，我改用中文名称重新提交预订。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9b3be875ec84488bafff8f07",
+          "function": {
+            "arguments": "{\"artist\": \"埃米纳姆\", \"location\": \"纽约市\", \"add_ons\": [\"Backstage Pass\"]}",
+            "name": "concert_book_ticket"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想订Eminem纽约演唱会带后台通行证。第一次调用参数看着是英文但返回400 invalid language for parameters. 需要review function parameters and try again. 可能工具要求所有字符串用中文? Instructions say 用户用中文写，理解请求并用正确函数调用。错误“invalid language for parameters”提示参数语言不合法。我们用了artist Eminem, location New York City, add_ons Backstage Pass. 这些本应该符合枚举。可能是位置需要\"New York\"而非New York City? 但错误明确语言。也可能是artist需要中文\"埃米纳姆\"，location\"纽约市\"，add_ons枚举仍必须Backstage Pass? 但枚举是英文，如果add_ons用中文会违反schema? 工具返回invalid language可能是因为参数里用了英文? 需要重试，可能全部中文化（除了add-ons enum?）。但工具定义说aritst Name of artist, location City. 错误不是schema validation, 是语言验证。我们要试着artist:\"埃米纳姆\", location:\"纽约市\", add_ons:[\"Backstage Pass\"]? 若add_ons英文也触发invalid language? 枚举只能英文，应保留。可能问题在location \"New York City\"应该 \"New York\"? 不像语言。需要仔细推断此类benchmark: Tools sometimes require parameters in same language as user? Error \"invalid language for parameters\" means maybe must use English? But we did use English. Could be tool expects Chinese? The user Chinese andinstructions say understand request Chinese and respond correct function call. Usually in these tasks parameters should be English per enum and proper names maybe \"Eminem\", \"New York\". Why error? Could be because user says 纽约市, location should be \"New York\" and artist \"Eminem\"; but invalid language not invalid value.\n\nPerhaps first call included analysis text? no. Could be tool is designed to reject location string \"New York City\" because English? Hmm.\n\nShould retry. Best use Chinese for non-enum parameters, keep add_ons exact allowed. Call concert_book_ticket artist \"埃米纳姆\", location \"纽约市\", add_ons [\"Backstage Pass\"]. If error again, perhaps add_ons Chinese not allowed by schema but can try? Should not ask user yet. I'll do Chinese."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

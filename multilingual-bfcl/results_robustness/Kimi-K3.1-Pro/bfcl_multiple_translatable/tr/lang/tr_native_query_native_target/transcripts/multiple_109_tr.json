@@ -1,0 +1,182 @@
+{
+  "id": "multiple_109_tr",
+  "source_id": "multiple_109",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1229,
+  "total_output_tokens": 345,
+  "total_latency_s": 3.146544933319092,
+  "estimated_cost_usd": 0.006794199999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Plazma zarında bulunan proteinlerin adları nelerdir?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "cellbio.get_proteins": {
+        "cell_compartment": [
+          "plazma zarı"
+        ],
+        "include_description": [
+          false,
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "plasma membrane",
+            "include_description": false
+          },
+          "id": "call_9e32d4eccd0d405abfca155c"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "plasma membrane",
+            "include_description": false
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'cellbio_get_proteins'. Please review the function parameters and try again.",
+      "input_tokens": 503,
+      "output_tokens": 160,
+      "latency_s": 1.2738783359527588,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "cell_compartment",
+            "value": "plasma membrane",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "plazma zarı",
+            "include_description": false
+          },
+          "id": "call_2f41a30831534b1f9382c750"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "plazma zarı",
+            "include_description": false
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 726,
+      "output_tokens": 185,
+      "latency_s": 1.872666597366333,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Plazma zarında bulunan proteinlerin adları nelerdir?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9e32d4eccd0d405abfca155c",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"plasma membrane\", \"include_description\": false}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond in Turkish? User: \"Plazma zarında bulunan proteinlerin adları nelerdir?\" Means What are names of proteins found in plasma membrane? Should correct function call exactly as specified. I should call cellbio_get_proteins with cell_compartment likely \"plasma membrane\" and include_description false or omitted. Should understand User wants names, no descriptions. So call. Then likely provide response based result. I'll invoke."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'cellbio_get_proteins'. Please review the function parameters and try again.",
+      "tool_call_id": "call_9e32d4eccd0d405abfca155c"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_2f41a30831534b1f9382c750",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"plazma zarı\", \"include_description\": false}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Interesting invalid language for parameters. Perhaps compartment needs Turkish? Error says invalid language for parameters perhaps tool expects certain language? User Turkish, call in English perhaps? Try \"plazma zarı\" since tool may require Turkish? Weird. Should have exact function call. Tool parameter cell compartment. Error says invalid language for parameters, review and try again. Could be expected English? I did English. Perhaps \"plasma membrane\" invalid because expects \"Plasma membrane\" case? Invalid language odd. Perhaps tools configured language? I should try Turkish \"plazma zarı\"."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

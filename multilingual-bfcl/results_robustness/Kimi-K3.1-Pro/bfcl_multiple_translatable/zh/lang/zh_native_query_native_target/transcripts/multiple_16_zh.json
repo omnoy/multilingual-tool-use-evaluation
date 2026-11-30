@@ -1,0 +1,189 @@
+{
+  "id": "multiple_16_zh",
+  "source_id": "multiple_16",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1381,
+  "total_output_tokens": 370,
+  "total_latency_s": 3.41731333732605,
+  "estimated_cost_usd": 0.0074313,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "要以0.95的概率在未来100代中维持野生虎种群的遗传多样性，所需的最小种群大小（Ne）是多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "population_genetics.calculate_ne": {
+        "species": [
+          "野生虎",
+          "虎"
+        ],
+        "generations": [
+          100
+        ],
+        "probability": [
+          0.95
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "population_genetics_calculate_ne",
+          "arguments": {
+            "species": "tiger",
+            "generations": 100,
+            "probability": 0.95
+          },
+          "id": "call_e405053811f04fca9d51219a"
+        }
+      ],
+      "decoded": [
+        {
+          "population_genetics_calculate_ne": {
+            "species": "tiger",
+            "generations": 100,
+            "probability": 0.95
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'population_genetics_calculate_ne'. Please review the function parameters and try again.",
+      "input_tokens": 558,
+      "output_tokens": 200,
+      "latency_s": 1.8113954067230225,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "species",
+            "value": "tiger",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "population_genetics_calculate_ne",
+          "arguments": {
+            "species": "虎",
+            "generations": 100,
+            "probability": 0.95
+          },
+          "id": "call_72f6581a573442d1878d00d6"
+        }
+      ],
+      "decoded": [
+        {
+          "population_genetics_calculate_ne": {
+            "species": "虎",
+            "generations": 100,
+            "probability": 0.95
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 823,
+      "output_tokens": 170,
+      "latency_s": 1.6059179306030273,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "要以0.95的概率在未来100代中维持野生虎种群的遗传多样性，所需的最小种群大小（Ne）是多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e405053811f04fca9d51219a",
+          "function": {
+            "arguments": "{\"species\": \"tiger\", \"generations\": 100, \"probability\": 0.95}",
+            "name": "population_genetics_calculate_ne"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想计算以0.95的概率在未来100代中维持野生虎种群遗传多样性所需的有效种群大小（Ne）。这正好对应 population_genetics_calculate_ne 函数。\n\n参数：\n- species: 虎，可以用 \"tiger\" 或 \"虎\"。工具描述说是野生动物的物种。用 \"tiger\" 比较稳妥，或者 \"Panthera tigris\"。用户写的是\"野生虎种群\"，所以 species 用 \"tiger\"（虎）。\n- generations: 100\n- probability: 0.95\n\n直接调用函数即可。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'population_genetics_calculate_ne'. Please review the function parameters and try again.",
+      "tool_call_id": "call_e405053811f04fca9d51219a"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_72f6581a573442d1878d00d6",
+          "function": {
+            "arguments": "{\"species\": \"虎\", \"generations\": 100, \"probability\": 0.95}",
+            "name": "population_genetics_calculate_ne"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 Bad Request: invalid language for parameters。可能物种参数需要用中文？用户用中文写的\"虎\"。错误提示\"invalid language for parameters\"，可能要求参数语言与用户语言一致（中文）。之前我用了 \"tiger\" 英文，可能系统要求中文参数。尝试 species 用 \"虎\"。\n\n再试一次：species: \"虎\"，generations: 100，probability: 0.95。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

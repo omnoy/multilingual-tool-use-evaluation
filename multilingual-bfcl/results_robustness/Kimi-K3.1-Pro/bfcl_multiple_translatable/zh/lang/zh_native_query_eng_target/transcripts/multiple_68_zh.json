@@ -1,0 +1,116 @@
+{
+  "id": "multiple_68_zh",
+  "source_id": "multiple_68",
+  "locale": "zh",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "zh_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 399,
+  "total_output_tokens": 192,
+  "total_latency_s": 1.5383131504058838,
+  "estimated_cost_usd": 0.0031257,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "我能在纽约公共图书馆找到一本历史小说吗？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.search_books": {
+        "location": [
+          "New York",
+          "New York, NY",
+          "New York City",
+          "New York City, NY",
+          "NYC",
+          "New York public library"
+        ],
+        "genre": [
+          "Historical Fiction",
+          "historical fiction"
+        ],
+        "title": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_search_books",
+          "arguments": {
+            "location": "New York Public Library",
+            "genre": "historical fiction"
+          },
+          "id": "call_f9e0c396b99646f18521f29a"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_books": {
+            "location": "New York Public Library",
+            "genre": "historical fiction"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 399,
+      "output_tokens": 192,
+      "latency_s": 1.5383131504058838,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "我能在纽约公共图书馆找到一本历史小说吗？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f9e0c396b99646f18521f29a",
+          "function": {
+            "arguments": "{\"location\": \"New York Public Library\", \"genre\": \"historical fiction\"}",
+            "name": "library_search_books"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户用中文询问：我能在纽约公共图书馆找到一本历史小说吗？需要调用图书馆检索工具。地点应传 New York Public Library 或纽约公共图书馆？工具参数 location: Name or city of library，genre: Genre，title optional default ''. 用户没有具体书名，只需 location 和 genre。历史小说可译 \"historical fiction\" 或 \"History\"? 通常 genre 用 \"historical fiction\"。应该用 library_search_books，不要 Google/OpenLibrary，因为特定图书馆。需要 exactly as specified tool definitions，单调用。之后可能根据结果用中文回复。现在调用。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

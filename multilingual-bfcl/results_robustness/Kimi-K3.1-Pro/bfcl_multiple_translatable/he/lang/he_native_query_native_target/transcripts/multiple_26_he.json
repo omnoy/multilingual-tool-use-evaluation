@@ -1,0 +1,198 @@
+{
+  "id": "multiple_26_he",
+  "source_id": "multiple_26",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1623,
+  "total_output_tokens": 768,
+  "total_latency_s": 5.414599418640137,
+  "estimated_cost_usd": 0.0125649,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "גלה את הפרסים על משחק פורטנייט בפלטפורמת פלייסטיישן עם משימות וגביעים שונים"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "game_rewards.get": {
+        "game": [
+          "פורטנייט"
+        ],
+        "platform": [
+          "פלייסטיישן"
+        ],
+        "mission": [
+          ""
+        ],
+        "trophy": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "game_rewards_get",
+          "arguments": {
+            "game": "Fortnite",
+            "platform": "PlayStation"
+          },
+          "id": "call_663893405023452aabc76496"
+        }
+      ],
+      "decoded": [
+        {
+          "game_rewards_get": {
+            "game": "Fortnite",
+            "platform": "PlayStation"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'game_rewards_get'. Please review the function parameters and try again.",
+      "input_tokens": 511,
+      "output_tokens": 540,
+      "latency_s": 3.1313085556030273,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "game",
+            "value": "Fortnite",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "platform",
+            "value": "PlayStation",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "game_rewards_get",
+          "arguments": {
+            "game": "פורטנייט",
+            "platform": "פלייסטיישן"
+          },
+          "id": "call_bbb82db254cd4840bac70fe5"
+        }
+      ],
+      "decoded": [
+        {
+          "game_rewards_get": {
+            "game": "פורטנייט",
+            "platform": "פלייסטיישן"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 1112,
+      "output_tokens": 228,
+      "latency_s": 2.2832908630371094,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "גלה את הפרסים על משחק פורטנייט בפלטפורמת פלייסטיישן עם משימות וגביעים שונים"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_663893405023452aabc76496",
+          "function": {
+            "arguments": "{\"game\": \"Fortnite\", \"platform\": \"PlayStation\"}",
+            "name": "game_rewards_get"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond in Hebrew? User Hebrew: \"גלה את הפרסים על משחק פורטנייט בפלטפורמת פלייסטיישן עם משימות וגביעים שונים\" = Discover the rewards for game Fortnite on PlayStation platform with different missions and trophies. Should have correct function call exactly per tool definitions. Should use game_rewards_get likely game \"Fortnite\", platform \"PlayStation\", optional mission and trophy default ''. User requests with different missions and trophies perhaps need list missions? Wording ambiguous. Should call tool. I should likely functions.game_rewards_get game \"Fortnite\", platform \"PlayStation\" with mission/trophy omitted to get general rewards? User says \"עם משימות וגביעים שונים\" could imply wants rewards for different missions and trophies, requiring discovery, perhaps list missions first and reward queries? Tools available limited. Should interpret. User explicitly \"גלה את הפרסים על משחק פורטנייט בפלטפורמת פלייסטיישן עם משימות וגביעים שונים\" = Discover the rewards on Fortnite game in PlayStation platform with different missions and trophies. Could call game_rewards_get with game Fortnite, platform PlayStation, mission '', trophy '' to retrieve all rewards? Tool description: Retrieve information about different types of rewards that you can receive when playing a certain game. Optional mission default '', trophy default ''. Since \"different missions and trophies\" likely requesting general reward info across missions/trophies, call with required only. I need obey respond with correct function call exactly specified. Could call functions.game_rewards_get({\"game\":\"Fortnite\",\"platform\":\"PlayStation\"}). Perhaps Hebrew transliteration? API likely English names. I'll inspect possible dataset context. This appears function calling evaluation; request Hebrew generated. Should select function and parameters. User might expect mission and trophy empty strings? Usually omit optional. \"עם משימות וגביעים שונים\" = with different missions and trophies, no specific values, so optional defaults. I should call game_rewards_get game Fortnite platform PlayStation. Could first list missions? No, asks rewards, and function directly supports. Should not list missions unless wanting actual missions. Tool call only."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'game_rewards_get'. Please review the function parameters and try again.",
+      "tool_call_id": "call_663893405023452aabc76496"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_bbb82db254cd4840bac70fe5",
+          "function": {
+            "arguments": "{\"game\": \"פורטנייט\", \"platform\": \"פלייסטיישן\"}",
+            "name": "game_rewards_get"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error invalid language for parameters. Hmm it says parameters invalid language, perhaps expects Hebrew? Interesting. Should review. I supplied English Fortnite PlayStation. \"invalid language for parameters\" perhaps function API expects input exact language? I need try Hebrew parameters? Game \"פורטנייט\", platform \"פלייסטיישן\". User Hebrew. The error suggests use Hebrew values perhaps. I should retry with Hebrew. Could be platform expects \"playstation\" lowercase? But says invalid language. I need understand benchmark. Often tool error \"invalid language for parameters\" means function parameters need match user language? The user request Hebrew. I'll call game_rewards_get with game=\"פורטנייט\", platform=\"פלייסטיישן\". I'll do."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

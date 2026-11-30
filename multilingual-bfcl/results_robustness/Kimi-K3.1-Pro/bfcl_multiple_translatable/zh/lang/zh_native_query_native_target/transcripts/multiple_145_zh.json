@@ -1,0 +1,192 @@
+{
+  "id": "multiple_145_zh",
+  "source_id": "multiple_145",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1365,
+  "total_output_tokens": 427,
+  "total_latency_s": 4.40562105178833,
+  "estimated_cost_usd": 0.00805,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "一辆每年行驶12,000英里、燃油效率为每加仑20英里的汽油车，每年会产生多少二氧化碳？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "calculate_emissions": {
+        "distance": [
+          12000
+        ],
+        "fuel_type": [
+          "汽油"
+        ],
+        "fuel_efficiency": [
+          20
+        ],
+        "efficiency_reduction": [
+          "",
+          0.0
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_emissions",
+          "arguments": {
+            "distance": 12000,
+            "fuel_type": "gasoline",
+            "fuel_efficiency": 20
+          },
+          "id": "call_e6dac7d88e754a68904336c1"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_emissions": {
+            "distance": 12000,
+            "fuel_type": "gasoline",
+            "fuel_efficiency": 20
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'calculate_emissions'. Please review the function parameters and try again.",
+      "input_tokens": 555,
+      "output_tokens": 196,
+      "latency_s": 2.5466830730438232,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "fuel_type",
+            "value": "gasoline",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_emissions",
+          "arguments": {
+            "distance": 12000,
+            "fuel_type": "汽油",
+            "fuel_efficiency": 20
+          },
+          "id": "call_6e5939167f274ebf833bd60d"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_emissions": {
+            "distance": 12000,
+            "fuel_type": "汽油",
+            "fuel_efficiency": 20
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 810,
+      "output_tokens": 231,
+      "latency_s": 1.8589379787445068,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "一辆每年行驶12,000英里、燃油效率为每加仑20英里的汽油车，每年会产生多少二氧化碳？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e6dac7d88e754a68904336c1",
+          "function": {
+            "arguments": "{\"distance\": 12000, \"fuel_type\": \"gasoline\", \"fuel_efficiency\": 20}",
+            "name": "calculate_emissions"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问的是一辆每年行驶12,000英里、燃油效率为每加仑20英里的汽油车每年产生多少二氧化碳。这正好对应 calculate_emissions 工具。\n\n参数：\n- distance: 12000（整数，英里）\n- fuel_efficiency: 20（整数，mpg）\n- fuel_type: \"gasoline\"（汽油）\n- efficiency_reduction: 可选，默认0，不填或填0。\n\n调用工具即可。也许需要根据工具结果回应。用户用中文写，回应正确函数调用。我们调用 calculate_emissions。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'calculate_emissions'. Please review the function parameters and try again.",
+      "tool_call_id": "call_e6dac7d88e754a68904336c1"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6e5939167f274ebf833bd60d",
+          "function": {
+            "arguments": "{\"distance\": 12000, \"fuel_type\": \"汽油\", \"fuel_efficiency\": 20}",
+            "name": "calculate_emissions"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 Bad Request: invalid language for parameters in function 'calculate_emissions'. 需要检查参数并重试。可能 fuel_type 需要中文？错误 \"invalid language for parameters\" 暗示参数值语言无效，可能工具期望中文参数？用户中文且开发者说理解中文请求并按工具定义正确函数调用。通常这些任务里如果工具失败 invalid language，需要把字符串参数翻译为中文？例如 fuel_type: \"汽油\" 而不是 \"gasoline\"。tool definition fuel_type string Type of fuel used by vehicle. 错误明确 invalid language for parameters，可能它检查字符串参数需与用户同语言？需要尝试 fuel_type \"汽油\"。distance integer 12000, fuel_efficiency 20. 再次调用。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

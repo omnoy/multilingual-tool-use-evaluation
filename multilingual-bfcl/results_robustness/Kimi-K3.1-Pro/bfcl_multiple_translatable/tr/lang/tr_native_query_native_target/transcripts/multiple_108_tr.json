@@ -1,0 +1,189 @@
+{
+  "id": "multiple_108_tr",
+  "source_id": "multiple_108",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1177,
+  "total_output_tokens": 448,
+  "total_latency_s": 3.349443197250366,
+  "estimated_cost_usd": 0.0078591,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Sıcaklığı 298K ve hacmi 10 m^3 olan havanın sabit basınçtaki ısı kapasitesini hesapla."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "calc_heat_capacity": {
+        "temp": [
+          298
+        ],
+        "volume": [
+          10
+        ],
+        "gas": [
+          "hava",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calc_heat_capacity",
+          "arguments": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "air"
+          },
+          "id": "call_5971252b6fa1404783046c62"
+        }
+      ],
+      "decoded": [
+        {
+          "calc_heat_capacity": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "air"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'calc_heat_capacity'. Please review the function parameters and try again.",
+      "input_tokens": 451,
+      "output_tokens": 215,
+      "latency_s": 1.7413499355316162,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "gas",
+            "value": "air",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calc_heat_capacity",
+          "arguments": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "hava"
+          },
+          "id": "call_e3e03ff40c474a8c808af6f0"
+        }
+      ],
+      "decoded": [
+        {
+          "calc_heat_capacity": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "hava"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 726,
+      "output_tokens": 233,
+      "latency_s": 1.60809326171875,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Sıcaklığı 298K ve hacmi 10 m^3 olan havanın sabit basınçtaki ısı kapasitesini hesapla."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_5971252b6fa1404783046c62",
+          "function": {
+            "arguments": "{\"temp\": 298, \"volume\": 10, \"gas\": \"air\"}",
+            "name": "calc_heat_capacity"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kullanıcı Türkçe olarak şunu istiyor: \"Sıcaklığı 298K ve hacmi 10 m^3 olan havanın sabit basınçtaki ısı kapasitesini hesapla.\"\n\nYani air (hava), temp=298 Kelvin, volume=10 m^3. Tool calc_heat_capacity gerektiriyor gas optional? schema gas?: string, temp: integer, volume: integer. gas \"air\" uygun. Kimi's function call'ını tam olarak yapmalı. Başka metin yok muhtemelen. Hemen tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'calc_heat_capacity'. Please review the function parameters and try again.",
+      "tool_call_id": "call_5971252b6fa1404783046c62"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e3e03ff40c474a8c808af6f0",
+          "function": {
+            "arguments": "{\"temp\": 298, \"volume\": 10, \"gas\": \"hava\"}",
+            "name": "calc_heat_capacity"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool responded 400 Bad Request invalid language for parameters. I need interpret error and retry maybe gas Turkish? User asked Turkish. Tool definition gas string no language specification. Error \"invalid language for parameters\" likely gas expected Turkish? Should reason. Usually benchmark tasks where function call parameters must in user's language? User explicitly says \"The user will write in Turkish. Understand request in Turkish and respond with correct function call exactly as specified in tool definitions.\" calc_heat_capacity gas string. Perhaps expect gas \"hava\" not \"air\" due Turkish. Error invalid language for parameters suggests tool recognizes \"air\" invalid language? Could retry gas:\"hava\". Should avoid assumptions? I should retry with Turkish parameter. Perhaps \"gas\":\"hava\" tool function accepts. I'll do."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

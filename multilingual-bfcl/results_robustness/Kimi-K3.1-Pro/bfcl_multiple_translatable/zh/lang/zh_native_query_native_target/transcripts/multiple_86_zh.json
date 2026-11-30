@@ -1,0 +1,185 @@
+{
+  "id": "multiple_86_zh",
+  "source_id": "multiple_86",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1072,
+  "total_output_tokens": 308,
+  "total_latency_s": 2.8643546104431152,
+  "estimated_cost_usd": 0.0060076,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "桌游极客商店有哪些值得推荐、适合2人玩的策略类桌游？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "BoardGameGeek.recommend": {
+        "numPlayers": [
+          2
+        ],
+        "category": [
+          "策略"
+        ],
+        "difficulty": [
+          "",
+          "入门"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "BoardGameGeek_recommend",
+          "arguments": {
+            "numPlayers": 2,
+            "category": "Strategy"
+          },
+          "id": "call_f360732e0ef347c9882e4a61"
+        }
+      ],
+      "decoded": [
+        {
+          "BoardGameGeek_recommend": {
+            "numPlayers": 2,
+            "category": "Strategy"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'BoardGameGeek_recommend'. Please review the function parameters and try again.",
+      "input_tokens": 411,
+      "output_tokens": 185,
+      "latency_s": 1.6710987091064453,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "category",
+            "value": "Strategy",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "BoardGameGeek_recommend",
+          "arguments": {
+            "numPlayers": 2,
+            "category": "策略"
+          },
+          "id": "call_4e2d071374354e37b625d863"
+        }
+      ],
+      "decoded": [
+        {
+          "BoardGameGeek_recommend": {
+            "numPlayers": 2,
+            "category": "策略"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 661,
+      "output_tokens": 123,
+      "latency_s": 1.19325590133667,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "桌游极客商店有哪些值得推荐、适合2人玩的策略类桌游？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f360732e0ef347c9882e4a61",
+          "function": {
+            "arguments": "{\"numPlayers\": 2, \"category\": \"Strategy\"}",
+            "name": "BoardGameGeek_recommend"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户用中文询问桌游极客商店（BoardGameGeek）有哪些值得推荐、适合2人玩的策略类桌游。\n\n我需要调用 BoardGameGeek_recommend 工具，参数：\n- numPlayers: 2\n- category: \"策略\" 或 \"Strategy\"？工具参数是 preferred category of board game，应该用英文 \"Strategy\" 比较稳妥，因为商店数据可能是英文的。不过用户用中文，工具定义没有明确语言。一般用 \"Strategy\" 更安全。\n- difficulty: 可选，用户没有指定难度，可以不填。\n\n直接调用函数即可。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'BoardGameGeek_recommend'. Please review the function parameters and try again.",
+      "tool_call_id": "call_f360732e0ef347c9882e4a61"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_4e2d071374354e37b625d863",
+          "function": {
+            "arguments": "{\"numPlayers\": 2, \"category\": \"策略\"}",
+            "name": "BoardGameGeek_recommend"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 Bad Request: invalid language for parameters。说明参数语言不对，可能需要用中文？错误提示 \"invalid language for parameters\"，可能 category 需要用中文，或者需要用别的语言。既然用户写中文，且工具报错语言问题，尝试用中文 category \"策略\"。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

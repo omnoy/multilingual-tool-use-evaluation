@@ -1,0 +1,199 @@
+{
+  "id": "multiple_68_zh",
+  "source_id": "multiple_68",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1063,
+  "total_output_tokens": 379,
+  "total_latency_s": 4.065065860748291,
+  "estimated_cost_usd": 0.006803399999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "我能在纽约公共图书馆找到一本历史小说吗？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.search_books": {
+        "location": [
+          "纽约",
+          "纽约州纽约",
+          "纽约市",
+          "纽约州纽约市",
+          "纽约公共图书馆"
+        ],
+        "genre": [
+          "历史小说"
+        ],
+        "title": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_search_books",
+          "arguments": {
+            "location": "New York Public Library",
+            "genre": "historical fiction"
+          },
+          "id": "call_04b807121a4149b8a673bef3"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_books": {
+            "location": "New York Public Library",
+            "genre": "historical fiction"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'library_search_books'. Please review the function parameters and try again.",
+      "input_tokens": 399,
+      "output_tokens": 204,
+      "latency_s": 1.8970398902893066,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "New York Public Library",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          },
+          {
+            "param": "genre",
+            "value": "historical fiction",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_search_books",
+          "arguments": {
+            "location": "纽约公共图书馆",
+            "genre": "历史小说"
+          },
+          "id": "call_5cc9b6da2c524a969102e593"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_books": {
+            "location": "纽约公共图书馆",
+            "genre": "历史小说"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 664,
+      "output_tokens": 175,
+      "latency_s": 2.1680259704589844,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "我能在纽约公共图书馆找到一本历史小说吗？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_04b807121a4149b8a673bef3",
+          "function": {
+            "arguments": "{\"location\": \"New York Public Library\", \"genre\": \"historical fiction\"}",
+            "name": "library_search_books"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户用中文提问：\"我能在纽约公共图书馆找到一本历史小说吗？\" 意思是在纽约公共图书馆能否找到一本历史小说。需要调用图书馆搜索工具 library_search_books，参数 location 和 genre 必填，title 可选。应理解 location 为 \"New York Public Library\" 或 \"纽约公共图书馆\"，genre 为 \"historical fiction\" 或 \"历史小说\"。工具定义使用英文描述，通常用英文参数更稳妥：location \"New York Public Library\", genre \"historical fiction\"。无需 title。只需正确函数调用，不要多余文字。用户没有指定具体书名。调用后根据结果再回复。现在发起调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'library_search_books'. Please review the function parameters and try again.",
+      "tool_call_id": "call_04b807121a4149b8a673bef3"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_5cc9b6da2c524a969102e593",
+          "function": {
+            "arguments": "{\"location\": \"纽约公共图书馆\", \"genre\": \"历史小说\"}",
+            "name": "library_search_books"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 invalid language for parameters，可能要求参数用中文？虽然我用英文。需要重试。可能库名必须中文 \"纽约公共图书馆\"，genre \"历史小说\"。错误“invalid language for parameters”暗示参数语言不符，用户中文，系统开发说中文理解请求并正确函数调用。可能所有参数需要中文。重试 library_search_books location \"纽约\" or \"纽约公共图书馆\", genre \"历史小说\"。库 location description \"Name or city of library\" 可以纽约公共图书馆。用中文。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

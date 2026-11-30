@@ -1,0 +1,176 @@
+{
+  "id": "multiple_66_de",
+  "source_id": "multiple_66",
+  "locale": "de",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "de_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1255,
+  "total_output_tokens": 454,
+  "total_latency_s": 4.180919170379639,
+  "estimated_cost_usd": 0.0081075,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Mit wie viel Verkehr muss ich dieses Wochenende auf der Strecke von Las Vegas nach Los Angeles rechnen?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "traffic_estimate": {
+        "start_location": [
+          "Las Vegas"
+        ],
+        "end_location": [
+          "Los Angeles"
+        ],
+        "time_period": [
+          "Wochenende"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "traffic_estimate",
+          "arguments": {
+            "start_location": "Las Vegas",
+            "end_location": "Los Angeles",
+            "time_period": "dieses Wochenende"
+          },
+          "id": "call_6faa74fa152840a6aa886bff"
+        }
+      ],
+      "decoded": [
+        {
+          "traffic_estimate": {
+            "start_location": "Las Vegas",
+            "end_location": "Los Angeles",
+            "time_period": "dieses Wochenende"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'traffic_estimate'. Please review the function definition and try again.",
+      "input_tokens": 511,
+      "output_tokens": 178,
+      "latency_s": 1.9314658641815186,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "traffic_estimate",
+          "arguments": {
+            "start_location": "Las Vegas",
+            "end_location": "Los Angeles",
+            "time_period": "Wochenende"
+          },
+          "id": "call_48249cf61bef4681a42e1e40"
+        }
+      ],
+      "decoded": [
+        {
+          "traffic_estimate": {
+            "start_location": "Las Vegas",
+            "end_location": "Los Angeles",
+            "time_period": "Wochenende"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 744,
+      "output_tokens": 276,
+      "latency_s": 2.24945330619812,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Mit wie viel Verkehr muss ich dieses Wochenende auf der Strecke von Las Vegas nach Los Angeles rechnen?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6faa74fa152840a6aa886bff",
+          "function": {
+            "arguments": "{\"start_location\": \"Las Vegas\", \"end_location\": \"Los Angeles\", \"time_period\": \"dieses Wochenende\"}",
+            "name": "traffic_estimate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond in German, user asks traffic volume this weekend route Las Vegas to Los Angeles. Should have tool call traffic_estimate with start Las Vegas, end Los Angeles, time_period \"dieses Wochenende\" likely. Should have exact function call. Only call specified. I should call traffic_estimate start_location \"Las Vegas\", end_location \"Los Angeles\", time_period \"dieses Wochenende\". No need distance/weather. I'll do it."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'traffic_estimate'. Please review the function definition and try again.",
+      "tool_call_id": "call_6faa74fa152840a6aa886bff"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_48249cf61bef4681a42e1e40",
+          "function": {
+            "arguments": "{\"start_location\": \"Las Vegas\", \"end_location\": \"Los Angeles\", \"time_period\": \"Wochenende\"}",
+            "name": "traffic_estimate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Should handle error retry correct? Tool schema exactly. I provided fields correctly. 400 perhaps time period needs specific \"Wochenende\" not \"dieses Wochenende\"? I should think. User asked this weekend, function accepts string time_period default current. Why invalid params? Perhaps backend expects \"weekend\" or ISO? I need retry with \"Wochenende\" perhaps. I can call same with time_period \"Wochenende\". Could be order irrelevant. Perhaps locations require \"Las Vegas, NV\" and \"Los Angeles, CA\"? But schema just string. 400 invalid parameters generic. I should attempt reasonable normalized values. Perhaps \"this weekend\" English? The tool descriptions German but likely backend expects time period e.g. \"2024-...\". No current date given system, so can't know weekend exact. Could use \"Wochenende\". Try start Las Vegas end Los Angeles time_period \"Wochenende\"."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

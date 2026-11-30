@@ -1,0 +1,146 @@
+{
+  "id": "multiple_165_tr",
+  "source_id": "multiple_165",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1241,
+  "total_output_tokens": 377,
+  "total_latency_s": 2.9007937908172607,
+  "estimated_cost_usd": 0.0071898,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Şikago bölgesinde mükemmel durumdaki ikinci el bir Gibsın Les Pol gitarın fiyatını bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "guitar_price.find": {
+        "model": [
+          "Gibson Les Paul"
+        ],
+        "condition": [
+          "Excellent"
+        ],
+        "location": [
+          "Chicago",
+          "Chicago area"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"name\": \"guitar_price_find\", \"arguments\": {\"condition\": \"Excellent\", \"location\": \"Chicago\", \"model\": \"Gibson Les Paul\"}}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 481,
+      "output_tokens": 237,
+      "latency_s": 1.6480612754821777,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "guitar_price_find",
+          "arguments": {
+            "model": "Gibson Les Paul",
+            "condition": "Excellent",
+            "location": "Chicago"
+          },
+          "id": "call_9b2ebdcc43c64d32b77a5b08"
+        }
+      ],
+      "decoded": [
+        {
+          "guitar_price_find": {
+            "model": "Gibson Les Paul",
+            "condition": "Excellent",
+            "location": "Chicago"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 760,
+      "output_tokens": 140,
+      "latency_s": 1.252732515335083,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Şikago bölgesinde mükemmel durumdaki ikinci el bir Gibsın Les Pol gitarın fiyatını bul."
+    },
+    {
+      "content": "{\"name\": \"guitar_price_find\", \"arguments\": {\"condition\": \"Excellent\", \"location\": \"Chicago\", \"model\": \"Gibson Les Paul\"}}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond in Turkish likely need function guitar_price_find. Should parse user: \"Şikago bölgesinde mükemmel durumdaki ikinci el bir Gibsın Les Pol gitarın fiyatını bul.\" Chicago area, used Gibson Les Paul excellent condition price. Misspellings \"Gibsın Les Pol\" should normalize Gibson Les Paul. Tool schema model string condition Poor Good Excellent location. I'll call exactly. I should call guitar_price_find with condition Excellent location \"Şikago\" or \"Chicago\"? User Turkish Şikago. Tool probably accept Chicago. User asks \"Şikago bölgesinde\" location Chicago area. Usually expected parameters perhaps model \"Gibson Les Paul\", condition \"Excellent\", location \"Chicago\". I need respond function call. No need text. Tool acts. Could use Turkish location? Likely standardized city Chicago. Model \"Gibson Les Paul\". Do it."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9b2ebdcc43c64d32b77a5b08",
+          "function": {
+            "arguments": "{\"model\": \"Gibson Les Paul\", \"condition\": \"Excellent\", \"location\": \"Chicago\"}",
+            "name": "guitar_price_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need now actually call function via tool recipient not pseudo-response JSON. I made wrong previous. I'll call functions.guitar_price_find commentary with arguments. Use model Gibson Les Paul condition Excellent location Chicago. Then wait result perhaps respond answer. User says system error no function call made. I'll call."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,192 @@
+{
+  "id": "multiple_38_de",
+  "source_id": "multiple_38",
+  "locale": "de",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "de_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1070,
+  "total_output_tokens": 340,
+  "total_latency_s": 3.272411346435547,
+  "estimated_cost_usd": 0.006371,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Finde das Buch „Der Alchimist“ in den Bibliotheksfilialen der Stadt New York."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.search_book": {
+        "book_name": [
+          "The Alchemist"
+        ],
+        "city": [
+          "New York",
+          "New York, NY",
+          "New York City",
+          "NYC",
+          "NY"
+        ],
+        "availability": [
+          "",
+          false
+        ],
+        "genre": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_search_book",
+          "arguments": {
+            "book_name": "Der Alchimist",
+            "city": "New York"
+          },
+          "id": "call_a9fa696188e04dee80011383"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_book": {
+            "book_name": "Der Alchimist",
+            "city": "New York"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'library_search_book'. Please review the function parameters and try again.",
+      "input_tokens": 424,
+      "output_tokens": 163,
+      "latency_s": 1.4991092681884766,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "book_name",
+            "value": "Der Alchimist",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_search_book",
+          "arguments": {
+            "book_name": "The Alchemist",
+            "city": "New York"
+          },
+          "id": "call_58204f4795d34c21a87b371a"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_book": {
+            "book_name": "The Alchemist",
+            "city": "New York"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 646,
+      "output_tokens": 177,
+      "latency_s": 1.7733020782470703,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Finde das Buch „Der Alchimist“ in den Bibliotheksfilialen der Stadt New York."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a9fa696188e04dee80011383",
+          "function": {
+            "arguments": "{\"book_name\": \"Der Alchimist\", \"city\": \"New York\"}",
+            "name": "library_search_book"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to user in German via tool call exactly as specified. Should understand: Find book \"Der Alchimist\" in library branches of city New York. Tool library_search_book availability optional default false, book_name required city required genre optional. Should call with book_name Der Alchimist city New York. Do not include availability unless request available? User just find in branches, no availability constraint. So call. Then likely respond? Tool returns. Now execute."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'library_search_book'. Please review the function parameters and try again.",
+      "tool_call_id": "call_a9fa696188e04dee80011383"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_58204f4795d34c21a87b371a",
+          "function": {
+            "arguments": "{\"book_name\": \"The Alchemist\", \"city\": \"New York\"}",
+            "name": "library_search_book"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got error invalid language for parameters, perhaps book title needs English? User German but request book Der Alchimist, tool invalid language for parameters means likely city? \"New York\" fine, book title German not accepted? Should infer from tool environment. Should retry with translated title \"The Alchemist\" perhaps. User asks German, book known \"Der Alchimist\" = The Alchemist. Tool error invalid language for parameters likely expects English book_name. I should retry with The Alchemist city New York. I'll do."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

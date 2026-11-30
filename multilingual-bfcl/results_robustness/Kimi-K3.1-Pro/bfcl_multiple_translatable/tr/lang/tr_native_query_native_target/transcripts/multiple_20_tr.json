@@ -1,0 +1,187 @@
+{
+  "id": "multiple_20_tr",
+  "source_id": "multiple_20",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1168,
+  "total_output_tokens": 382,
+  "total_latency_s": 3.1464953422546387,
+  "estimated_cost_usd": 0.0070794,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "3 fit boyutunda mermer bir heykel yaptırmanın fiyatı nedir?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "sculpture_price.calculate": {
+        "material": [
+          "mermer"
+        ],
+        "size": [
+          3
+        ],
+        "complexity": [
+          "medium",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_price_calculate",
+          "arguments": {
+            "material": "marble",
+            "size": 3,
+            "complexity": "medium"
+          },
+          "id": "call_c817eee0dc2e4663ae2414db"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_price_calculate": {
+            "material": "marble",
+            "size": 3,
+            "complexity": "medium"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'sculpture_price_calculate'. Please review the function parameters and try again.",
+      "input_tokens": 432,
+      "output_tokens": 239,
+      "latency_s": 1.7098753452301025,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "material",
+            "value": "marble",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_price_calculate",
+          "arguments": {
+            "material": "mermer",
+            "size": 3
+          },
+          "id": "call_e012ba13f1694fc594b673de"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_price_calculate": {
+            "material": "mermer",
+            "size": 3
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 736,
+      "output_tokens": 143,
+      "latency_s": 1.4366199970245361,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "3 fit boyutunda mermer bir heykel yaptırmanın fiyatı nedir?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_c817eee0dc2e4663ae2414db",
+          "function": {
+            "arguments": "{\"material\": \"marble\", \"size\": 3, \"complexity\": \"medium\"}",
+            "name": "sculpture_price_calculate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to Turkish user. Should have exact function call per tool definitions. Request: \"3 fit boyutunda mermer bir heykel yaptırmanın fiyatı nedir?\" = What is price to commission marble sculpture size 3 feet? Should use sculpture_price_calculate material \"marble\"? Tool says material string. User Turkish \"mermer\". I should probably use material \"marble\", size 3, complexity default medium. Should decide whether include complexity? Default medium. Can call {\"material\":\"marble\",\"size\":3} or \"mermer\". Tools likely expect English? Definitions in English but user Turkish. Correct function likely calculate with material \"marble\", size 3, complexity medium default. Should have no prose, call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'sculpture_price_calculate'. Please review the function parameters and try again.",
+      "tool_call_id": "call_c817eee0dc2e4663ae2414db"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e012ba13f1694fc594b673de",
+          "function": {
+            "arguments": "{\"material\": \"mermer\", \"size\": 3}",
+            "name": "sculpture_price_calculate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error invalid language parameters. Should retry with material \"mermer\" likely. It says understand Turkish and respond correct call exactly. Material expected Turkish. I'll call {\"material\":\"mermer\",\"size\":3, perhaps complexity orta? Enum low medium high English, so complexity default omit. } Should determine. Error invalid language for parameters, means material should Turkish. Call."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

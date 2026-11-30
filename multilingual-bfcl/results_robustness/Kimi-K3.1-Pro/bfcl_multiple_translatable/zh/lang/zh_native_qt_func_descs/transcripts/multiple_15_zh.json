@@ -1,0 +1,203 @@
+{
+  "id": "multiple_15_zh",
+  "source_id": "multiple_15",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1219,
+  "total_output_tokens": 544,
+  "total_latency_s": 5.6811652183532715,
+  "estimated_cost_usd": 0.0090597,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "位于坐标 [43.653225, -79.383186] 的太阳能发电场，太阳能电池板总面积为 80000 平方英尺，其十二月的潜在发电量是多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "solarFarm.potential": {
+        "coordinates": [
+          [
+            43.653225,
+            -79.383186
+          ]
+        ],
+        "panelArea": [
+          80000
+        ],
+        "month": [
+          "十二月"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "solarFarm_potential",
+          "arguments": {
+            "coordinates": [
+              43.653225,
+              -79.383186
+            ],
+            "panelArea": 80000,
+            "month": "December"
+          },
+          "id": "call_460104361cf343c3871b975f"
+        }
+      ],
+      "decoded": [
+        {
+          "solarFarm_potential": {
+            "coordinates": [
+              43.653225,
+              -79.383186
+            ],
+            "panelArea": 80000,
+            "month": "December"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'solarFarm_potential'. Please review the function parameters and try again.",
+      "input_tokens": 424,
+      "output_tokens": 308,
+      "latency_s": 3.0562965869903564,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "month",
+            "value": "December",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "solarFarm_potential",
+          "arguments": {
+            "coordinates": [
+              43.653225,
+              -79.383186
+            ],
+            "panelArea": 80000,
+            "month": "十二月"
+          },
+          "id": "call_97f4f9658d7146feb4a2a6c6"
+        }
+      ],
+      "decoded": [
+        {
+          "solarFarm_potential": {
+            "coordinates": [
+              43.653225,
+              -79.383186
+            ],
+            "panelArea": 80000,
+            "month": "十二月"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 795,
+      "output_tokens": 236,
+      "latency_s": 2.624868631362915,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "位于坐标 [43.653225, -79.383186] 的太阳能发电场，太阳能电池板总面积为 80000 平方英尺，其十二月的潜在发电量是多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_460104361cf343c3871b975f",
+          "function": {
+            "arguments": "{\"coordinates\": [43.653225, -79.383186], \"panelArea\": 80000, \"month\": \"December\"}",
+            "name": "solarFarm_potential"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户询问位于坐标 [43.653225, -79.383186] 的太阳能发电场，电池板总面积 80000 平方英尺，十二月的潜在发电量。\n\n需要调用 solarFarm_potential，参数：\n- coordinates: [43.653225, -79.383186]\n- panelArea: 80000\n- month: 十二月。工具 month 是 string optional。应该传什么格式？工具描述中文\"要计算潜在发电量的月份\"。用户中文，可能传 \"十二月\" 或 \"December\" 或 \"12\"。需要选择最可能被工具识别的。通常这些工具（solarFarm_potential）来自某个 API，month 可能接受 \"December\"。需要用正确函数调用。历史类似任务中 month 常使用 \"December\" 英文月份。因为 coordinates Toronto, panelArea. 用户说十二月，转换成 \"December\" 较稳妥。工具描述没指定格式。可以用 \"December\"。只需调用，不要额外回答？最终应包含函数调用。调用工具后等待结果。现在发起调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'solarFarm_potential'. Please review the function parameters and try again.",
+      "tool_call_id": "call_460104361cf343c3871b975f"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_97f4f9658d7146feb4a2a6c6",
+          "function": {
+            "arguments": "{\"coordinates\": [43.653225, -79.383186], \"panelArea\": 80000, \"month\": \"十二月\"}",
+            "name": "solarFarm_potential"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 invalid language for parameters in function. 可能是 month 参数语言不对？它说 invalid language for parameters，可能希望参数值为中文？需要重试。我们传了 December 英文，可能该工具要求 month 使用数字？解读：\"invalid language for parameters in function 'solarFarm_potential'. Please review the function parameters and try again.\" 可能函数内部校验 month 必须是某种语言（如英文？）我们用的英文却报语言错误，可能要求中文月份？用户中文，参数 month 应该是 \"十二月\" 或 \"12月\"。需要按照中文重试。coordinates 和 panelArea 不涉及语言。month string 用 \"十二月\"。再调用。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

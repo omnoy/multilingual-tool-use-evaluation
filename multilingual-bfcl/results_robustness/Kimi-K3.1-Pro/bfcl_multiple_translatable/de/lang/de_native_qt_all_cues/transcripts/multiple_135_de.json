@@ -1,0 +1,177 @@
+{
+  "id": "multiple_135_de",
+  "source_id": "multiple_135",
+  "locale": "de",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "de_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1280,
+  "total_output_tokens": 458,
+  "total_latency_s": 4.845173358917236,
+  "estimated_cost_usd": 0.008211,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Wer war das Opfer in dem Gerichtsverfahren mit dem Aktenzeichen 2022/AL2562 in Kalifornien?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "get_case_info": {
+        "docket": [
+          "2022/AL2562"
+        ],
+        "court": [
+          "Kalifornien",
+          "CA"
+        ],
+        "info_type": [
+          "Opfer"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_case_info",
+          "arguments": {
+            "docket": "2022/AL2562",
+            "court": "Kalifornien",
+            "info_type": "Wer war das Opfer in dem Gerichtsverfahren?"
+          },
+          "id": "call_d2e9acc72b474570b9a54887"
+        }
+      ],
+      "decoded": [
+        {
+          "get_case_info": {
+            "docket": "2022/AL2562",
+            "court": "Kalifornien",
+            "info_type": "Wer war das Opfer in dem Gerichtsverfahren?"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'get_case_info'. Please review the function definition and try again.",
+      "input_tokens": 492,
+      "output_tokens": 239,
+      "latency_s": 2.3184971809387207,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_case_info",
+          "arguments": {
+            "docket": "2022/AL2562",
+            "court": "Kalifornien",
+            "info_type": "Opfer"
+          },
+          "id": "call_56a7144dffb24fd488ef9008"
+        }
+      ],
+      "decoded": [
+        {
+          "get_case_info": {
+            "docket": "2022/AL2562",
+            "court": "Kalifornien",
+            "info_type": "Opfer"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 788,
+      "output_tokens": 219,
+      "latency_s": 2.5266761779785156,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Wer war das Opfer in dem Gerichtsverfahren mit dem Aktenzeichen 2022/AL2562 in Kalifornien?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d2e9acc72b474570b9a54887",
+          "function": {
+            "arguments": "{\"docket\": \"2022/AL2562\", \"court\": \"Kalifornien\", \"info_type\": \"Wer war das Opfer in dem Gerichtsverfahren?\"}",
+            "name": "get_case_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond with the function call exactly specified. Should understand the German request: Who was the victim in the court proceeding with docket 2022/AL2562 in California? I'll call get_case_info court \"Kalifornien\" docket \"2022/AL2562\" info_type e.g. \"Opfer des Verfahrens\". Should assess whether court location or German? Tool court: Gericht vor dem Verfahren... German. User says in Kalifornien, likely court Kalifornien. Should call. No need triangle. I must use tool, then respond based on the results. Exact function call perhaps info_type \"Name des Opfers\". I'll do."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'get_case_info'. Please review the function definition and try again.",
+      "tool_call_id": "call_d2e9acc72b474570b9a54887"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_56a7144dffb24fd488ef9008",
+          "function": {
+            "arguments": "{\"docket\": \"2022/AL2562\", \"court\": \"Kalifornien\", \"info_type\": \"Opfer\"}",
+            "name": "get_case_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got 400 invalid params. Should retry per tool definition. Could court value California not Kalifornien? Description languages German not necessarily values. info_type likely standardized e.g. \"Opfer\". Should infer. Tools often benchmark synthetic require calls. get_case_info docket court info_type. Invalid parameters perhaps info_type too free form? Should choose \"Opfer\" or \"victim\"? German. Court perhaps \"California\". User explicitly German, attempt Kalifornien correct? Should try with info_type \"Opfer\". court \"Kalifornien\". If still error then California. Could be docket expected? Exact. I need not mention error. Retry."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

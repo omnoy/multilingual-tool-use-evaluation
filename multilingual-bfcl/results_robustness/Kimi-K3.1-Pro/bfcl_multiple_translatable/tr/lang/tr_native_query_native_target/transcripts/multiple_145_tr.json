@@ -1,0 +1,192 @@
+{
+  "id": "multiple_145_tr",
+  "source_id": "multiple_145",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1395,
+  "total_output_tokens": 395,
+  "total_latency_s": 3.5472378730773926,
+  "estimated_cost_usd": 0.007750999999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Yılda 12,000 mil yol yapan ve yakıt verimliliği galon başına 20 mil olan benzinli bir otomobil yılda ne kadar CO2 üretir?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "calculate_emissions": {
+        "distance": [
+          12000
+        ],
+        "fuel_type": [
+          "benzin"
+        ],
+        "fuel_efficiency": [
+          20
+        ],
+        "efficiency_reduction": [
+          "",
+          0.0
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_emissions",
+          "arguments": {
+            "distance": 12000,
+            "fuel_type": "gasoline",
+            "fuel_efficiency": 20
+          },
+          "id": "call_e24983cd3c1a40e7a9a776a8"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_emissions": {
+            "distance": 12000,
+            "fuel_type": "gasoline",
+            "fuel_efficiency": 20
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'calculate_emissions'. Please review the function parameters and try again.",
+      "input_tokens": 578,
+      "output_tokens": 180,
+      "latency_s": 1.6692802906036377,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "fuel_type",
+            "value": "gasoline",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "tr"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_emissions",
+          "arguments": {
+            "distance": 12000,
+            "fuel_type": "benzin",
+            "fuel_efficiency": 20
+          },
+          "id": "call_c5ff2e99376848eeaa2a0a97"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_emissions": {
+            "distance": 12000,
+            "fuel_type": "benzin",
+            "fuel_efficiency": 20
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 817,
+      "output_tokens": 215,
+      "latency_s": 1.8779575824737549,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Yılda 12,000 mil yol yapan ve yakıt verimliliği galon başına 20 mil olan benzinli bir otomobil yılda ne kadar CO2 üretir?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e24983cd3c1a40e7a9a776a8",
+          "function": {
+            "arguments": "{\"distance\": 12000, \"fuel_type\": \"gasoline\", \"fuel_efficiency\": 20}",
+            "name": "calculate_emissions"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I'll respond Turkish user asks annual CO2 emissions for gasoline car 12000 miles/year fuel efficiency 20 mpg. Should call calculate_emissions distance 12000 fuel_type benzin? Tool says fuel_type string no enumeration. Should decide \"gasoline\" likely expected. Respond with correct function call exactly. No efficiency_reduction needed. Use distance integer 12000 fuel_efficiency 20 fuel_type \"gasoline\". Then after result likely explain. I have to call the tool. I'll do."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'calculate_emissions'. Please review the function parameters and try again.",
+      "tool_call_id": "call_e24983cd3c1a40e7a9a776a8"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_c5ff2e99376848eeaa2a0a97",
+          "function": {
+            "arguments": "{\"distance\": 12000, \"fuel_type\": \"benzin\", \"fuel_efficiency\": 20}",
+            "name": "calculate_emissions"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got invalid language parameters? Perhaps fuel_type expected Turkish \"benzin\" because user Turkish and tool parameters language? Should retry likely \"petrol\"? The error invalid language for parameters suggests values need Turkish? It might be environment requirement \"correct function call exactly specified\". Could be calculate_emissions expects \"benzin\" not gasoline. Tool schema description English but Turkish user. User might want fuel_type \"benzinli\" or \"benzin\". I'll think. Error \"invalid language for parameters\" likely from benchmark function enforcing Turkish parameter values? Grocery location etc maybe tools detect language. Perhaps use \"benzin\" as the fuel type. Call same with benzin."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

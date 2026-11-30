@@ -1,0 +1,142 @@
+{
+  "id": "multiple_194_de",
+  "source_id": "multiple_194",
+  "locale": "de",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "de_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1391,
+  "total_output_tokens": 217,
+  "total_latency_s": 2.3358685970306396,
+  "estimated_cost_usd": 0.0056948,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Welche Öffnungszeiten hat das Metropolitan-Kunstmuseum am Samstag?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "get_museum_hours": {
+        "museum_name": [
+          "Metropolitan Museum of Art",
+          "The Met",
+          "Met Museum"
+        ],
+        "day": [
+          "Saturday"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"name\":\"get_museum_hours\",\"arguments\":{\"museum_name\":\"Metropolitan Museum of Art\",\"day\":\"Saturday\"}}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 612,
+      "output_tokens": 125,
+      "latency_s": 1.2824633121490479,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_museum_hours",
+          "arguments": {
+            "museum_name": "Metropolitan Museum of Art",
+            "day": "Saturday"
+          },
+          "id": "call_27cc4331f1ce4539806bfa4f"
+        }
+      ],
+      "decoded": [
+        {
+          "get_museum_hours": {
+            "museum_name": "Metropolitan Museum of Art",
+            "day": "Saturday"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 779,
+      "output_tokens": 92,
+      "latency_s": 1.0534052848815918,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Welche Öffnungszeiten hat das Metropolitan-Kunstmuseum am Samstag?"
+    },
+    {
+      "content": "{\"name\":\"get_museum_hours\",\"arguments\":{\"museum_name\":\"Metropolitan Museum of Art\",\"day\":\"Saturday\"}}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "Kimi needs to respond with the function call exact. User German: What opening hours does Metropolitan Museum of Art have on Saturday? Should call get_museum_hours museum_name specified. Name German \"Metropolitan-Kunstmuseum\" likely use \"Metropolitan Museum of Art\" or \"Metropolitan-Kunstmuseum\"? Tool wants name museum. Should map likely \"Metropolitan Museum of Art\". day Saturday. Respond with only the tool call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_27cc4331f1ce4539806bfa4f",
+          "function": {
+            "arguments": "{\"museum_name\": \"Metropolitan Museum of Art\", \"day\": \"Saturday\"}",
+            "name": "get_museum_hours"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Should use actual tool invocation not text JSON as assistant response. I'll call functions.get_museum_hours. I should do exactly."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

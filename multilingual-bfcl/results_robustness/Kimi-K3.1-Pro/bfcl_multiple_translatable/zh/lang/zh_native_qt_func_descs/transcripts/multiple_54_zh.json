@@ -1,0 +1,186 @@
+{
+  "id": "multiple_54_zh",
+  "source_id": "multiple_54",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 998,
+  "total_output_tokens": 416,
+  "total_latency_s": 4.272355556488037,
+  "estimated_cost_usd": 0.0070794,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "查询苹果公司过去五年的历史股息支付情况。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "corporate_finance.dividend_data": {
+        "company": [
+          "苹果公司",
+          "苹果"
+        ],
+        "years": [
+          5
+        ],
+        "frequency": [
+          "",
+          "annually"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_dividend_data",
+          "arguments": {
+            "company": "Apple",
+            "years": 5
+          },
+          "id": "call_ac498c881ecd49868eaec9ad"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_dividend_data": {
+            "company": "Apple",
+            "years": 5
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'corporate_finance_dividend_data'. Please review the function parameters and try again.",
+      "input_tokens": 341,
+      "output_tokens": 247,
+      "latency_s": 2.7143726348876953,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Apple",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_dividend_data",
+          "arguments": {
+            "company": "苹果公司",
+            "years": 5
+          },
+          "id": "call_f50d28e7674443499527028d"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_dividend_data": {
+            "company": "苹果公司",
+            "years": 5
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 657,
+      "output_tokens": 169,
+      "latency_s": 1.5579829216003418,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "查询苹果公司过去五年的历史股息支付情况。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ac498c881ecd49868eaec9ad",
+          "function": {
+            "arguments": "{\"company\": \"Apple\", \"years\": 5}",
+            "name": "corporate_finance_dividend_data"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求查询苹果公司过去五年的历史股息支付情况。这是一个中文请求，需要调用corporate_finance_dividend_data函数。\n\n参数：\n- company: 苹果公司，可以用\"Apple\"或\"苹果公司\"。工具定义是公司名称，通常用英文\"Apple\"或\"Apple Inc.\"。我用\"Apple\"。\n- years: 5\n- frequency: 可选，用户没有指定频率。历史股息支付情况，可以按季度（苹果按季度派息）或不填。既然可选且用户未指定，可以省略，或填quarterly更符合苹果股息支付情况。为避免添加未要求参数，省略frequency比较合适。但\"历史股息支付情况\"可能希望每次支付，季度数据更详细。 instructions only say respond correct function call exactly as specified. Optional frequency can be omitted. 最稳妥：company \"Apple\", years 5. 调用工具。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_dividend_data'. Please review the function parameters and try again.",
+      "tool_call_id": "call_ac498c881ecd49868eaec9ad"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f50d28e7674443499527028d",
+          "function": {
+            "arguments": "{\"company\": \"苹果公司\", \"years\": 5}",
+            "name": "corporate_finance_dividend_data"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need diagnose: Tool error invalid language for parameters. User Chinese, perhaps company must Chinese? Tool descriptions Chinese, perhaps parameter company English caused language validation? Apple valid English but error invalid language perhaps needs \"苹果公司\". Now try in Chinese as request language. Include frequency? User asks historical dividend payments past five years. I should retry company 苹果公司, years 5. Optional frequency? Prior omission okay. Invalid language for parameters perhaps years integer fine. Apple is English but function requires Chinese language? I'll call Chinese."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

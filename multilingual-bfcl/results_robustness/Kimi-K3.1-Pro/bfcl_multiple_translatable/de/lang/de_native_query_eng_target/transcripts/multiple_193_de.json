@@ -1,0 +1,175 @@
+{
+  "id": "multiple_193_de",
+  "source_id": "multiple_193",
+  "locale": "de",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "de_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1369,
+  "total_output_tokens": 287,
+  "total_latency_s": 2.6530604362487793,
+  "estimated_cost_usd": 0.0064491999999999996,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Ermittle für mich die Reisestrecke und die Reisedauer vom Eiffelturm zum Louvre-Museum."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "maps.get_distance_duration": {
+        "start_location": [
+          "Eiffel Tower"
+        ],
+        "end_location": [
+          "Louvre Museum"
+        ],
+        "traffic": [
+          "",
+          false
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "maps_get_distance_duration",
+          "arguments": {
+            "start_location": "Eiffelturm, Paris, Frankreich",
+            "end_location": "Louvre-Museum, Paris, Frankreich"
+          },
+          "id": "call_4316a0279cbc42f49391e82b"
+        }
+      ],
+      "decoded": [
+        {
+          "maps_get_distance_duration": {
+            "start_location": "Eiffelturm, Paris, Frankreich",
+            "end_location": "Louvre-Museum, Paris, Frankreich"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'maps_get_distance_duration'. Please review the function definition and try again.",
+      "input_tokens": 587,
+      "output_tokens": 136,
+      "latency_s": 1.2801694869995117,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "maps_get_distance_duration",
+          "arguments": {
+            "start_location": "Eiffel Tower",
+            "end_location": "Louvre Museum",
+            "traffic": false
+          },
+          "id": "call_adc3937340b34c14974f4dd6"
+        }
+      ],
+      "decoded": [
+        {
+          "maps_get_distance_duration": {
+            "start_location": "Eiffel Tower",
+            "end_location": "Louvre Museum",
+            "traffic": false
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 782,
+      "output_tokens": 151,
+      "latency_s": 1.3728909492492676,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Ermittle für mich die Reisestrecke und die Reisedauer vom Eiffelturm zum Louvre-Museum."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_4316a0279cbc42f49391e82b",
+          "function": {
+            "arguments": "{\"start_location\": \"Eiffelturm, Paris, Frankreich\", \"end_location\": \"Louvre-Museum, Paris, Frankreich\"}",
+            "name": "maps_get_distance_duration"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond in German? User requests determine travel distance/duration Eiffel Tower to Louvre. Should call maps_get_distance_duration. Start \"Eiffelturm\", end \"Louvre-Museum\". traffic unspecified default false. I'll call the tool exactly. I should call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'maps_get_distance_duration'. Please review the function definition and try again.",
+      "tool_call_id": "call_4316a0279cbc42f49391e82b"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_adc3937340b34c14974f4dd6",
+          "function": {
+            "arguments": "{\"start_location\": \"Eiffel Tower\", \"end_location\": \"Louvre Museum\", \"traffic\": false}",
+            "name": "maps_get_distance_duration"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error invalid parameters? Perhaps exact known location names? Should retry probably \"Eiffel Tower\" \"Louvre Museum\" or German? Definition straightforward. Why bad request? Could require traffic? It says optional. Could be backend locations expected city/state? Should inspect. I can retry with English recognizable and traffic false. Shouldn't output invalid."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,172 @@
+{
+  "id": "multiple_110_zh",
+  "source_id": "multiple_110",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 3,
+  "num_clarifications": 2,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1562,
+  "total_output_tokens": 264,
+  "total_latency_s": 4.058659315109253,
+  "estimated_cost_usd": 0.0066286,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "根据单核苷酸多态性标识符 rs6034464 查找基因突变类型。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "mutation_type.find": {
+        "snp_id": [
+          "rs6034464"
+        ],
+        "species": [
+          "智人",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "mutation_type_find(snp_id=\"rs6034464\")"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 387,
+      "output_tokens": 117,
+      "latency_s": 1.2262957096099854,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "{\"snp_id\":\"rs6034464\"}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 546,
+      "output_tokens": 41,
+      "latency_s": 1.5369503498077393,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "mutation_type_find",
+          "arguments": {
+            "snp_id": "rs6034464"
+          },
+          "id": "call_7cae26aa8da04278a69b7bc5"
+        }
+      ],
+      "decoded": [
+        {
+          "mutation_type_find": {
+            "snp_id": "rs6034464"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 629,
+      "output_tokens": 106,
+      "latency_s": 1.2954132556915283,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "根据单核苷酸多态性标识符 rs6034464 查找基因突变类型。"
+    },
+    {
+      "content": "mutation_type_find(snp_id=\"rs6034464\")",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond tool exactly. Should interpret Chinese: \"根据单核苷酸多态性标识符 rs6034464 查找基因突变类型。\" Should call mutation_type_find with snp_id rs6034464, species optional? User hasn't given species. Only required snp_id, species optional. I'll call {\"snp_id\":\"rs6034464\"} likely. Should have no thought in response? I need call the tool. Do that."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "{\"snp_id\":\"rs6034464\"}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need now correctly use tool recipient function. Should call functions.mutation_type_find JSON."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7cae26aa8da04278a69b7bc5",
+          "function": {
+            "arguments": "{\"snp_id\": \"rs6034464\"}",
+            "name": "mutation_type_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need produce actual tool invocation not textual. Previous attempts perhaps because assistant had no real tool channel? I have functions declared in system tools, but \"recipient=functions.mutation_type_find\" allowed? Should choose channel commentary with recipient. I'll now tool call via proper syntax."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

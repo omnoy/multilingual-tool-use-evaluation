@@ -1,0 +1,128 @@
+{
+  "id": "multiple_147_tr",
+  "source_id": "multiple_147",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 516,
+  "total_output_tokens": 465,
+  "total_latency_s": 3.136432409286499,
+  "estimated_cost_usd": 0.006534300000000001,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Otoyollardan ve ücretli yollardan kaçınarak Nyu York'tan Los Encılıs'a yol tarifi ver."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "map_service.get_directions": {
+        "start": [
+          "New York",
+          "New York, NY",
+          "NYC"
+        ],
+        "end": [
+          "Los Angeles",
+          "LA"
+        ],
+        "avoid": [
+          [
+            "highways",
+            "tolls"
+          ],
+          [
+            "tolls",
+            "highways"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "map_service_get_directions",
+          "arguments": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          },
+          "id": "call_994e0afa0e0b4a4d8021d5aa"
+        }
+      ],
+      "decoded": [
+        {
+          "map_service_get_directions": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "highways",
+              "tolls"
+            ]
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 516,
+      "output_tokens": 465,
+      "latency_s": 3.136432409286499,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Otoyollardan ve ücretli yollardan kaçınarak Nyu York'tan Los Encılıs'a yol tarifi ver."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_994e0afa0e0b4a4d8021d5aa",
+          "function": {
+            "arguments": "{\"start\": \"New York\", \"end\": \"Los Angeles\", \"avoid\": [\"highways\", \"tolls\"]}",
+            "name": "map_service_get_directions"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kullanıcı Türkçe konuşuyor ve Nyu York'tan Los Encılıs'a (muhtemelen New York'tan Los Angeles'a) otoyollardan ve ücretli yollardan kaçınarak yol tarifi istiyor.\n\nBu, map_service_get_directions fonksiyonunu kullanmamı gerektiren bir istek. Parametreler:\n- start: \"New York\" (kullanıcı \"Nyu York\" yazmış ama New York anlamına geliyor)\n- end: \"Los Angeles\" (kullanıcı \"Los Encılıs\" yazmış ama Los Angeles anlamına geliyor)\n- avoid: [\"highways\", \"tolls\"] - otoyollardan (highways) ve ücretli yollardan (tolls) kaçınmak için\n\navoid parametresinde enum değerleri [\"tolls\", \"highways\", \"ferries\"] olduğu için \"highways\" ve \"tolls\" kullanmalıyım.\n\nTürkçe talimat: \"Otoyollardan ve ücretli yollardan kaçınarak\" = avoiding highways and toll roads.\n\nDoğru fonksiyon çağrısını yapayım. Başlangıç ve bitiş noktalarını kullanıcının yazdığı gibi mi yoksa düzeltilmiş haliyle mi yazmalıyım? Genellikle doğru yer adlarını kullanmak daha iyi sonuç verir: \"New York\" ve \"Los Angeles\". Kullanıcının amacı açık, bu yüzden düzeltilmiş isimleri kullanmak mantıklı."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

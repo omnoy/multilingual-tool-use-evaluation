@@ -1,0 +1,142 @@
+{
+  "id": "multiple_7_he",
+  "source_id": "multiple_7",
+  "locale": "he",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "he_native_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": true,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 456,
+  "total_output_tokens": 431,
+  "total_latency_s": 4.8874006271362305,
+  "estimated_cost_usd": 0.0060053,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "כיצד להעריך את גידול האוכלוסייה של איילים ואת השפעתם על יערות במדינת וושינגטון בעשור האחרון?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "wildlife_population.assess_growth": {
+        "species": [
+          "deer",
+          "Deer"
+        ],
+        "location": [
+          "Washington state",
+          "WA",
+          "Washington"
+        ],
+        "duration": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "wildlife_population_assess_growth",
+          "arguments": {
+            "species": "deer",
+            "location": "Washington State",
+            "duration": 10
+          },
+          "id": "call_a2343c715b6b49e39c4f3b87"
+        },
+        {
+          "name": "ecological_impact_analyze",
+          "arguments": {
+            "species": "deer",
+            "ecosystem": "forests",
+            "location": "Washington State",
+            "timeframe": 10
+          },
+          "id": "call_61e40d729d67496ea462371b"
+        }
+      ],
+      "decoded": [
+        {
+          "wildlife_population_assess_growth": {
+            "species": "deer",
+            "location": "Washington State",
+            "duration": 10
+          }
+        },
+        {
+          "ecological_impact_analyze": {
+            "species": "deer",
+            "ecosystem": "forests",
+            "location": "Washington State",
+            "timeframe": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 456,
+      "output_tokens": 431,
+      "latency_s": 4.8874006271362305,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": true,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "כיצד להעריך את גידול האוכלוסייה של איילים ואת השפעתם על יערות במדינת וושינגטון בעשור האחרון?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a2343c715b6b49e39c4f3b87",
+          "function": {
+            "arguments": "{\"species\": \"deer\", \"location\": \"Washington State\", \"duration\": 10}",
+            "name": "wildlife_population_assess_growth"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_61e40d729d67496ea462371b",
+          "function": {
+            "arguments": "{\"species\": \"deer\", \"ecosystem\": \"forests\", \"location\": \"Washington State\", \"timeframe\": 10}",
+            "name": "ecological_impact_analyze"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ],
+      "reasoning_content": "I need respond in Hebrew? User: \"כיצד להעריך את גידול האוכלוסייה של איילים ואת השפעתם על יערות במדינת וושינגטון בעשור האחרון?\" Translation: \"How to assess the population growth of deer and their impact on forests in Washington State over the last decade?\" Should use correct function calls exactly tool definitions. I have two tools: wildlife_population_assess_growth with duration years, location, species. ecological_impact_analyze with ecosystem, location, species, timeframe. User asks how to assess both population growth of deer and impact on forests in Washington state over last decade. Should invoke both likely in parallel. Species איילים -> deer perhaps white-tailed deer? Not specified exactly; use \"deer\". Location \"Washington State\". duration 10. Impact ecosystem \"forests\", location \"Washington State\", species \"deer\", timeframe 10. I can do parallel. Make sure Hebrew request understood but respond correct function call exactly. Tool names and values likely English. I should not give general explanatory prose perhaps tool calls only. Use multi_tool_use.parallel since independent. Then after results respond perhaps Hebrew summary. Should see what tool returns. I'll invoke."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

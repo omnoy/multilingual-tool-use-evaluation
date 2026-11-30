@@ -1,0 +1,272 @@
+{
+  "id": "multiple_161_de",
+  "source_id": "multiple_161",
+  "locale": "de",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "de_native_query_eng_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 3,
+  "num_api_calls": 3,
+  "num_clarifications": 0,
+  "num_failed_calls": 2,
+  "final_error_type": null,
+  "total_input_tokens": 2747,
+  "total_output_tokens": 483,
+  "total_latency_s": 6.023880243301392,
+  "estimated_cost_usd": 0.00646062,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Finde die am besten bewertete Ausstellung moderner Skulpturen, die im kommenden Monat in New York stattfindet."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "find_exhibition": {
+        "location": [
+          "New York",
+          "New York, NY",
+          "New York City",
+          "NYC",
+          "NY"
+        ],
+        "art_form": [
+          "sculpture",
+          "modern sculpture"
+        ],
+        "month": [
+          "upcoming",
+          "next month",
+          "upcoming month",
+          "next",
+          ""
+        ],
+        "user_ratings": [
+          "high",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "Um die am besten bewertete Ausstellung zu finden, benötige ich noch die Information, um welchen kommenden Monat es sich handelt. Ich gehe vom aktuellen Datum aus und nehme an, dass der kommende Monat **April 2025** ist. Ich suche also nach einer Ausstellung mit hohen Bewertungen für moderne Skulpturen in New York."
+      ],
+      "tool_calls": [
+        {
+          "name": "find_exhibition",
+          "arguments": {
+            "location": "New York",
+            "art_form": "moderne Skulpturen",
+            "month": "April",
+            "user_ratings": "high"
+          },
+          "id": "call_fb181e5a3b734102a097e238"
+        }
+      ],
+      "decoded": [
+        {
+          "find_exhibition": {
+            "location": "New York",
+            "art_form": "moderne Skulpturen",
+            "month": "April",
+            "user_ratings": "high"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'find_exhibition'. Please review the function parameters and try again.",
+      "input_tokens": 718,
+      "output_tokens": 183,
+      "latency_s": 2.268822193145752,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "art_form",
+            "value": "moderne Skulpturen",
+            "method": "lingua",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "Da ist ein Fehler aufgetreten – die Parameter müssen auf Englisch übergeben werden. Ich versuche es erneut mit englischen Begriffen:"
+      ],
+      "tool_calls": [
+        {
+          "name": "find_exhibition",
+          "arguments": {
+            "location": "New York",
+            "art_form": "modern sculptures",
+            "month": "April",
+            "user_ratings": "high"
+          },
+          "id": "call_f6483a6b384b4afdba80a0e5"
+        }
+      ],
+      "decoded": [
+        {
+          "find_exhibition": {
+            "location": "New York",
+            "art_form": "modern sculptures",
+            "month": "April",
+            "user_ratings": "high"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'find_exhibition'. Please review the function definition and try again.",
+      "input_tokens": 934,
+      "output_tokens": 129,
+      "latency_s": 1.682159185409546,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "Lass mich die Funktionsdefinition noch einmal genau prüfen. Der Parameter `art_form` akzeptiert einen String, und `month` ebenso. Vielleicht ist der Monat das Problem – möglicherweise muss das Format anders sein. Ich versuche es ohne den Monat (dann wird standardmäßig nach bevorstehenden Events gesucht) und mit `art_form` als \"sculpture\":"
+      ],
+      "tool_calls": [
+        {
+          "name": "find_exhibition",
+          "arguments": {
+            "location": "New York",
+            "art_form": "sculpture",
+            "user_ratings": "high"
+          },
+          "id": "call_3d99af8dac2240f78e6ba3e0"
+        }
+      ],
+      "decoded": [
+        {
+          "find_exhibition": {
+            "location": "New York",
+            "art_form": "sculpture",
+            "user_ratings": "high"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 1095,
+      "output_tokens": 171,
+      "latency_s": 2.0728988647460938,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Finde die am besten bewertete Ausstellung moderner Skulpturen, die im kommenden Monat in New York stattfindet."
+    },
+    {
+      "content": "Um die am besten bewertete Ausstellung zu finden, benötige ich noch die Information, um welchen kommenden Monat es sich handelt. Ich gehe vom aktuellen Datum aus und nehme an, dass der kommende Monat **April 2025** ist. Ich suche also nach einer Ausstellung mit hohen Bewertungen für moderne Skulpturen in New York.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_fb181e5a3b734102a097e238",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"art_form\": \"moderne Skulpturen\", \"month\": \"April\", \"user_ratings\": \"high\"}",
+            "name": "find_exhibition"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'find_exhibition'. Please review the function parameters and try again.",
+      "tool_call_id": "call_fb181e5a3b734102a097e238"
+    },
+    {
+      "content": "Da ist ein Fehler aufgetreten – die Parameter müssen auf Englisch übergeben werden. Ich versuche es erneut mit englischen Begriffen:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f6483a6b384b4afdba80a0e5",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"art_form\": \"modern sculptures\", \"month\": \"April\", \"user_ratings\": \"high\"}",
+            "name": "find_exhibition"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'find_exhibition'. Please review the function definition and try again.",
+      "tool_call_id": "call_f6483a6b384b4afdba80a0e5"
+    },
+    {
+      "content": "Lass mich die Funktionsdefinition noch einmal genau prüfen. Der Parameter `art_form` akzeptiert einen String, und `month` ebenso. Vielleicht ist der Monat das Problem – möglicherweise muss das Format anders sein. Ich versuche es ohne den Monat (dann wird standardmäßig nach bevorstehenden Events gesucht) und mit `art_form` als \"sculpture\":",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_3d99af8dac2240f78e6ba3e0",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"art_form\": \"sculpture\", \"user_ratings\": \"high\"}",
+            "name": "find_exhibition"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,139 @@
+{
+  "id": "multiple_7_zh",
+  "source_id": "multiple_7",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": true,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 412,
+  "total_output_tokens": 335,
+  "total_latency_s": 3.186663866043091,
+  "estimated_cost_usd": 0.0048001,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "如何评估过去十年间华盛顿州鹿的种群增长及其对林地的影响？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "wildlife_population.assess_growth": {
+        "species": [
+          "鹿"
+        ],
+        "location": [
+          "华盛顿州"
+        ],
+        "duration": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "wildlife_population_assess_growth",
+          "arguments": {
+            "species": "鹿",
+            "location": "华盛顿州",
+            "duration": 10
+          },
+          "id": "call_42c6b3f59d454eb48d09dbc6"
+        },
+        {
+          "name": "ecological_impact_analyze",
+          "arguments": {
+            "species": "鹿",
+            "ecosystem": "林地",
+            "location": "华盛顿州",
+            "timeframe": 10
+          },
+          "id": "call_0a9aa5435b1a4204bf61f4c0"
+        }
+      ],
+      "decoded": [
+        {
+          "wildlife_population_assess_growth": {
+            "species": "鹿",
+            "location": "华盛顿州",
+            "duration": 10
+          }
+        },
+        {
+          "ecological_impact_analyze": {
+            "species": "鹿",
+            "ecosystem": "林地",
+            "location": "华盛顿州",
+            "timeframe": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 412,
+      "output_tokens": 335,
+      "latency_s": 3.186663866043091,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": true,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "如何评估过去十年间华盛顿州鹿的种群增长及其对林地的影响？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_42c6b3f59d454eb48d09dbc6",
+          "function": {
+            "arguments": "{\"species\": \"鹿\", \"location\": \"华盛顿州\", \"duration\": 10}",
+            "name": "wildlife_population_assess_growth"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_0a9aa5435b1a4204bf61f4c0",
+          "function": {
+            "arguments": "{\"species\": \"鹿\", \"ecosystem\": \"林地\", \"location\": \"华盛顿州\", \"timeframe\": 10}",
+            "name": "ecological_impact_analyze"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ],
+      "reasoning_content": "我需要理解用户中文问题：“如何评估过去十年间华盛顿州鹿的种群增长及其对林地的影响？” 有工具 wildlife_population_assess_growth: species 中文, location 中文, duration integer years；ecological_impact_analyze: species 中文, ecosystem 中文, location 中文, timeframe default 5。需要调用两个工具，分别评估10年增长和影响。地点“华盛顿州”，物种“鹿”，生态系统“林地”，时间10年。用户问如何评估，可能期待执行工具并解释。需要 exactly as specified tool definitions, user asks past decade, parallel independent calls. Kimi should call multi_tool_use.parallel with both, duration=10 and timeframe=10. Make sure Chinese params. ecological impact location 华盛顿州, ecosystem 林地, species 鹿. wildlife location same. Call."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

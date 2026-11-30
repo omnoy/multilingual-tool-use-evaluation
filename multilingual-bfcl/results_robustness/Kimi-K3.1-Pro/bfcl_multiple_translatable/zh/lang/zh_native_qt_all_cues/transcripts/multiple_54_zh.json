@@ -1,0 +1,145 @@
+{
+  "id": "multiple_54_zh",
+  "source_id": "multiple_54",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 930,
+  "total_output_tokens": 315,
+  "total_latency_s": 3.6750450134277344,
+  "estimated_cost_usd": 0.0057615,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "查询苹果公司过去五年的历史股息支付情况。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "corporate_finance.dividend_data": {
+        "company": [
+          "苹果公司",
+          "苹果"
+        ],
+        "years": [
+          5
+        ],
+        "frequency": [
+          "",
+          "annually"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"company\": \"苹果公司\", \"years\": 5}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 351,
+      "output_tokens": 186,
+      "latency_s": 2.5076231956481934,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_dividend_data",
+          "arguments": {
+            "company": "苹果公司",
+            "years": 5
+          },
+          "id": "call_da6fa50cb0234c4789b03000"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_dividend_data": {
+            "company": "苹果公司",
+            "years": 5
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 579,
+      "output_tokens": 129,
+      "latency_s": 1.167421817779541,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "查询苹果公司过去五年的历史股息支付情况。"
+    },
+    {
+      "content": "{\"company\": \"苹果公司\", \"years\": 5}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "用户要求查询苹果公司过去五年的历史股息支付情况。需要使用 functions.corporate_finance_dividend_data。参数 company 中文，应是“苹果公司”。years = 5。frequency 可选 quarterly/annually，用户未指定。历史股息支付情况通常可以按季度？需要决定是否提供 frequency。工具定义 frequency optional。用户只要求过去五年历史股息支付情况，未指定频率，应该省略可选参数，除非必要。调用 corporate_finance_dividend_data({\"company\":\"苹果公司\",\"years\":5})。需要响应正确的函数调用。无需额外文本。注意股息支付一般季度，苹果按季度派息，但频率不是必须。如果希望苹果季度股息，frequency quarterly maybe inferred? The safest per instruction optional params omit unless user specified or discovered. So omit."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_da6fa50cb0234c4789b03000",
+          "function": {
+            "arguments": "{\"company\": \"苹果公司\", \"years\": 5}",
+            "name": "corporate_finance_dividend_data"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户请求是查询苹果公司过去五年的历史股息支付情况。之前我错误地把 JSON 直接作为文本输出，而不是真正调用工具。现在必须调用可用函数 corporate_finance_dividend_data。公司语言中文“苹果公司”，years=5。frequency 可选不指定。现在做真正的 function call。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

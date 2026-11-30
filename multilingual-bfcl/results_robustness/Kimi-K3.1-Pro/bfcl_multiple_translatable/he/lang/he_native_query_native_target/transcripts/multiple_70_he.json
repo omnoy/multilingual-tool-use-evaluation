@@ -1,0 +1,181 @@
+{
+  "id": "multiple_70_he",
+  "source_id": "multiple_70",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1210,
+  "total_output_tokens": 418,
+  "total_latency_s": 3.4885122776031494,
+  "estimated_cost_usd": 0.0075899999999999995,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מי היו מלכי צרפת במהלך המאה ה-18?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "european_history.get_monarchs": {
+        "country": [
+          "צרפת"
+        ],
+        "century": [
+          18
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "european_history_get_monarchs",
+          "arguments": {
+            "country": "France",
+            "century": 18
+          },
+          "id": "call_ea7a090a66fa4d35bbd40e4f"
+        }
+      ],
+      "decoded": [
+        {
+          "european_history_get_monarchs": {
+            "country": "France",
+            "century": 18
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'european_history_get_monarchs'. Please review the function parameters and try again.",
+      "input_tokens": 489,
+      "output_tokens": 165,
+      "latency_s": 1.2282733917236328,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "country",
+            "value": "France",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "european_history_get_monarchs",
+          "arguments": {
+            "country": "צרפת",
+            "century": 18
+          },
+          "id": "call_d16f77a0273243f58d7cfdf7"
+        }
+      ],
+      "decoded": [
+        {
+          "european_history_get_monarchs": {
+            "country": "צרפת",
+            "century": 18
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 721,
+      "output_tokens": 253,
+      "latency_s": 2.2602388858795166,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מי היו מלכי צרפת במהלך המאה ה-18?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ea7a090a66fa4d35bbd40e4f",
+          "function": {
+            "arguments": "{\"country\": \"France\", \"century\": 18}",
+            "name": "european_history_get_monarchs"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to user Hebrew: \"מי היו מלכי צרפת במהלך המאה ה-18?\" = Who were the kings/monarchs of France during the 18th century? I'll call the function european_history_get_monarchs country France century 18. Must output correct function call exactly specified. I should call the tool. Perhaps country \"France\" and century 18. Then respond in Hebrew using results. Call the tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'european_history_get_monarchs'. Please review the function parameters and try again.",
+      "tool_call_id": "call_ea7a090a66fa4d35bbd40e4f"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d16f77a0273243f58d7cfdf7",
+          "function": {
+            "arguments": "{\"country\": \"צרפת\", \"century\": 18}",
+            "name": "european_history_get_monarchs"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Interesting error \"invalid language for parameters\" despite English? Perhaps function expects country Hebrew? Instructions say user will write Hebrew understand request Hebrew and respond with correct function call exactly specified. Error invalid language parameters suggests perhaps should use Hebrew country \"צרפת\"? Hmm tool argument country string and century. I used France. Why invalid language? Could be tool expects Hebrew? Do inspect. Perhaps function simulation validates parameter language and wants country name in Hebrew? Usually these tasks require call with country in Hebrew? I'll think. Error \"400 Bad Request: invalid language for parameters in function 'european_history_get_monarchs'. Please review the function parameters and try again.\" It may be because functions require Hebrew? I need retry. The only distinct language could be tool wants parameters in Hebrew? Yet country=\"France\" should be English valid. Could be country name should be \"צרפת\" and century 18. I'll attempt."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

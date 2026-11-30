@@ -1,0 +1,240 @@
+{
+  "id": "multiple_13_tr",
+  "source_id": "multiple_13",
+  "locale": "tr",
+  "localization_level": "native_query_eng_target",
+  "benchmark": "tr_native_query_eng_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 3,
+  "num_api_calls": 3,
+  "num_clarifications": 0,
+  "num_failed_calls": 2,
+  "final_error_type": null,
+  "total_input_tokens": 2032,
+  "total_output_tokens": 395,
+  "total_latency_s": 4.239572763442993,
+  "estimated_cost_usd": 0.0049102799999999995,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "corporate_finance.revenue_forecast": {
+        "company": [
+          "XYZ"
+        ],
+        "product": [
+          "A",
+          "Product A"
+        ],
+        "sales_units_increase_percentage": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "Bu soruyu yanıtlamak için iki adımda ilerleyelim. Önce A ürününün güncel satış fiyatını, ardından satış adedini %10 artırarak gelir tahminini alalım."
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "XYZ",
+            "product": "A"
+          },
+          "id": "call_89f73bb73bf44a619dbebc4d"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "XYZ",
+            "product": "A"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 529,
+      "output_tokens": 127,
+      "latency_s": 1.7240705490112305,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "Sanırım parametrelerde bir sorun oluştu. Tekrar deneyelim."
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "XYZ",
+            "product": "A"
+          },
+          "id": "call_2c30df2e8dc74ffc8e2a8157"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "XYZ",
+            "product": "A"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 691,
+      "output_tokens": 85,
+      "latency_s": 1.02231764793396,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "400 hatası alıyorum. Görünüşe göre \"XYZ\" şirketi veya \"A\" ürünü sistemde tanımlı değil. Bu tahmin hesaplamasını doğrudan revenue forecast aracı ile deneyelim, çünkü bu araç aynı zamanda fiyatı da dikkate alarak geliri hesaplayacaktır."
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "XYZ",
+            "product": "A",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_7e22e36313e14eaaa8cadfe8"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ",
+            "product": "A",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 812,
+      "output_tokens": 183,
+      "latency_s": 1.4931845664978027,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+    },
+    {
+      "content": "Bu soruyu yanıtlamak için iki adımda ilerleyelim. Önce A ürününün güncel satış fiyatını, ardından satış adedini %10 artırarak gelir tahminini alalım.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_89f73bb73bf44a619dbebc4d",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_89f73bb73bf44a619dbebc4d"
+    },
+    {
+      "content": "Sanırım parametrelerde bir sorun oluştu. Tekrar deneyelim.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_2c30df2e8dc74ffc8e2a8157",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_2c30df2e8dc74ffc8e2a8157"
+    },
+    {
+      "content": "400 hatası alıyorum. Görünüşe göre \"XYZ\" şirketi veya \"A\" ürünü sistemde tanımlı değil. Bu tahmin hesaplamasını doğrudan revenue forecast aracı ile deneyelim, çünkü bu araç aynı zamanda fiyatı da dikkate alarak geliri hesaplayacaktır.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7e22e36313e14eaaa8cadfe8",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

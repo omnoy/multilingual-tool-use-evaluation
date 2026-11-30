@@ -1,0 +1,178 @@
+{
+  "id": "multiple_109_zh",
+  "source_id": "multiple_109",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1182,
+  "total_output_tokens": 335,
+  "total_latency_s": 3.4203853607177734,
+  "estimated_cost_usd": 0.0065711,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "质膜中有哪些蛋白质？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "cellbio.get_proteins": {
+        "cell_compartment": [
+          "质膜"
+        ],
+        "include_description": [
+          false,
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "plasma membrane"
+          },
+          "id": "call_e68d39702e4c461192cab28f"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "plasma membrane"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'cellbio_get_proteins'. Please review the function parameters and try again.",
+      "input_tokens": 468,
+      "output_tokens": 183,
+      "latency_s": 1.8767199516296387,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "cell_compartment",
+            "value": "plasma membrane",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "zh"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "质膜"
+          },
+          "id": "call_43f9fa53c52a41ab8cf65347"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "质膜"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 714,
+      "output_tokens": 152,
+      "latency_s": 1.5436654090881348,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "质膜中有哪些蛋白质？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e68d39702e4c461192cab28f",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"plasma membrane\"}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "我们需要用中文回答，并调用正确的函数。用户问“质膜中有哪些蛋白质？”需要使用 cellbio_get_proteins，cell_compartment 为质膜，通常英文 \"plasma membrane\"。include_description 未要求，可以 false 或省略。必须准确调用工具。需要决定参数是否用 \"质膜\" 还是 \"plasma membrane\"。工具描述：获取特定细胞区室中的蛋白质列表，参数 cell_compartment 特定细胞区室。一般这些任务期待英文标准值。应调用 {\"cell_compartment\":\"plasma membrane\"}。可能 include_description false默认。然后工具返回后再总结。现在调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'cellbio_get_proteins'. Please review the function parameters and try again.",
+      "tool_call_id": "call_e68d39702e4c461192cab28f"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_43f9fa53c52a41ab8cf65347",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"质膜\"}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具报错 invalid language for parameters？奇怪我用的英文。或许需要中文参数？错误提示参数语言无效，可能这个环境期待中文？工具定义中文，错误说明invalid language for parameters。可能函数只接受某些语言？I should retry，cell_compartment \"质膜\"。用户中文。工具可能设计为检查参数和请求语言一致？之前类似任务，工具有时会报 invalid language，要把参数改为中文。Kimi should call 质膜。include_description perhaps false。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

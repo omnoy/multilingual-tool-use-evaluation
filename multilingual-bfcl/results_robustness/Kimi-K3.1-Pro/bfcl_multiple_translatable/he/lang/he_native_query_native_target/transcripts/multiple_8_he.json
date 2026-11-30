@@ -1,0 +1,228 @@
+{
+  "id": "multiple_8_he",
+  "source_id": "multiple_8",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1256,
+  "total_output_tokens": 516,
+  "total_latency_s": 5.756280899047852,
+  "estimated_cost_usd": 0.008822799999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מצא וילה עם 3 חדרי שינה למכירה בתקציב של 300,000 עד 400,000 דולר בסן דייגו."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "realestate.find_properties": {
+        "location": [
+          "סן דייגו",
+          "סן דייגו, קליפורניה",
+          "קליפורניה",
+          "סאן דייגו"
+        ],
+        "propertyType": [
+          "וילה"
+        ],
+        "bedrooms": [
+          3
+        ],
+        "budget": [
+          {
+            "min": [
+              300000
+            ],
+            "max": [
+              400000
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "realestate_find_properties",
+          "arguments": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          },
+          "id": "call_7e2cc4053c074b549852ae47"
+        }
+      ],
+      "decoded": [
+        {
+          "realestate_find_properties": {
+            "location": "San Diego, CA",
+            "propertyType": "villa",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+      "input_tokens": 494,
+      "output_tokens": 202,
+      "latency_s": 3.35964298248291,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "San Diego, CA",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "propertyType",
+            "value": "villa",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "realestate_find_properties",
+          "arguments": {
+            "location": "סן דייגו, קליפורניה",
+            "propertyType": "וילה",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          },
+          "id": "call_f7932cdf58b44443806e08eb"
+        }
+      ],
+      "decoded": [
+        {
+          "realestate_find_properties": {
+            "location": "סן דייגו, קליפורניה",
+            "propertyType": "וילה",
+            "bedrooms": 3,
+            "budget": {
+              "min": 300000,
+              "max": 400000
+            }
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 762,
+      "output_tokens": 314,
+      "latency_s": 2.3966379165649414,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מצא וילה עם 3 חדרי שינה למכירה בתקציב של 300,000 עד 400,000 דולר בסן דייגו."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7e2cc4053c074b549852ae47",
+          "function": {
+            "arguments": "{\"location\": \"San Diego, CA\", \"propertyType\": \"villa\", \"bedrooms\": 3, \"budget\": {\"min\": 300000, \"max\": 400000}}",
+            "name": "realestate_find_properties"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond Hebrew user asks find villa 3 bedrooms for sale budget 300k-400k USD in San Diego. Should invoke realestate_find_properties exactly schema. Should think location \"San Diego\" perhaps \"San Diego, CA\" city and state. propertyType \"villa\" perhaps. bedrooms 3. budget min 300000 max400000. Should call the tool. No need respond beyond tool? Tool invocation only perhaps. Do it."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'realestate_find_properties'. Please review the function parameters and try again.",
+      "tool_call_id": "call_7e2cc4053c074b549852ae47"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f7932cdf58b44443806e08eb",
+          "function": {
+            "arguments": "{\"location\": \"סן דייגו, קליפורניה\", \"propertyType\": \"וילה\", \"bedrooms\": 3, \"budget\": {\"min\": 300000, \"max\": 400000}}",
+            "name": "realestate_find_properties"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Interesting tool error invalid language for parameters? I used English. Perhaps tool requires Hebrew? Instructions say user writes Hebrew understand and respond correct function call exactly. Tool says invalid language for parameters. Should retry perhaps location Hebrew? Should understand perhaps parameters propertyType localized? Could be tool rejects English? \"invalid language for parameters\" perhaps location string \"San Diego, CA\" shouldn't? It is English. Tools weird. Could need values in Hebrew? Hmm. I need retry correct. Could be due budget values integer versus float? But error language. Likely requires all natural-language string parameters in same language as user? I'll infer from prior tasks in benchmarks. Sometimes tools produce 400 Bad Request invalid language for parameters if input language not Hebrew? Could need \"location\": \"סן דייגו, קליפורניה\", \"propertyType\": \"וילה\". I'll try Hebrew strings. Budget floats 300000.0 400000.0."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

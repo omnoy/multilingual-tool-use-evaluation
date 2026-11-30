@@ -1,0 +1,182 @@
+{
+  "id": "multiple_72_he",
+  "source_id": "multiple_72",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 991,
+  "total_output_tokens": 297,
+  "total_latency_s": 3.2968404293060303,
+  "estimated_cost_usd": 0.0056948,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מה הייתה האוכלוסייה של קליפורניה בשנת 1970?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "us_history.population_by_state_year": {
+        "state": [
+          "קליפורניה",
+          "CA"
+        ],
+        "year": [
+          1970
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "us_history_population_by_state_year",
+          "arguments": {
+            "state": "California",
+            "year": 1970
+          },
+          "id": "call_a87b65515de64d668504f15a"
+        }
+      ],
+      "decoded": [
+        {
+          "us_history_population_by_state_year": {
+            "state": "California",
+            "year": 1970
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'us_history_population_by_state_year'. Please review the function parameters and try again.",
+      "input_tokens": 403,
+      "output_tokens": 118,
+      "latency_s": 1.3270320892333984,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "state",
+            "value": "California",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "us_history_population_by_state_year",
+          "arguments": {
+            "state": "קליפורניה",
+            "year": 1970
+          },
+          "id": "call_01b9464bc45a46cead346287"
+        }
+      ],
+      "decoded": [
+        {
+          "us_history_population_by_state_year": {
+            "state": "קליפורניה",
+            "year": 1970
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 588,
+      "output_tokens": 179,
+      "latency_s": 1.9698083400726318,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מה הייתה האוכלוסייה של קליפורניה בשנת 1970?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a87b65515de64d668504f15a",
+          "function": {
+            "arguments": "{\"state\": \"California\", \"year\": 1970}",
+            "name": "us_history_population_by_state_year"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to respond to Hebrew request population California 1970. Should call function population state California year1970 exactly. Instructions say user Hebrew understand and respond with correct function call exactly specified. I need tool call. Perhaps state \"California\". Do so."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'us_history_population_by_state_year'. Please review the function parameters and try again.",
+      "tool_call_id": "call_a87b65515de64d668504f15a"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_01b9464bc45a46cead346287",
+          "function": {
+            "arguments": "{\"state\": \"קליפורניה\", \"year\": 1970}",
+            "name": "us_history_population_by_state_year"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Interesting tool returned invalid language for parameters. Perhaps state in Hebrew? Error invalid language parameters despite English? I need examine. User Hebrew and instructions expect correct function call exactly. Tool returned 400 invalid language. Could be state expected \"קליפורניה\" in Hebrew? Weird. Should retry perhaps state Hebrew? Definition U.S. state; usually English. Error says invalid language for parameters suggests perhaps state must Hebrew? I should adapt. Perhaps tool dataset expects state like \"קליפורניה\". Should call with Hebrew."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

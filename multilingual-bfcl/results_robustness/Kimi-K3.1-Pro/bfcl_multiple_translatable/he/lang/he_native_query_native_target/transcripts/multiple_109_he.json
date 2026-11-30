@@ -1,0 +1,182 @@
+{
+  "id": "multiple_109_he",
+  "source_id": "multiple_109",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1235,
+  "total_output_tokens": 390,
+  "total_latency_s": 4.161235809326172,
+  "estimated_cost_usd": 0.0073255,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מהם שמות החלבונים הנמצאים בקרום הפלזמה?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "cellbio.get_proteins": {
+        "cell_compartment": [
+          "קרום הפלזמה"
+        ],
+        "include_description": [
+          false,
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "plasma membrane",
+            "include_description": false
+          },
+          "id": "call_ba642676e2674a94ac368b96"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "plasma membrane",
+            "include_description": false
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'cellbio_get_proteins'. Please review the function parameters and try again.",
+      "input_tokens": 508,
+      "output_tokens": 156,
+      "latency_s": 1.6896498203277588,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "cell_compartment",
+            "value": "plasma membrane",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "קרום הפלזמה",
+            "include_description": false
+          },
+          "id": "call_60740f6afc78429996dd5d02"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "קרום הפלזמה",
+            "include_description": false
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 727,
+      "output_tokens": 234,
+      "latency_s": 2.471585988998413,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מהם שמות החלבונים הנמצאים בקרום הפלזמה?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ba642676e2674a94ac368b96",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"plasma membrane\", \"include_description\": false}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond in Hebrew? User asks \"What are names of proteins found in plasma membrane?\" I'll call cellbio_get_proteins cell_compartment \"plasma membrane\", include_description default false likely. I'll exactly function call tool. Should have no extraneous. I should use cellbio_get_proteins. Then may respond based tool result in Hebrew. Should think \"respond with correct function call exactly as specified in tool definitions.\" Do that."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'cellbio_get_proteins'. Please review the function parameters and try again.",
+      "tool_call_id": "call_ba642676e2674a94ac368b96"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_60740f6afc78429996dd5d02",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"קרום הפלזמה\", \"include_description\": false}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool returns 400 invalid language for parameters perhaps function expects Hebrew? Strange schema English. Should interpret. User Hebrew, instructions say understand Hebrew and respond correct function exactly specified. Error invalid language parameters perhaps need use cell_compartment \"קרום הפלזמה\" in Hebrew? The function perhaps checks English? It said invalid language for parameters, perhaps wants language not English? Typically these benchmark tasks? Could be multi-lingual function calling where tool accepts exact param values perhaps \"plasma membrane\" should be okay. Yet invalid language likely system detects query and expects Hebrew? I'll retry with Hebrew cell_compartment \"קרום הפלזמה\". Include description? The error 400 invalid language for parameters in function, review parameters and try again. Likely parameters must match user language (Hebrew). Do that."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

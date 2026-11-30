@@ -1,0 +1,171 @@
+{
+  "id": "multiple_79_de",
+  "source_id": "multiple_79",
+  "locale": "de",
+  "localization_level": "native_qt_lang_hints",
+  "benchmark": "de_native_qt_lang_hints",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 954,
+  "total_output_tokens": 412,
+  "total_latency_s": 3.953883409500122,
+  "estimated_cost_usd": 0.0069321999999999995,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Finde Kunstausstellungen für den kommenden Monat im Museum für moderne Kunst in New York."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "exhibition_info": {
+        "museum_name": [
+          "Museum für moderne Kunst",
+          "Museum für moderne Kunst, New York"
+        ],
+        "month": [
+          "",
+          1
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "exhibition_info",
+          "arguments": {
+            "museum_name": "Museum für moderne Kunst in New York",
+            "month": 1
+          },
+          "id": "call_67c833d361a74f79a72b60e6"
+        }
+      ],
+      "decoded": [
+        {
+          "exhibition_info": {
+            "museum_name": "Museum für moderne Kunst in New York",
+            "month": 1
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'exhibition_info'. Please review the function definition and try again.",
+      "input_tokens": 358,
+      "output_tokens": 181,
+      "latency_s": 1.9214413166046143,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "exhibition_info",
+          "arguments": {
+            "museum_name": "Museum für Moderne Kunst",
+            "month": 1
+          },
+          "id": "call_8da3ff4cf28e41bcaccd3266"
+        }
+      ],
+      "decoded": [
+        {
+          "exhibition_info": {
+            "museum_name": "Museum für Moderne Kunst",
+            "month": 1
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 596,
+      "output_tokens": 231,
+      "latency_s": 2.032442092895508,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Finde Kunstausstellungen für den kommenden Monat im Museum für moderne Kunst in New York."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_67c833d361a74f79a72b60e6",
+          "function": {
+            "arguments": "{\"museum_name\": \"Museum für moderne Kunst in New York\", \"month\": 1}",
+            "name": "exhibition_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi will respond in German with an exact function call per instructions. User: Find art exhibitions for coming month in Museum of modern art in New York. Should have exhibition_info month 1 museum_name German? \"Museum für moderne Kunst in New York\" likely MoMA. Tool museum_name name languages German. I'll call exhibition_info with museum_name \"Museum für moderne Kunst in New York\", month 1. Should consider \"kommenden Monat\" could next month vs upcoming one month. Default 1. I just call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'exhibition_info'. Please review the function definition and try again.",
+      "tool_call_id": "call_67c833d361a74f79a72b60e6"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8da3ff4cf28e41bcaccd3266",
+          "function": {
+            "arguments": "{\"museum_name\": \"Museum für Moderne Kunst\", \"month\": 1}",
+            "name": "exhibition_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got 400 invalid params. Should review? Definition month integer and museum_name string. I did. Perhaps actual museum name must be \"Museum of Modern Art\" or German \"Museum für Moderne Kunst\"? Language German perhaps expects \"Museum für moderne Kunst\" not \"in New York\". Should infer tool input constraints hidden? Error invalid parameters generic, perhaps month \"1\" acceptable. Museum name likely enum expected? I should retry corrected \"Museum of Modern Art\" perhaps language says German suggests \"Museum für moderne Kunst\" exact. User says im Museum für moderne Kunst in New York, official MoMA. Tools language German means museum_name supports German. Could call \"Museum für Moderne Kunst\" (German spelling) and month 1. Should not explain. Do it."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

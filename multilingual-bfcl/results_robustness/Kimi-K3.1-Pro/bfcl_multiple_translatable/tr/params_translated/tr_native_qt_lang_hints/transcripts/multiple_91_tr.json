@@ -1,0 +1,141 @@
+{
+  "id": "multiple_91_tr",
+  "source_id": "multiple_91",
+  "locale": "tr",
+  "localization_level": "native_qt_lang_hints",
+  "benchmark": "tr_native_qt_lang_hints",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1001,
+  "total_output_tokens": 278,
+  "total_latency_s": 3.177306652069092,
+  "estimated_cost_usd": 0.0054992999999999995,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "5'ten az malzeme kullanarak yapabileceğim iyi bir elmalı turta tarifi bulabilir miyim?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "recipe.find": {
+        "mainIngredient": [
+          "elmalı turta",
+          "elma"
+        ],
+        "ingredientLimit": [
+          4
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"recipe_find\": {\"ingredientLimit\": 4, \"mainIngredient\": \"elma\"}}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 387,
+      "output_tokens": 185,
+      "latency_s": 1.5684318542480469,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_find",
+          "arguments": {
+            "mainIngredient": "elma",
+            "ingredientLimit": 4
+          },
+          "id": "call_9f48ac96cb33423590234286"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_find": {
+            "mainIngredient": "elma",
+            "ingredientLimit": 4
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 614,
+      "output_tokens": 93,
+      "latency_s": 1.608874797821045,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "5'ten az malzeme kullanarak yapabileceğim iyi bir elmalı turta tarifi bulabilir miyim?"
+    },
+    {
+      "content": "{\"recipe_find\": {\"ingredientLimit\": 4, \"mainIngredient\": \"elma\"}}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond to Turkish user asking \"Can I find a good apple pie recipe I can make using fewer than 5 ingredients?\" Should have tool recipe_find mainIngredient Turkish, ingredientLimit integer. Should interpret fewer than 5 => max 4 ingredients? ingredientLimit max number ingredients recipe should use. User said 5'ten az = less than five, so 4. mainIngredient likely \"elma\" or \"elmalı turta\"? Tool locate cooking recipes based on main ingredient and number ingredients. Should call recipe_find with mainIngredient \"elma\", ingredientLimit 4. Could be mainIngredient \"elmalı turta\"? Definition main ingredient, so elma. I'll respond with correct function call exactly. No extra. I'll call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9f48ac96cb33423590234286",
+          "function": {
+            "arguments": "{\"mainIngredient\": \"elma\", \"ingredientLimit\": 4}",
+            "name": "recipe_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need correct actual tool call. Previous I emitted raw JSON in response incorrectly. Now call the functions.recipe_find tool. I'll do exactly."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

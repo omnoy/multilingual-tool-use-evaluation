@@ -74,7 +74,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--error-lvl", choices=["lang", "params"], default="params",
+    parser.add_argument("--error-lvl", choices=["lang", "params", "params_translated"], default="params",
                         help="Which error-level subfolder of --results-dir to analyze.")
     args = parser.parse_args()
 

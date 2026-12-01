@@ -1,0 +1,146 @@
+{
+  "id": "multiple_146_de",
+  "source_id": "multiple_146",
+  "locale": "de",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "de_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1128,
+  "total_output_tokens": 383,
+  "total_latency_s": 3.97741436958313,
+  "estimated_cost_usd": 0.0069989,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Finde Restaurants in meiner Nähe im Umkreis von 10 Meilen, die chinesische Küche in Seattle anbieten."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "restaurant.find_nearby": {
+        "location": [
+          "Seattle",
+          "Seattle, WA"
+        ],
+        "cuisine": [
+          "Chinesisch"
+        ],
+        "max_distance": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"cuisine\":\"chinesisch\",\"location\":\"Seattle, Washington\",\"max_distance\":10}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 435,
+      "output_tokens": 216,
+      "latency_s": 2.2981550693511963,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "Seattle, WA",
+            "cuisine": "chinesisch",
+            "max_distance": 10
+          },
+          "id": "call_810a2d7e127440ceab2c37ce"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "Seattle, WA",
+            "cuisine": "chinesisch",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 693,
+      "output_tokens": 167,
+      "latency_s": 1.6792593002319336,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Finde Restaurants in meiner Nähe im Umkreis von 10 Meilen, die chinesische Küche in Seattle anbieten."
+    },
+    {
+      "content": "{\"cuisine\":\"chinesisch\",\"location\":\"Seattle, Washington\",\"max_distance\":10}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond as correct function call exactly tool definitions. Should parse German: \"Finde Restaurants in meiner Nähe im Umkreis von 10 Meilen, die chinesische Küche in Seattle anbieten.\" Should call restaurant_find_nearby with cuisine Chinese likely \"chinesisch\" or \"Chinese\"? location \"Seattle, Washington\" city and state. max_distance 10. Should output call. I need use tool. Make sure language perhaps cuisine string \"chinesisch\" or \"Chinese\". The spec description German says preferred cuisine. User uses chinesische Küche. Could set cuisine \"chinesisch\", location \"Seattle, Washington\", max_distance 10. Usually these tasks expect \"Chinese\" perhaps \"chinesisch\"? Should decide. User explicitly in Seattle, WA. City and state \"Seattle, Washington\". Tool output no prose. I'll call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_810a2d7e127440ceab2c37ce",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, WA\", \"cuisine\": \"chinesisch\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I made function call rendered as JSON? Tool output says 400 no function call. Now correctly invoke tool using proper channel recipient functions.restaurant_find_nearby. Previous call shows assistant to=functions... but perhaps system sees direct output? It displays {..} no tool result? I need call again. Use exact keys. Cuisine perhaps \"Chinese\". Should have actual function call. Tool namespace. I'll do."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

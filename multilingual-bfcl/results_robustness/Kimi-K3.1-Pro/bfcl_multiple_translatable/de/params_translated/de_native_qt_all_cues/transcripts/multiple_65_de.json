@@ -1,0 +1,146 @@
+{
+  "id": "multiple_65_de",
+  "source_id": "multiple_65",
+  "locale": "de",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "de_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1202,
+  "total_output_tokens": 227,
+  "total_latency_s": 2.9342234134674072,
+  "estimated_cost_usd": 0.0053751,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Ermittle die Entfernung zwischen New York und Los Angeles."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "geodistance.find": {
+        "origin": [
+          "New York",
+          "NYC"
+        ],
+        "destination": [
+          "Los Angeles",
+          "LA"
+        ],
+        "unit": [
+          "Meilen",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"origin\":\"New York\",\"destination\":\"Los Angeles\"}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 527,
+      "output_tokens": 106,
+      "latency_s": 1.6830978393554688,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "geodistance_find",
+          "arguments": {
+            "origin": "New York",
+            "destination": "Los Angeles"
+          },
+          "id": "call_8feff928e9a1431b8c4f556f"
+        }
+      ],
+      "decoded": [
+        {
+          "geodistance_find": {
+            "origin": "New York",
+            "destination": "Los Angeles"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 675,
+      "output_tokens": 121,
+      "latency_s": 1.2511255741119385,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Ermittle die Entfernung zwischen New York und Los Angeles."
+    },
+    {
+      "content": "{\"origin\":\"New York\",\"destination\":\"Los Angeles\"}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond call correct tool exactly specified. Should understand German: Determine distance between New York and Los Angeles. Tool geodistance_find origin dest unit optional. Should decide unit perhaps km default? Tool says Maßeinheit optional, likely supply \"Kilometer\" German? Should have no defaults invent. User didn't unit. Can omit optional. Origin \"New York\", destination \"Los Angeles\". Call."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8feff928e9a1431b8c4f556f",
+          "function": {
+            "arguments": "{\"origin\": \"New York\", \"destination\": \"Los Angeles\"}",
+            "name": "geodistance_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Should actually call the tool, not raw JSON response. User says 400. Now call geodistance_find. New York Los Angeles omit unit? Could include unit \"Kilometer\" to be useful. Should have tool language German. In previous response weird. Now actual recipient."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

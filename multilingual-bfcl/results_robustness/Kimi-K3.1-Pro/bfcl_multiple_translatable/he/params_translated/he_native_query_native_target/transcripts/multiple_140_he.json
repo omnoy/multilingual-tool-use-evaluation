@@ -1,0 +1,178 @@
+{
+  "id": "multiple_140_he",
+  "source_id": "multiple_140",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1204,
+  "total_output_tokens": 612,
+  "total_latency_s": 5.264488458633423,
+  "estimated_cost_usd": 0.0098072,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מצא את התביעות שהוגשו נגד חברת גוגל בקליפורניה בשנת 2020."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "lawsuits_search": {
+        "company_name": [
+          "גוגל"
+        ],
+        "location": [
+          "קליפורניה"
+        ],
+        "year": [
+          2020
+        ],
+        "case_type": [
+          "",
+          "הכול"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "lawsuits_search",
+          "arguments": {
+            "company_name": "Google",
+            "location": "California",
+            "year": 2020
+          },
+          "id": "call_9d05fbcdbc194102a2db4ad4"
+        }
+      ],
+      "decoded": [
+        {
+          "lawsuits_search": {
+            "company_name": "Google",
+            "location": "California",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'lawsuits_search'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "input_tokens": 482,
+      "output_tokens": 156,
+      "latency_s": 1.3030636310577393,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "lawsuits_search",
+          "arguments": {
+            "company_name": "גוגל",
+            "location": "קליפורניה",
+            "year": 2020
+          },
+          "id": "call_ae81014e5b324e048c7265a6"
+        }
+      ],
+      "decoded": [
+        {
+          "lawsuits_search": {
+            "company_name": "גוגל",
+            "location": "קליפורניה",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 722,
+      "output_tokens": 456,
+      "latency_s": 3.9614248275756836,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מצא את התביעות שהוגשו נגד חברת גוגל בקליפורניה בשנת 2020."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9d05fbcdbc194102a2db4ad4",
+          "function": {
+            "arguments": "{\"company_name\": \"Google\", \"location\": \"California\", \"year\": 2020}",
+            "name": "lawsuits_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to Hebrew user with function call exactly tool. Should understand: Find lawsuits filed against Google in California in 2020. Tool lawsuits_search company_name location year optional case_type. I'll call company_name Google, location California, year 2020. No case type. Should not respond text likely call. Make sure correct language perhaps \"Google\" and \"California\". Call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'lawsuits_search'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "tool_call_id": "call_9d05fbcdbc194102a2db4ad4"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ae81014e5b324e048c7265a6",
+          "function": {
+            "arguments": "{\"company_name\": \"גוגל\", \"location\": \"קליפורניה\", \"year\": 2020}",
+            "name": "lawsuits_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got 400 invalid params. Should inspect definitions: company_name string location string year integer case_type optional. I supplied valid. Perhaps expects Hebrew? Or company is \"גוגל\"? Location \"קליפורניה\"? Tool error generic. Should retry perhaps all exact? Could be year? 2020 integer yes. Tool name exact. User wants correct function call. Should attempt plausible fix company_name \"גוגל\", location \"קליפורניה\", year 2020. But tools often mock backend requiring \"Google\" and \"California\" perhaps case_type? Why 400? Could be year must? Hmm.\n\nShould reason from tool endpoints common benchmark. I've seen tasks with tools like lawsuits_search requiring company_name, location, year and case_type optional. A call exactly as specified should work. Yet error in Hebrew \"פרמטרים לא תקינים עבור הפונקציה ... אנא בדוק את הגדרת הפונקציה ונסה שוב.\" It may stem schema with additional field? I did all required. Could be because tool's year integer but serialized correct. No optional. Perhaps company_name expected \"Google LLC\" or location \"CA\"? 400 invalid parameters likely function argument validation because missing case_type? But described optional. Could try including case_type? Not given by user, shouldn't invent. Could set case_type \"all\"? Tool says if not specified search all. Not needed and might invalidate. Perhaps names should Hebrew? The endpoint can accept any strings, validation not content? 400 bad request could indicate a mismatch between required schema and actual. Retry with exact Hebrew is best.\n\nI should not just respond with an error if can retry. Call Google -> \"גוגל\", California -> \"קליפורניה\"."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

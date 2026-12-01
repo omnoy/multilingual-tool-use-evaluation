@@ -1,0 +1,398 @@
+{
+  "id": "multiple_146_zh",
+  "source_id": "multiple_146",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 5317,
+  "total_output_tokens": 772,
+  "total_latency_s": 10.94873833656311,
+  "estimated_cost_usd": 0.01193814,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "查找西雅图距离我 10 英里以内提供中餐的餐厅。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "restaurant.find_nearby": {
+        "location": [
+          "西雅图",
+          "华盛顿州西雅图"
+        ],
+        "cuisine": [
+          "中餐"
+        ],
+        "max_distance": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "西雅图, 华盛顿州",
+            "cuisine": "中餐",
+            "max_distance": 10
+          },
+          "id": "call_e1b0e355e79e43a8b565e9a7"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "西雅图, 华盛顿州",
+            "cuisine": "中餐",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'restaurant_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 503,
+      "output_tokens": 90,
+      "latency_s": 1.4551541805267334,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "我注意到之前的调用出现了错误。让我检查一下参数格式，重新为您查询。"
+      ],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          },
+          "id": "call_50932f25a2db4087ab1efd81"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'restaurant_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 630,
+      "output_tokens": 102,
+      "latency_s": 1.4229423999786377,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "抱歉，调用仍然出现错误。让我仔细检查一下函数定义，`max_distance` 参数的类型是 `integer`，但在工具调用中需要使用 JSON 格式传递。让我再次尝试："
+      ],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          },
+          "id": "call_7ad5aac5ed304d66a7778183"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'restaurant_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 769,
+      "output_tokens": 125,
+      "latency_s": 1.371849775314331,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "非常抱歉，我多次尝试调用该函数但都返回了参数无效的错误。这可能是因为函数定义中 `max_distance` 参数虽然类型是 `integer`，但实际调用时需要以特定的格式传递。\n\n根据函数定义，`restaurant_find_nearby` 需要以下参数：\n- **location**: 城市和州（必填）\n- **cuisine**: 菜系类型（必填）\n- **max_distance**: 最大距离（整数，默认5英里）\n\n我已尝试使用 `\"Seattle, WA\"` 作为 location、`\"Chinese\"` 作为 cuisine、`10` 作为 max_distance，但服务端持续返回 400 错误。这可能表明该后端服务当前不可用，或者 location/cuisine 的值格式需要符合特定的要求。\n\n您可以尝试以下方式：\n- 检查是否有其他可用的 location 格式（如 \"Seattle, Washington\"）\n- 或者稍后重试该服务\n\n需要我用其他方式帮助您吗？"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 931,
+      "output_tokens": 209,
+      "latency_s": 3.5175979137420654,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "您说得对，让我再仔细尝试。根据函数定义，`max_distance` 是 integer 类型，应该直接以数字形式传递。让我重新调用："
+      ],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          },
+          "id": "call_559d56b672a14af5a8020198"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'restaurant_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 1164,
+      "output_tokens": 119,
+      "latency_s": 1.2101671695709229,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "我注意到虽然 `max_distance` 是 integer 类型且我用了 `string=\"false\"`，但可能实际 API 期望它以字符串形式传递。让我尝试将所有参数都以字符串形式传递："
+      ],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_nearby",
+          "arguments": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": "10"
+          },
+          "id": "call_069cbfdb4e9f4a409ba649cb"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_nearby": {
+            "location": "Seattle, WA",
+            "cuisine": "Chinese",
+            "max_distance": "10"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1320,
+      "output_tokens": 127,
+      "latency_s": 1.97102689743042,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "查找西雅图距离我 10 英里以内提供中餐的餐厅。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e1b0e355e79e43a8b565e9a7",
+          "function": {
+            "arguments": "{\"location\": \"西雅图, 华盛顿州\", \"cuisine\": \"中餐\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'restaurant_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_e1b0e355e79e43a8b565e9a7"
+    },
+    {
+      "content": "我注意到之前的调用出现了错误。让我检查一下参数格式，重新为您查询。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_50932f25a2db4087ab1efd81",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, WA\", \"cuisine\": \"Chinese\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'restaurant_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_50932f25a2db4087ab1efd81"
+    },
+    {
+      "content": "抱歉，调用仍然出现错误。让我仔细检查一下函数定义，`max_distance` 参数的类型是 `integer`，但在工具调用中需要使用 JSON 格式传递。让我再次尝试：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7ad5aac5ed304d66a7778183",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, WA\", \"cuisine\": \"Chinese\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'restaurant_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_7ad5aac5ed304d66a7778183"
+    },
+    {
+      "content": "非常抱歉，我多次尝试调用该函数但都返回了参数无效的错误。这可能是因为函数定义中 `max_distance` 参数虽然类型是 `integer`，但实际调用时需要以特定的格式传递。\n\n根据函数定义，`restaurant_find_nearby` 需要以下参数：\n- **location**: 城市和州（必填）\n- **cuisine**: 菜系类型（必填）\n- **max_distance**: 最大距离（整数，默认5英里）\n\n我已尝试使用 `\"Seattle, WA\"` 作为 location、`\"Chinese\"` 作为 cuisine、`10` 作为 max_distance，但服务端持续返回 400 错误。这可能表明该后端服务当前不可用，或者 location/cuisine 的值格式需要符合特定的要求。\n\n您可以尝试以下方式：\n- 检查是否有其他可用的 location 格式（如 \"Seattle, Washington\"）\n- 或者稍后重试该服务\n\n需要我用其他方式帮助您吗？",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "您说得对，让我再仔细尝试。根据函数定义，`max_distance` 是 integer 类型，应该直接以数字形式传递。让我重新调用：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_559d56b672a14af5a8020198",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, WA\", \"cuisine\": \"Chinese\", \"max_distance\": 10}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'restaurant_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_559d56b672a14af5a8020198"
+    },
+    {
+      "content": "我注意到虽然 `max_distance` 是 integer 类型且我用了 `string=\"false\"`，但可能实际 API 期望它以字符串形式传递。让我尝试将所有参数都以字符串形式传递：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_069cbfdb4e9f4a409ba649cb",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, WA\", \"cuisine\": \"Chinese\", \"max_distance\": \"10\"}",
+            "name": "restaurant_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

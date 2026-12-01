@@ -1,0 +1,482 @@
+{
+  "id": "multiple_189_zh",
+  "source_id": "multiple_189",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "claude-opus-5-5",
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 7,
+  "num_clarifications": 2,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 9539,
+  "total_output_tokens": 1398,
+  "total_latency_s": 16.805331230163574,
+  "estimated_cost_usd": 0.06611600000000001,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "将纽约时区的下午3点转换为伦敦时区的时间。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "timezone.convert": {
+        "time": [
+          "下午3点"
+        ],
+        "from_timezone": [
+          "America/New_York",
+          "纽约",
+          "纽约州纽约市",
+          "纽约州",
+          "纽约市",
+          "美国东部标准时间"
+        ],
+        "to_timezone": [
+          "Europe/London",
+          "伦敦",
+          "英国夏令时",
+          "格林尼治标准时间"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "timezone_convert",
+          "arguments": {
+            "time": "3:00 PM",
+            "from_timezone": "America/New_York",
+            "to_timezone": "Europe/London"
+          },
+          "id": "toolu_01XTbLrK3gnE4bPJU5mYEuV2"
+        }
+      ],
+      "decoded": [
+        {
+          "timezone_convert": {
+            "time": "3:00 PM",
+            "from_timezone": "America/New_York",
+            "to_timezone": "Europe/London"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'timezone_convert' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 711,
+      "output_tokens": 113,
+      "latency_s": 1.3557462692260742,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "timezone_convert",
+          "arguments": {
+            "time": "15:00",
+            "from_timezone": "America/New_York",
+            "to_timezone": "Europe/London"
+          },
+          "id": "toolu_01C2wDNTKNNVLJvynYdpeNWL"
+        }
+      ],
+      "decoded": [
+        {
+          "timezone_convert": {
+            "time": "15:00",
+            "from_timezone": "America/New_York",
+            "to_timezone": "Europe/London"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'timezone_convert' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 867,
+      "output_tokens": 139,
+      "latency_s": 1.8408331871032715,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "timezone_convert",
+          "arguments": {
+            "time": "15:00",
+            "from_timezone": "EST",
+            "to_timezone": "GMT"
+          },
+          "id": "toolu_01DNEtLqU1ZJ3C41u7FuMxN6"
+        }
+      ],
+      "decoded": [
+        {
+          "timezone_convert": {
+            "time": "15:00",
+            "from_timezone": "EST",
+            "to_timezone": "GMT"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'timezone_convert' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 1049,
+      "output_tokens": 141,
+      "latency_s": 1.5786933898925781,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "纽约下午3点通常是伦敦晚上8点（20:00）。这个时间是我根据时区规则推算的，因为时区转换工具没有成功返回结果。\n\n**时差的规律：**\n- 一年中大部分时间，伦敦比纽约快5小时。冬季是纽约标准时间对伦敦格林尼治时间，夏季是双方都在夏令时。这时纽约下午3点就是**伦敦晚上8点**。\n- 两地切换夏令时的日期不同，所以每年有两段时间时差只有4小时：大约3月中旬到3月底，以及10月底到11月初。这两段时间里，纽约下午3点是**伦敦晚上7点**。\n\n**工具出了什么问题：**\n我试了三种写法调用时区转换工具，都被拒绝，提示“参数无效”：\n- “3:00 PM”，时区写成 America/New_York 和 Europe/London\n- “15:00”，时区同上\n- “15:00”，时区写成 EST 和 GMT\n\n问题可能出在工具本身。\n\n如果您告诉我具体是哪一天，我可以确认那天的时差是4小时还是5小时。"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1233,
+      "output_tokens": 392,
+      "latency_s": 4.2713093757629395,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "timezone_convert",
+          "arguments": {
+            "time": "3 PM",
+            "from_timezone": "New York",
+            "to_timezone": "London"
+          },
+          "id": "toolu_01FrPsmUhLhDqhMFyXDxBaNY"
+        }
+      ],
+      "decoded": [
+        {
+          "timezone_convert": {
+            "time": "3 PM",
+            "from_timezone": "New York",
+            "to_timezone": "London"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'timezone_convert' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 1657,
+      "output_tokens": 141,
+      "latency_s": 1.969921588897705,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "时区转换工具还是没能完成转换。按时区规则推算，纽约下午3点一般是**伦敦晚上8点（20:00）**。\n\n我又用“3 PM”加“New York”和“London”试了一次，还是“参数无效”。到现在共试了四种写法：12小时制、24小时制、IANA时区名、缩写和城市名，全都失败，所以问题很可能出在工具本身，不在参数格式上。\n\n**时差规律：**\n- 一年中大部分时间伦敦比纽约快5小时，纽约下午3点就是伦敦晚上8点。\n- 但大约3月中旬到3月底，以及10月底到11月初，两地夏令时还没同步，时差只有4小时。这时纽约下午3点是**伦敦晚上7点（19:00）**。\n\n告诉我具体日期，我可以确认当天是哪种时差。"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1841,
+      "output_tokens": 308,
+      "latency_s": 3.7842042446136475,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 7,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "timezone_convert",
+          "arguments": {
+            "time": "15:00",
+            "from_timezone": "UTC-5",
+            "to_timezone": "UTC+0"
+          },
+          "id": "toolu_01SUfMF1v2T7xbSYjSL2FpWa"
+        }
+      ],
+      "decoded": [
+        {
+          "timezone_convert": {
+            "time": "15:00",
+            "from_timezone": "UTC-5",
+            "to_timezone": "UTC+0"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 2181,
+      "output_tokens": 164,
+      "latency_s": 2.0046231746673584,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "将纽约时区的下午3点转换为伦敦时区的时间。"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "id": "toolu_01XTbLrK3gnE4bPJU5mYEuV2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "time": "3:00 PM",
+            "from_timezone": "America/New_York",
+            "to_timezone": "Europe/London"
+          },
+          "name": "timezone_convert",
+          "type": "tool_use",
+          "toolset_name": null
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: 函数 'timezone_convert' 的参数无效。请检查函数定义后重试。",
+          "tool_use_id": "toolu_01XTbLrK3gnE4bPJU5mYEuV2"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS/QQKEAgUGAI4AUIIdGhpbmtpbmcSDD2VvAodZfCDHou6oBoMB1qhkq7CLmI3HDDlIjDUQ7vu9KoR12ZcyIx+mxlx/H8NtFanmE2thZxPqSuRvoj+mEOhXJQGm3JoU66s9HMqmgReEnf/Vt3QR/4emqkQ77AEyRpzhYMIJIzAkXotYdMCYyVrhRj9HJ/9KymOJSrQ4i/6+zonLgnj9hPoUv+GktayEcDOwu7O5TfgAOlGnzOfAEmzKHB+uInHuprDlcMG5ZVqVa6EPEQbYfhJl1BkWZZmq2fQQMMQF/cs9zs8nirbsK8g+DJbIDFVJklsU6pa6RKPZ/1uK5hOCT4XWC8vmkKBB3KosJj8cp2KAY2ASv6qU+Je/M0mli4AsBOTeZBcmkplP7h9E02btouI6zp0FwS5UsIGd5qRQO3H7bR5nFmINKgVDP/vVM5+OLClUWm0lqugX9DJOXED8yXqmNEmwuuGpQlDkI6nHf5+aO7Tji2H5J2f3CO5ux3H+vINvBJ1Z4pQMw1KGDP5o0epJzvqXD7N1/uDXmCtRvlLWf0S8O3Odv+TtVFq+TcURgVnUvFDeY+xhZajmjHq1NJmX6oBi4h5EThHRRKrYbZs/jLvoc6g/fiOrlmDUXl23/tGssRM1CpdmjJ2phxi7eIzsd3fjEDkJVQ0PEc7DQw+76+7pvyLsfLmt3rUyrSi04sphk9YW6+mHctTRjOELPJziwtsnf+9SekKRFtxpneq+pGWmYu01v3ZIuijUdBfTmbeOPL0IG3utxc5O4clPpHaSo+WXiWV3HZMeIrX7MG1e8WyrtEGRHCFkIYe2iLMeFDMoOtfNKgsWQPCLxqXYAljGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01C2wDNTKNNVLJvynYdpeNWL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "time": "15:00",
+            "from_timezone": "America/New_York",
+            "to_timezone": "Europe/London"
+          },
+          "name": "timezone_convert",
+          "type": "tool_use",
+          "toolset_name": null
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: 函数 'timezone_convert' 的参数无效。请检查函数定义后重试。",
+          "tool_use_id": "toolu_01C2wDNTKNNVLJvynYdpeNWL"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSzwUKEAgUGAI4AUIIdGhpbmtpbmcSDJIkYXZenZDfDq1Z0BoMOmvwDAF1SQRzxHe7IjBdVPycdzNPAZvIcGrXeiUaza88huAcqjFobIfe3pRYGHkPHFsL/OYZlwdYUetnWl8q7ASkJTfWunL+pMQZyYkCMHjdB3omKjzqjOTQePSfsE+izZT3/8gCJaYC28TcNn/DycMfPWKwznGvc+Ysm2tLggPUqC5vuu9DgiLWHx4dDwYgAQnXpRbgv6CBd1YZ2W1TDBuwjEkcBZxTfGs1UHH9WlOLF8up/9fztJwbMQWKWk9nAPU6YEifdcXSEz/HOO8r+c0bIuHmwDwx2vdpJsF4NWqqhVh1Xk2dPs4syAL2fzdkoh36xUVTRA/pBTRlY3KUzVw2xuORaw+HDKhgyL7b06d2zH3msdgpdSWe61DZesuR792I+Pi5CEnYl13PVVBeSVakXtj5JE4Z+jzy0WicK8zNY/YJPE9sAZsj33tAuCeA6EB/TQBPBErHctuSWse3GrvetV3lR+F74MtR6eBGh4F6181Y2LMuSpLMFLyhJjwSXbBn66udAS5QFyYkzXBBtebiY5srl0RVrTlqPEDyLmwrbDQWF+5fdgetOn5EAcTEM9AUZa/c3Yw5AxWGeNNLAoOfsfW0fR3+pag4Rd66K5FhOCY7C+F62nGYPUx70t05N6UFHAnDGGICXSbCAGLhISL5Qn8waPDCsh3U3iLbTrh0FFXqNy8Qz599zChDW2oB1R4AYgrTsVsaegfU5M4Pop/D9U7TTjXMW8Pjt3KTiaqCWmBA8J2OTZF86wGbZTz2otC/K4SanvTD/tbYSm4zuY60D6CnLdYuccMtBIU7ka8RPRebGVEKAZBeNxln5qsg3iny8AF8II1MHWlA935JFadw15/3/yAzZ5YAQq4nfkIfwx+867JMHqQWwUFl/kD7zoGmAE2MGnj6CCAFbxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DNEtLqU1ZJ3C41u7FuMxN6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "time": "15:00",
+            "from_timezone": "EST",
+            "to_timezone": "GMT"
+          },
+          "name": "timezone_convert",
+          "type": "tool_use",
+          "toolset_name": null
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: 函数 'timezone_convert' 的参数无效。请检查函数定义后重试。",
+          "tool_use_id": "toolu_01DNEtLqU1ZJ3C41u7FuMxN6"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "citations": null,
+          "text": "纽约下午3点通常是伦敦晚上8点（20:00）。这个时间是我根据时区规则推算的，因为时区转换工具没有成功返回结果。\n\n**时差的规律：**\n- 一年中大部分时间，伦敦比纽约快5小时。冬季是纽约标准时间对伦敦格林尼治时间，夏季是双方都在夏令时。这时纽约下午3点就是**伦敦晚上8点**。\n- 两地切换夏令时的日期不同，所以每年有两段时间时差只有4小时：大约3月中旬到3月底，以及10月底到11月初。这两段时间里，纽约下午3点是**伦敦晚上7点**。\n\n**工具出了什么问题：**\n我试了三种写法调用时区转换工具，都被拒绝，提示“参数无效”：\n- “3:00 PM”，时区写成 America/New_York 和 Europe/London\n- “15:00”，时区同上\n- “15:00”，时区写成 EST 和 GMT\n\n问题可能出在工具本身。\n\n如果您告诉我具体是哪一天，我可以确认那天的时差是4小时还是5小时。",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS/QUKEAgUGAI4AUIIdGhpbmtpbmcSDCSraKC0DEV62AUbLBoMURaihgEVolBgTUdPIjBwD8qI5PvwXKnJZr/mxo+hBpjgqChMZWLvwCRYNHrW5G8rqsuPTimYz6Zq7cIsJPYqmgUrJbNV3ZueqwZK3zM40CuVMJ8Gkku8FH6Amgvw6WENBvsKqYKXjzUINojYBYWqlNuDq3DSO+FLS3ZyqpNLET+piSbY8Sj403x7xxvjm80uC9HZrkJook5L+WjUzZDy23B+KeehHTD8C9rFMeuYR63x73xQ3XniLAH4mcMAG/xrYVecE43aAH2cqzSrxvJctCZe5VXClYCFhP7UACN9Ejvjdx+Fa47k+ZCYuib7p7FbBmadDGhTL1m/aI0vWNnTPXawHzMkojNNxBDdp48I8PI4xf5aG4DDqpsC4VQnXXw4lva+FVYSaKUc3F7/U6gVz+WCGS5BQlyDG081wBdtTA78ptZuPRtsgKDqRt7nPxBWSeVkLfffTYu/MM4TRbwaqWCskG4U1CqxfULN/7PL1ocJem90PJ+DjUHrexsG8HuSAwbX8Bp/zs9/FYg4jrtrtuoPNo0V5f7YbBSeQ3Q9A2ICxjHZb3JCbMSRAH7xqDU6X0Tk7chnr86JIQmqKOcJ3cHZI1EaRDfe+evh4vsFDZZwjyK83nlZhTswiE6MJ1b5A269759h1sjyFF4Kb+wU6WSFSJdslkA4hIoSnpJmL/o0kyN9l+xhcc4qTiaYrAU71Vv1nUI2m91NnZCAZkFYCjmmZ8VIHjpD6r5TqgZtxeHoXzdRjXG2JBs0PCKxheENF930F/cwku+3093TPsGvRN3aW4Zu+k1yPAp1ZdqvMmfq105f7koRlpWjv7krkPEZg4hRpPOGkUt/SJzM39QGhzQIvuJn6rshVTBx8tlyTDi+MWq/XUFhJ1taQYqecgbASAudh7bktzxAZgPc1Isrc+dwE6SO7pdTK9sfDNZciQyCcorQOoCbYWJSsi7U8yaJjrFlPUqqJvM2u80YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FrPsmUhLhDqhMFyXDxBaNY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "time": "3 PM",
+            "from_timezone": "New York",
+            "to_timezone": "London"
+          },
+          "name": "timezone_convert",
+          "type": "tool_use",
+          "toolset_name": null
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: 函数 'timezone_convert' 的参数无效。请检查函数定义后重试。",
+          "tool_use_id": "toolu_01FrPsmUhLhDqhMFyXDxBaNY"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSwAUKEAgUGAI4AUIIdGhpbmtpbmcSDJwVOMpORQWMC6sGQhoMEzApPEnYS9izYL9AIjByz8/ZfeU/hQGF2gjzAJCW8LItMjajaip8QJNR91AIlCq9vmFyatJh3r4fHLCupLYq3QS0EzA33kzjPd36+yQIQtjDFs5GoO6+X4ve4L3g7/5Prz9HdWhdsZ9b3qq5y5RBzW0gLhN6romZ7rKrOt1bps4ppPk5cqKTkW0cBvZHDgyxFBlpAkphEujmhlUTn9g9y+9efbkfYT8+7nEd0xlsIOlbV+XwOTAw1Y/NZXeVaTZAilGxVLdLXvDjYCs6AyfhgAISBacUiEh+8zwrgNyf9lZb3CdrwroD2O4oHg8lBL7exB/9hdldNGIDtyf5OGkheEuGqr0vL6l736g8pb3HBE/7rIauXKcJz/z1naXigoAHxjJG4tBFEsNpItTP6bHpPtpInINmo9W18jF2vcGCfZho+1H2XBUxzS8GDQn0JwLxLm5Zl4gvX9Y3oX6J6PZVjKVPn0VFEqQSlbyGizYBOlbBz+Kh5J9R5TcHvqmobIx5wSii0GFyuMoeh2/AwwyBabRZvFZJZh7cdHFFYJWM2puLV9kmWObj6HimDGR5cvEePhrXH/qrJNvKDXLNv1Wl4L/ujRhSnJmvB/TwT8Dk0aNthARfuszzPssiL9raRrpb2aRNQbP1CDIRGTAHyiJb9YFB0ZFsikU9YX1dZ+6IngE2KI6EqmV1J3/hsf65VqISn9XZTdUUJSHE6PpURl53C1b0WvbV9B+f0Pe0l5GlfyahYHxw6KLjAlz0DqU44YVFo0RyELMDdKlbh9yrQLiLR0dagltZFEgzDLnEAaVOptdEOUBXX7c8lYE1fopE8szPhnywuwyeGqPME6SXQwjQZQmtK8gnz+6e7U+GUvdzc2m98pDjkODivlKqxpmR/RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "时区转换工具还是没能完成转换。按时区规则推算，纽约下午3点一般是**伦敦晚上8点（20:00）**。\n\n我又用“3 PM”加“New York”和“London”试了一次，还是“参数无效”。到现在共试了四种写法：12小时制、24小时制、IANA时区名、缩写和城市名，全都失败，所以问题很可能出在工具本身，不在参数格式上。\n\n**时差规律：**\n- 一年中大部分时间伦敦比纽约快5小时，纽约下午3点就是伦敦晚上8点。\n- 但大约3月中旬到3月底，以及10月底到11月初，两地夏令时还没同步，时差只有4小时。这时纽约下午3点是**伦敦晚上7点（19:00）**。\n\n告诉我具体日期，我可以确认当天是哪种时差。",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSsAYKEAgUGAI4AUIIdGhpbmtpbmcSDHksTRjMucffTs313BoMuaKu6seZHVAywPv9IjAnC68z/nvJpgNlf4s1ZSz/4qti+uSgjN+5Z54/sPF2mCQ6vAoSqR3rVdee2soECFIqzQVW68VkQIK74dDnsGQCk+vNyzgxlPRta2ytgvO8an3AiRHKeIAHgQzKTdhSyFLWcPhJsofb1Ra5s77RJcbpGOg4Rrw//9uKNauW0gnv6BMOBM3eBMoE27vZDyr/jAv+5w3b4/v0K4AuJjfvD/2iMl89l1GblBOQfUha2taddsMzk1CsQG7wPoPzxKEd9Veu7BEv1ksDNyAG12x7Bky9af++gsrbD2Ipcgb/519arKWbT4uqHIi+sX//Qg4n6LqCNczpkfjhIj0Cz88/O/2rgL5XZGzvVkwW0A8168em2ZkXJKcty2tNOqEBlr4sHpA2NWS5SPBA59b+m4kEVQUbIYjQ8t7Wnn/2PX6QBWh5wY22aLigJcWpw/fLCba4jICleiD6BVd2izfoBNCBLIEC7wq//Yu824rdPGi27SkyBP0rlCnyAm+uJ2LHY46ugtK+NI9ZKkLsmArxXhxKANAX1fANut3TzDG3ZIsqPzfwh2X3NRFeqb1O18G6X3/Wt0FbfeI+/K6hgd44dsqCLRTxHzIEGBkWNiRscrEtdNGBT/fhTYpIMebLvb93K4dbHgOrRem07RT88hqziJnG0S5fJhDIWq4IA8m4nZwSPOdZ21ArJ2yYPLYkZJMYvDPoyzzUTCgbE8JPEgbBzdiqsemNNRydja/5HVMK8pGFz3SU4ZXdO6B2ZbXge4ME3fPHl6mxVuhX2a6s6/aU+ffDdKtEUyRw+5Lih26N6dtHoRdZUMJcJsukHoPSNf5wRd9Or6hv6JfPcNbnF6HiBlDQJnHdEpFsC2Y5NdqZ+4u6FU0guil3nKqvy7i5CsEBAy+gax+IP22fahPQGAiTo/vCavoFxcF8brRqo2JtV+x5BcBC4vc1RSMR+7S+cG3bLT+H3DLuCdpDfDpCvRkrKNmFFb3KiuaGWRhQHdH9AMeaG6neXcoCIuooYA3Byi577GGup0MYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SUfMF1v2T7xbSYjSL2FpWa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "time": "15:00",
+            "from_timezone": "UTC-5",
+            "to_timezone": "UTC+0"
+          },
+          "name": "timezone_convert",
+          "type": "tool_use",
+          "toolset_name": null
+        }
+      ]
+    }
+  ],
+  "system_prompt": [
+    {
+      "type": "text",
+      "text": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    }
+  ]
+}

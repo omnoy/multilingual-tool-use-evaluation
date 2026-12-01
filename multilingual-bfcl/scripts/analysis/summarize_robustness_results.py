@@ -56,8 +56,8 @@ LANGAUGE_ORDER: list[str] = [
 
 ERROR_LEVEL_ORDER: list[str] = [
     "params",
+    "params_translated",
     "lang",
-    "params_translated"
 ]
 
 COLUMNS = [

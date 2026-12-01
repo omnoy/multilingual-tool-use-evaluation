@@ -1,0 +1,175 @@
+{
+  "id": "multiple_76_tr",
+  "source_id": "multiple_76",
+  "locale": "tr",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "tr_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1373,
+  "total_output_tokens": 506,
+  "total_latency_s": 4.1952736377716064,
+  "estimated_cost_usd": 0.0089769,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Özel yapım bir bronz at heykeli sipariş etmek istiyorum. Hangi malzeme seçenekleri mevcut?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "sculpture.create_custom": {
+        "item": [
+          "at",
+          "At"
+        ],
+        "material": [
+          "Bronze",
+          "bronze"
+        ],
+        "size": [
+          "",
+          12
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_create_custom",
+          "arguments": {
+            "item": "at heykeli",
+            "material": "Bronze"
+          },
+          "id": "call_76794d922e794257a31ebc40"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_create_custom": {
+            "item": "at heykeli",
+            "material": "Bronze"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'sculpture_create_custom' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 505,
+      "output_tokens": 276,
+      "latency_s": 2.526853322982788,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_create_custom",
+          "arguments": {
+            "item": "at",
+            "material": "Bronze",
+            "size": 12
+          },
+          "id": "call_8a27297f31fa45068b8e0229"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_create_custom": {
+            "item": "at",
+            "material": "Bronze",
+            "size": 12
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 868,
+      "output_tokens": 230,
+      "latency_s": 1.6684203147888184,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Özel yapım bir bronz at heykeli sipariş etmek istiyorum. Hangi malzeme seçenekleri mevcut?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_76794d922e794257a31ebc40",
+          "function": {
+            "arguments": "{\"item\": \"at heykeli\", \"material\": \"Bronze\"}",
+            "name": "sculpture_create_custom"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond Turkish, user wants custom bronze horse sculpture order and asks material options. I'll use the sculpture_create_custom tool correctly? Understand: \"Özel yapım bir bronz at heykeli sipariş etmek istiyorum. Hangi malzeme seçenekleri mevcut?\" User wants order custom bronze horse sculpture and asks which material options available. I have tool sculpture_create_custom item subject Turkish, material enum Bronze Marble Terracotta Wood Stone, size optional default 12. I'll place the order for the bronze horse, perhaps also list material options. Instructions say respond with correct function call exactly as specified. I should call the sculpture_create_custom function with item \"at\" or \"at heykeli\" material Bronze. Since explicit wants order. Tool returns result then likely final response mentioning material options. Perhaps not need ask size since optional default. I can call with {\"item\":\"at\",\"material\":\"Bronze\"} and then respond based on result. Could include size? not specified, omit. Do that."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'sculpture_create_custom' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_76794d922e794257a31ebc40"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8a27297f31fa45068b8e0229",
+          "function": {
+            "arguments": "{\"item\": \"at\", \"material\": \"Bronze\", \"size\": 12}",
+            "name": "sculpture_create_custom"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool returned 400 invalid params though seems valid. Should retry perhaps item \"at\" size 12? Function definition Turkish item etc. Could material be Bronze exactly yes. Perhaps subject should be Turkish, at heykeli valid. Perhaps size required backend despite optional? Should retry with size 12? I need not just final failure if can fix. Perhaps hidden issue with function? I'll inspect: item string, material enum. Could order require size? Add size 12 default. The user asks available materials, perhaps I need not actually order? But instructions say respond correct function call. I have to likely call again. Could material options available listed. But order call failed. Retry with {\"item\":\"at\",\"material\":\"Bronze\",\"size\":12}."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

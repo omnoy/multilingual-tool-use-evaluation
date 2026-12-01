@@ -1,0 +1,122 @@
+{
+  "id": "multiple_12_zh",
+  "source_id": "multiple_12",
+  "locale": "zh",
+  "localization_level": "native_qt_lang_hints",
+  "benchmark": "zh_native_qt_lang_hints",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 566,
+  "total_output_tokens": 475,
+  "total_latency_s": 3.850877046585083,
+  "estimated_cost_usd": 0.0067643,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "“科技股份有限公司”2019年的营收为100万美元，2020年的营收为120万美元，其同比增长率是多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "corporate_finance.calculate_YOY_growth_rate": {
+        "company_name": [
+          "科技股份有限公司"
+        ],
+        "year1": [
+          2019
+        ],
+        "year1_revenue": [
+          1000000
+        ],
+        "year2": [
+          2020
+        ],
+        "year2_revenue": [
+          1200000
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_calculate_YOY_growth_rate",
+          "arguments": {
+            "company_name": "科技股份有限公司",
+            "year1": 2019,
+            "year1_revenue": 1000000,
+            "year2": 2020,
+            "year2_revenue": 1200000
+          },
+          "id": "call_482631eddc0e4be995a880e8"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_calculate_YOY_growth_rate": {
+            "company_name": "科技股份有限公司",
+            "year1": 2019,
+            "year1_revenue": 1000000,
+            "year2": 2020,
+            "year2_revenue": 1200000
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 566,
+      "output_tokens": 475,
+      "latency_s": 3.850877046585083,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "“科技股份有限公司”2019年的营收为100万美元，2020年的营收为120万美元，其同比增长率是多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_482631eddc0e4be995a880e8",
+          "function": {
+            "arguments": "{\"company_name\": \"科技股份有限公司\", \"year1\": 2019, \"year1_revenue\": 1000000, \"year2\": 2020, \"year2_revenue\": 1200000}",
+            "name": "corporate_finance_calculate_YOY_growth_rate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to user Chinese, use correct function call exactly. Should parse company name “科技股份有限公司” perhaps full name in quotes, revenues 100万美元 and 120万美元. Tool schema year_revenue integer. Currency? Inputs integer presumably raw revenue? Should decide pass 100 and 120 or 1,000,000 and 1,200,000? User says 营收为100万美元, 120万美元. Tool takes integer revenue, no units. Typically extract numerical 100, 120? Calculate YOY growth tool company name Chinese, years, revenue integer. Should use 1000000? Should reason likely tool expects values as provided numeric 100 and 120 or actual dollars. Growth same either way. Should call company_name \"科技股份有限公司\", year1 2019, year1_revenue 1000000 or 100? Many finance tasks: \"2019年的营收为100万美元，2020年的营收为120万美元，其同比增长率是多少？\" Expected tool args often year1_revenue 1000000, year2_revenue 1200000 or 100,120? Tool function calculate YOY. Should have no other tools. Return tool output presumably. I'll call. Choose 1000000 and 1200000 to accurately represent dollars? Schema says \"revenue ... integer\" not unit. Usually generated tasks expected 100 and 120 if numeric provided. Yet \"100万美元\" means 1 million USD, while 100 *unit ten thousand dollars? Chinese \"100万美元\" literally 1,000,000 USD. \"万美元\" = ten thousand USD. Could put 1000000. The final growth 20%. Tool likely output formula. Call now."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

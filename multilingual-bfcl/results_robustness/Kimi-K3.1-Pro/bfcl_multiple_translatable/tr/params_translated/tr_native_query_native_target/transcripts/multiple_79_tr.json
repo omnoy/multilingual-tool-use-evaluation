@@ -1,0 +1,170 @@
+{
+  "id": "multiple_79_tr",
+  "source_id": "multiple_79",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1048,
+  "total_output_tokens": 486,
+  "total_latency_s": 3.9975054264068604,
+  "estimated_cost_usd": 0.0079994,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Önümüzdeki ay New York'taki Modern Sanat Müzesi'nde düzenlenecek sanat sergilerini bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "exhibition_info": {
+        "museum_name": [
+          "Modern Sanat Müzesi",
+          "Moma",
+          "Modern Sanat Müzesi, New York"
+        ],
+        "month": [
+          "",
+          1
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "exhibition_info",
+          "arguments": {
+            "museum_name": "Museum of Modern Art",
+            "month": 1
+          },
+          "id": "call_34575fa42ccb47199cba6469"
+        }
+      ],
+      "decoded": [
+        {
+          "exhibition_info": {
+            "museum_name": "Museum of Modern Art",
+            "month": 1
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'exhibition_info' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 360,
+      "output_tokens": 245,
+      "latency_s": 2.031911849975586,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "exhibition_info",
+          "arguments": {
+            "museum_name": "MoMA",
+            "month": 1
+          },
+          "id": "call_60657d2bcd6f4d75b777d114"
+        }
+      ],
+      "decoded": [
+        {
+          "exhibition_info": {
+            "museum_name": "MoMA",
+            "month": 1
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 688,
+      "output_tokens": 241,
+      "latency_s": 1.9655935764312744,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Önümüzdeki ay New York'taki Modern Sanat Müzesi'nde düzenlenecek sanat sergilerini bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_34575fa42ccb47199cba6469",
+          "function": {
+            "arguments": "{\"museum_name\": \"Museum of Modern Art\", \"month\": 1}",
+            "name": "exhibition_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kullanıcı Türkçe yazıyor: \"Önümüzdeki ay New York'taki Modern Sanat Müzesi'nde düzenlenecek sanat sergilerini bul.\" Yani gelecek ay New York'taki Museum of Modern Art (MoMA) sergilerini bul. Tool exhibition_info museum_name ve month (number of upcoming months default 1). Doğru çağrı: exhibition_info museum_name \"Museum of Modern Art\" month 1. Belki \"MoMA\" da olabilir ama tam isim daha iyi. New York'taki Modern Sanat Müzesi = Museum of Modern Art. Önümüzdeki ay = upcoming month, month=1. Sadece function call exactly as specified. Make sure no extra response. Call exhibition_info."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'exhibition_info' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_34575fa42ccb47199cba6469"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_60657d2bcd6f4d75b777d114",
+          "function": {
+            "arguments": "{\"museum_name\": \"MoMA\", \"month\": 1}",
+            "name": "exhibition_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got 400 bad request invalid parameters. Should retry per tool definitions. Perhaps museum_name expected \"MoMA\" or \"Modern Sanat Müzesi\"? Parameters valid? month integer 1, museum_name string. Could be museum name mismatch causing 400? Now try \"MoMA\". Or \"The Museum of Modern Art\". Tool error says invalid parameters, review function definition. Perhaps month must be upcoming months and 1 valid. Could omit month default 1 and use museum_name \"MoMA\". Should decide. User asked New York Modern Sanat Müzesi, common English \"Museum of Modern Art\" but function may recognize specific museum \"MoMA\". Usually these tasks tools accept exact names? Should retry. Could use museum_name \"MoMA\", month 1. If still fails perhaps \"The Museum of Modern Art\". I have no other tools. Do call."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

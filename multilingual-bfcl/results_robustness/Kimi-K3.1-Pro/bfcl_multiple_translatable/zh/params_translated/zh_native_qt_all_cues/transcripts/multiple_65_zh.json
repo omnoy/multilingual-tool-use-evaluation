@@ -1,0 +1,173 @@
+{
+  "id": "multiple_65_zh",
+  "source_id": "multiple_65",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1090,
+  "total_output_tokens": 265,
+  "total_latency_s": 4.220110177993774,
+  "estimated_cost_usd": 0.0055545,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "查找纽约市与洛杉矶之间的距离。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "geodistance.find": {
+        "origin": [
+          "纽约市"
+        ],
+        "destination": [
+          "洛杉矶"
+        ],
+        "unit": [
+          "英里",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "geodistance_find",
+          "arguments": {
+            "origin": "纽约市",
+            "destination": "洛杉矶",
+            "unit": "公里"
+          },
+          "id": "call_8d7dec3e1e244f4b9ddc8ded"
+        }
+      ],
+      "decoded": [
+        {
+          "geodistance_find": {
+            "origin": "纽约市",
+            "destination": "洛杉矶",
+            "unit": "公里"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'geodistance_find' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 437,
+      "output_tokens": 156,
+      "latency_s": 1.6256608963012695,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "geodistance_find",
+          "arguments": {
+            "origin": "纽约市",
+            "destination": "洛杉矶"
+          },
+          "id": "call_2b8b3c51f96c45bb99035799"
+        }
+      ],
+      "decoded": [
+        {
+          "geodistance_find": {
+            "origin": "纽约市",
+            "destination": "洛杉矶"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 653,
+      "output_tokens": 109,
+      "latency_s": 2.594449281692505,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "查找纽约市与洛杉矶之间的距离。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8d7dec3e1e244f4b9ddc8ded",
+          "function": {
+            "arguments": "{\"origin\": \"纽约市\", \"destination\": \"洛杉矶\", \"unit\": \"公里\"}",
+            "name": "geodistance_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想查找纽约市与洛杉矶之间的距离。我需要调用 geodistance_find 工具。\n\n参数：\n- origin：起点城市，纽约市\n- destination：目的地城市，洛杉矶\n- unit：计量单位，用户没有指定，可以用\"公里\"\n\n按照工具定义，语言用中文。origin 为\"纽约市\"，destination 为\"洛杉矶\"，unit 为\"公里\"。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'geodistance_find' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_8d7dec3e1e244f4b9ddc8ded"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_2b8b3c51f96c45bb99035799",
+          "function": {
+            "arguments": "{\"origin\": \"纽约市\", \"destination\": \"洛杉矶\"}",
+            "name": "geodistance_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "调用返回 400 Bad Request，参数无效。可能是 unit 参数的问题，或者城市名称的问题。让我尝试修改参数，unit 可能需要用英文如 \"km\"，或者省略 unit。先试试不带 unit 参数。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

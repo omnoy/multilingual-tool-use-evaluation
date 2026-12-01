@@ -1,0 +1,139 @@
+{
+  "id": "multiple_110_zh",
+  "source_id": "multiple_110",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1054,
+  "total_output_tokens": 343,
+  "total_latency_s": 3.1572654247283936,
+  "estimated_cost_usd": 0.0063687,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "根据单核苷酸多态性标识符 rs6034464 查找基因突变类型。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "mutation_type.find": {
+        "snp_id": [
+          "rs6034464"
+        ],
+        "species": [
+          "智人",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"snp_id\": \"rs6034464\"}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 384,
+      "output_tokens": 244,
+      "latency_s": 1.9692180156707764,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "mutation_type_find",
+          "arguments": {
+            "snp_id": "rs6034464"
+          },
+          "id": "call_d54bdbd774864efda7c5460e"
+        }
+      ],
+      "decoded": [
+        {
+          "mutation_type_find": {
+            "snp_id": "rs6034464"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 670,
+      "output_tokens": 99,
+      "latency_s": 1.1880474090576172,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "根据单核苷酸多态性标识符 rs6034464 查找基因突变类型。"
+    },
+    {
+      "content": "{\"snp_id\": \"rs6034464\"}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "用户要求根据SNP标识符 rs6034464 查找基因突变类型。使用 mutation_type_find，snp_id rs6034464。species 可选但工具说species in which SNP occurs，没有required列表？ required only snp_id according schema? Type definition shows required? It lists properties, no required displayed in this text? It says mutation_type_find = (_: { snp_id string, species string }) perhaps in JSON displayed no required field? Actually given: type mutation_type_find = (_: { // The ID..., snp_id: string, // Species..., species: string, }) => any; no explicit required array unlike other function? In namespace JSON: \"parameters\": {... \"properties\": {...}} omitted required. I should provide only snp_id, since species not given. Could species be required? Original says \"Finds type ... based on SNP ID\", likely can retrieve human default. Use {\"snp_id\":\"rs6034464\"} no species to avoid hallucination. Kimi will respond with exactly the function call, no prose."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d54bdbd774864efda7c5460e",
+          "function": {
+            "arguments": "{\"snp_id\": \"rs6034464\"}",
+            "name": "mutation_type_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I produced raw JSON not tool call? Now actually call recipient functions.mutation_type_find. Must respond proper. I need decide species. Available tool. Call with snp_id only perhaps accepted. I must not produce text. Use tool."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

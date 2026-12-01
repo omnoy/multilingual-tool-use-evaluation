@@ -1,0 +1,167 @@
+{
+  "id": "multiple_155_zh",
+  "source_id": "multiple_155",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1307,
+  "total_output_tokens": 483,
+  "total_latency_s": 5.162675857543945,
+  "estimated_cost_usd": 0.0085606,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "谁发现了中子？请给我详细信息。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "get_discoverer": {
+        "discovery": [
+          "中子"
+        ],
+        "detail": [
+          true
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_discoverer",
+          "arguments": {
+            "discovery": "中子的发现",
+            "detail": true
+          },
+          "id": "call_906542df54bd44acbe3835dd"
+        }
+      ],
+      "decoded": [
+        {
+          "get_discoverer": {
+            "discovery": "中子的发现",
+            "detail": true
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'get_discoverer' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 496,
+      "output_tokens": 255,
+      "latency_s": 1.8347883224487305,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_discoverer",
+          "arguments": {
+            "discovery": "中子",
+            "detail": true
+          },
+          "id": "call_5cf7c428dade4741b8a4e29f"
+        }
+      ],
+      "decoded": [
+        {
+          "get_discoverer": {
+            "discovery": "中子",
+            "detail": true
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 811,
+      "output_tokens": 228,
+      "latency_s": 3.327887535095215,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "谁发现了中子？请给我详细信息。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_906542df54bd44acbe3835dd",
+          "function": {
+            "arguments": "{\"discovery\": \"中子的发现\", \"detail\": true}",
+            "name": "get_discoverer"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问“谁发现了中子？请给我详细信息。”这是一个科学发现者的查询，需要调用可用工具 get_discoverer，参数 discovery 为中子（或中子的发现），detail 设为 true，因为用户要详细信息。工具定义中 get_discoverer 的 discovery 描述为“需要查询发现者信息的科学发现。语言：中文。”因此可传“中子的发现”或“发现中子”。需要只输出函数调用，不能自己回答。最终应调用 functions.get_discoverer 参数 {\"discovery\":\"中子的发现\",\"detail\":true}。需要考虑工具可能期望“中子”更准确。用户问“谁发现了中子？”发现项可为“中子”。工具会根据科学发现查询发现者，最好 discovery: \"中子的发现\"。detail: true。之后等工具返回再总结，但当前任务是 respond with correct function call exactly as specified，因此本回合只调用工具。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'get_discoverer' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_906542df54bd44acbe3835dd"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_5cf7c428dade4741b8a4e29f",
+          "function": {
+            "arguments": "{\"discovery\": \"中子\", \"detail\": true}",
+            "name": "get_discoverer"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi got a 400 invalid params. Should inspect definition: get_discoverer params detail boolean required? discovery string required. I provided valid. Perhaps discovery expects specific phrase? Error says invalid parameters check definition. Could be detail optional flag default false but required in schema? I included true. Perhaps JSON types fine. Could be tool only accepts discovery in Chinese, I did. Could be \"中子\" instead of \"中子的发现\"? 400 bad request parameters invalid perhaps backend unrecognized discovery? Should retry with discovery \"中子\" and detail true. Make sure exact. Could be boolean detail should be false? No user wants detailed info true. Perhaps tool function has issue with detail? Schema says detail boolean required (not optional in required? required [\"discovery\",\"detail\"]). I used. Retry with \"中子\"."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,174 @@
+{
+  "id": "multiple_66_zh",
+  "source_id": "multiple_66",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1047,
+  "total_output_tokens": 312,
+  "total_latency_s": 2.6584813594818115,
+  "estimated_cost_usd": 0.0059961,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "这个周末从拉斯维加斯到洛杉矶，预计交通会有多拥堵？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "traffic_estimate": {
+        "start_location": [
+          "拉斯维加斯"
+        ],
+        "end_location": [
+          "洛杉矶"
+        ],
+        "time_period": [
+          "周末"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "traffic_estimate",
+          "arguments": {
+            "start_location": "拉斯维加斯",
+            "end_location": "洛杉矶",
+            "time_period": "本周末"
+          },
+          "id": "call_abf2a7f0255e4de484e0fbdd"
+        }
+      ],
+      "decoded": [
+        {
+          "traffic_estimate": {
+            "start_location": "拉斯维加斯",
+            "end_location": "洛杉矶",
+            "time_period": "本周末"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'traffic_estimate' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 425,
+      "output_tokens": 141,
+      "latency_s": 1.229144811630249,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "traffic_estimate",
+          "arguments": {
+            "start_location": "拉斯维加斯",
+            "end_location": "洛杉矶",
+            "time_period": "周末"
+          },
+          "id": "call_21df609552dd4890b99331ac"
+        }
+      ],
+      "decoded": [
+        {
+          "traffic_estimate": {
+            "start_location": "拉斯维加斯",
+            "end_location": "洛杉矶",
+            "time_period": "周末"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 622,
+      "output_tokens": 171,
+      "latency_s": 1.4293365478515625,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "这个周末从拉斯维加斯到洛杉矶，预计交通会有多拥堵？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_abf2a7f0255e4de484e0fbdd",
+          "function": {
+            "arguments": "{\"start_location\": \"拉斯维加斯\", \"end_location\": \"洛杉矶\", \"time_period\": \"本周末\"}",
+            "name": "traffic_estimate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to respond with the Chinese tool call exactly traffic_estimate start/end Chinese, time_period 本周末. Should interpret. User asks this weekend LV to LA traffic congestion. Tool traffic_estimate params Chinese. start_location 拉斯维加斯 end 洛杉矶 time_period 这个周末 or 本周末. I'll call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'traffic_estimate' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_abf2a7f0255e4de484e0fbdd"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_21df609552dd4890b99331ac",
+          "function": {
+            "arguments": "{\"start_location\": \"拉斯维加斯\", \"end_location\": \"洛杉矶\", \"time_period\": \"周末\"}",
+            "name": "traffic_estimate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool 400 invalid. Should inspect required same. I called exactly. Could be time_period not accepted Chinese? Perhaps expected \"周末\". Tool definitions all Chinese language. Could retry with time_period \"周末\". Perhaps actual function weird. I should retry carefully. Request parameter start_location etc. 400 perhaps time period needs specific format such as \"周六\" or \"周末\". Since user vague. Try \"周六和周日\" or \"周末\". Could simply \"周末\"."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

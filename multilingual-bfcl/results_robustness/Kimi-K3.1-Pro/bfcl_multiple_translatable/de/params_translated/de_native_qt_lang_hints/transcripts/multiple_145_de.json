@@ -1,0 +1,149 @@
+{
+  "id": "multiple_145_de",
+  "source_id": "multiple_145",
+  "locale": "de",
+  "localization_level": "native_qt_lang_hints",
+  "benchmark": "de_native_qt_lang_hints",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1388,
+  "total_output_tokens": 236,
+  "total_latency_s": 3.000802516937256,
+  "estimated_cost_usd": 0.005906399999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Wie viel CO2 produziert ein benzinbetriebenes Auto jährlich, das 12,000 Meilen pro Jahr fährt und eine Kraftstoffeffizienz von 20 Meilen pro Gallone aufweist?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "calculate_emissions": {
+        "distance": [
+          12000
+        ],
+        "fuel_type": [
+          "Benzin"
+        ],
+        "fuel_efficiency": [
+          20
+        ],
+        "efficiency_reduction": [
+          "",
+          0.0
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"distance\": 12000, \"fuel_efficiency\": 20, \"fuel_type\": \"Benzin\"}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 608,
+      "output_tokens": 130,
+      "latency_s": 1.2911062240600586,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_emissions",
+          "arguments": {
+            "distance": 12000,
+            "fuel_type": "Benzin",
+            "fuel_efficiency": 20
+          },
+          "id": "call_6a2e6b928e594906aef4a43b"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_emissions": {
+            "distance": 12000,
+            "fuel_type": "Benzin",
+            "fuel_efficiency": 20
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 780,
+      "output_tokens": 106,
+      "latency_s": 1.7096962928771973,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Wie viel CO2 produziert ein benzinbetriebenes Auto jährlich, das 12,000 Meilen pro Jahr fährt und eine Kraftstoffeffizienz von 20 Meilen pro Gallone aufweist?"
+    },
+    {
+      "content": "{\"distance\": 12000, \"fuel_efficiency\": 20, \"fuel_type\": \"Benzin\"}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I'll respond in German via function call. Should understand: annual CO2 emissions gasoline car distance 12000 miles, efficiency 20 mpg, fuel type Benzin likely \"Benzin\". Tool calculate_emissions requires distance int, fuel_efficiency int, fuel_type German string. efficiency_reduction optional presumably 0 not necessary. Call exact. I should call calculate_emissions. Only function call per instruction \"respond with correct function call exactly as specified\". Do that."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6a2e6b928e594906aef4a43b",
+          "function": {
+            "arguments": "{\"distance\": 12000, \"fuel_type\": \"Benzin\", \"fuel_efficiency\": 20}",
+            "name": "calculate_emissions"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need now actually tool call. I gave textual JSON not actual. Kimi should call calculate_emissions with parameters."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

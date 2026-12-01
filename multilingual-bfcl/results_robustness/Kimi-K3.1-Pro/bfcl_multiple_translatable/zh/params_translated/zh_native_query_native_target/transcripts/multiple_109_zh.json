@@ -1,0 +1,166 @@
+{
+  "id": "multiple_109_zh",
+  "source_id": "multiple_109",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1252,
+  "total_output_tokens": 427,
+  "total_latency_s": 3.6306653022766113,
+  "estimated_cost_usd": 0.0077900999999999995,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "质膜中有哪些蛋白质？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "cellbio.get_proteins": {
+        "cell_compartment": [
+          "质膜"
+        ],
+        "include_description": [
+          false,
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "plasma membrane"
+          },
+          "id": "call_ce147901fb0e443ab111c8c1"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "plasma membrane"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'cellbio_get_proteins' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 492,
+      "output_tokens": 206,
+      "latency_s": 1.8845510482788086,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "质膜",
+            "include_description": false
+          },
+          "id": "call_3ac31d83502b4092ad17a6b7"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "质膜",
+            "include_description": false
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 760,
+      "output_tokens": 221,
+      "latency_s": 1.7461142539978027,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "质膜中有哪些蛋白质？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ce147901fb0e443ab111c8c1",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"plasma membrane\"}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户用中文问：\"质膜中有哪些蛋白质？\" 这明确对应工具 cellbio_get_proteins，cell_compartment 应该是\"质膜\"还是英文\"plasma membrane\"？工具描述 \"Get the list of proteins in a specific cell compartment.\" 参数 cell_compartment string。需要正确函数调用， exactly as specified. 用户中文，但工具可能接受 \"plasma membrane\" 或 \"质膜\". 需要决定。一般这些任务期待将中文术语翻译为工具可能识别的英文，比如 cell_compartment: \"plasma membrane\". include_description 默认 false，无需描述，只问有哪些蛋白质，列表即可。所以调用 cellbio_get_proteins({\"cell_compartment\":\"plasma membrane\"}). 无需额外文字。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'cellbio_get_proteins' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_ce147901fb0e443ab111c8c1"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_3ac31d83502b4092ad17a6b7",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"质膜\", \"include_description\": false}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "我需要处理错误。参数无效可能 cell_compartment 需要中文 \"质膜\"。定义没枚举，但后端可能期望 \"Plasma membrane\" 大小写？400 says invalid args check definition. include_description default false but perhaps required? It is optional. Could be compartment expects \"cell membrane\" or \"质膜\". Should retry likely Chinese since user Chinese and dataset tool values Chinese? I'll inspect pattern from similar tasks. Tools are mutations and exhibitions. Request Chinese \"质膜中有哪些蛋白质？\" Intended call cellbio_get_proteins cell_compartment \"质膜\" include_description perhaps false. Many tool tasks expect exact Chinese parameter. Error because plasma membrane unrecognized. Kimi should retry with \"质膜\". Could include_description false explicit. Should have no prose."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

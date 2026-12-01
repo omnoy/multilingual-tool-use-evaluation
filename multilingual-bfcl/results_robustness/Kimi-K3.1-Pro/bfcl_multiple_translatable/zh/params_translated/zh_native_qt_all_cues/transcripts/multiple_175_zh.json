@@ -1,0 +1,167 @@
+{
+  "id": "multiple_175_zh",
+  "source_id": "multiple_175",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1625,
+  "total_output_tokens": 745,
+  "total_latency_s": 6.325541019439697,
+  "estimated_cost_usd": 0.012305,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "谁是女子网球排名第一的选手？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "sports_ranking.get_top_player": {
+        "sport": [
+          "网球"
+        ],
+        "gender": [
+          "女子"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sports_ranking_get_top_player",
+          "arguments": {
+            "sport": "网球",
+            "gender": "women"
+          },
+          "id": "call_b9ccec270e514973a6c61b5e"
+        }
+      ],
+      "decoded": [
+        {
+          "sports_ranking_get_top_player": {
+            "sport": "网球",
+            "gender": "women"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'sports_ranking_get_top_player' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 665,
+      "output_tokens": 229,
+      "latency_s": 2.066761016845703,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sports_ranking_get_top_player",
+          "arguments": {
+            "sport": "网球",
+            "gender": "女子"
+          },
+          "id": "call_d5ee26ccca6e42ec84418831"
+        }
+      ],
+      "decoded": [
+        {
+          "sports_ranking_get_top_player": {
+            "sport": "网球",
+            "gender": "女子"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 960,
+      "output_tokens": 516,
+      "latency_s": 4.258780002593994,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "谁是女子网球排名第一的选手？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b9ccec270e514973a6c61b5e",
+          "function": {
+            "arguments": "{\"sport\": \"网球\", \"gender\": \"women\"}",
+            "name": "sports_ranking_get_top_player"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问的是\"谁是女子网球排名第一的选手？\"，需要使用 sports_ranking_get_top_player 工具，sport 为\"网球\"，gender 为\"women\"（工具描述中 gender 默认\"men\"，可选；语言中文，但值可能是 men/women）。需要正确调用函数。不需要其他工具。最终应该是函数调用，可能不需要文字。需要确保参数：{\"sport\":\"网球\",\"gender\":\"women\"}。考虑工具描述\"运动项目组别的性别。可选。 语言：中文。\"可能希望 gender 用\"女子\"？但 default \"men\" 表明枚举英文 men/women。用户中文但函数参数 sport 中文，gender 用 women 是合理。检查类似任务：sports_ranking_get_top_player({\"sport\":\"网球\",\"gender\":\"women\"})。这样做。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'sports_ranking_get_top_player' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_b9ccec270e514973a6c61b5e"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d5ee26ccca6e42ec84418831",
+          "function": {
+            "arguments": "{\"sport\": \"网球\", \"gender\": \"女子\"}",
+            "name": "sports_ranking_get_top_player"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回400参数无效，需要检查定义重试。可能 gender 需要中文\"女子\"或\"女\"。描述：gender 运动项目组别的性别。可选。语言：中文。default men. sport 语言中文。可能有效值只接受 men/women? 但我们用了 women 仍无效，或许 sport 需要\"tennis\"而 gender \"women\"? 但说明 sport 语言中文。工具对参数无效可能因 gender 只接受 \"female\"? 需要推断。函数命名 sports_ranking_get_top_player，可能后端接受 sport 中文和 gender 中文？default men 与语言中文冲突。用户问女子网球，调用 {sport:\"网球\", gender:\"女\"} 或 {sport:\"网球\", gender:\"女子\"}。需要重试，避免同样错误。考虑典型工具实现：schema properties gender: {default:'men', description:'运动项目组别的性别。可选。 语言：中文。', type:'string'} sport {...}. 后端可能做 mapping? 400 invalid arguments often generated if enum? 没有 enum。可能是 gender 只接受 \"men\" 或 \"women\"? 如果women正确应该不400，除非 sport 不接受\"网球\"而需要\"女子网球\"? Hmm.\n\nPerhaps actual API expects sport in English e.g. \"tennis\", despite Chinese descriptions. In previous tasks from this environment, functions often intentionally have Chinese descriptions but parameters require English values? find_instrument type/make Chinese etc. sports ranking maybe underlying API: get_top_player(sport, gender='men'), sport valid e.g. \"tennis\", gender valid \"women\". If call sport \"网球\" invalid, error. I need determine from tool description: \"sport: 运动项目的类型。 语言：中文。\" explicitly says Chinese, so sport should be 中文. gender: \"运动项目组别的性别。可选。 语言：中文。\" also Chinese, despite default men. So likely gender should be \"女子\" or \"女性\". Try gender \"女子\". If backend maps choices \"男\"/\"女\"? Chinese gender group usually \"女子\". User phrasing 女子网球. Could call {\"sport\":\"网球\",\"gender\":\"女子\"}. I'll do."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,206 @@
+{
+  "id": "multiple_108_tr",
+  "source_id": "multiple_108",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 3,
+  "num_clarifications": 1,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1869,
+  "total_output_tokens": 390,
+  "total_latency_s": 4.629156112670898,
+  "estimated_cost_usd": 0.0087837,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Sıcaklığı 298K ve hacmi 10 m^3 olan havanın sabit basınçtaki ısı kapasitesini hesapla."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "calc_heat_capacity": {
+        "temp": [
+          298
+        ],
+        "volume": [
+          10
+        ],
+        "gas": [
+          "hava",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"gas\":\"air\",\"temp\":298,\"volume\":10}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 451,
+      "output_tokens": 119,
+      "latency_s": 1.461914300918579,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calc_heat_capacity",
+          "arguments": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "air"
+          },
+          "id": "call_66320e0965354eab9b497916"
+        }
+      ],
+      "decoded": [
+        {
+          "calc_heat_capacity": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "air"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'calc_heat_capacity' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 612,
+      "output_tokens": 109,
+      "latency_s": 1.166154146194458,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calc_heat_capacity",
+          "arguments": {
+            "temp": 298,
+            "volume": 10
+          },
+          "id": "call_921ac52a8fe04b2d96309123"
+        }
+      ],
+      "decoded": [
+        {
+          "calc_heat_capacity": {
+            "temp": 298,
+            "volume": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 806,
+      "output_tokens": 162,
+      "latency_s": 2.0010876655578613,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Sıcaklığı 298K ve hacmi 10 m^3 olan havanın sabit basınçtaki ısı kapasitesini hesapla."
+    },
+    {
+      "content": "{\"gas\":\"air\",\"temp\":298,\"volume\":10}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond to Turkish user, request calc heat capacity at constant pressure air temp 298K vol10 m3. Should correct function call exactly as tool definitions. calc_heat_capacity args gas optional, temp integer volume integer. I'll include gas \"air\" likely English since tool type gas. Could gas \"hava\"? Definitions Type of gas no enum. Best use gas \"air\" likely expected. Make sure no extra prose. Use 298 10."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_66320e0965354eab9b497916",
+          "function": {
+            "arguments": "{\"temp\": 298, \"volume\": 10, \"gas\": \"air\"}",
+            "name": "calc_heat_capacity"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need now respond with function call. Prior assistant apparently output raw JSON not function call, user feedback. Should actually use functions.calc_heat_capacity. Call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'calc_heat_capacity' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_66320e0965354eab9b497916"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_921ac52a8fe04b2d96309123",
+          "function": {
+            "arguments": "{\"temp\": 298, \"volume\": 10}",
+            "name": "calc_heat_capacity"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need fix invalid params. Likely gas optional but value air vs hava? Should infer tool expects gas perhaps \"air\" or \"hava\"? They say invalid parameters generic. Could be temp volume? 298 10 integer okay. gas \"air\". Could tool only supports specific gas string \"hava\"? Turkish context, likely function expects gas optional. Should try without gas? Request air, default gas perhaps air? Definition gas optional; just temp and volume safest. Should call again."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

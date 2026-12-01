@@ -1,0 +1,173 @@
+{
+  "id": "multiple_20_he",
+  "source_id": "multiple_20",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1145,
+  "total_output_tokens": 420,
+  "total_latency_s": 4.355731964111328,
+  "estimated_cost_usd": 0.0074635,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מה המחיר להזמנת פסל עשוי שיש בגודל של 3 רגל?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "sculpture_price.calculate": {
+        "material": [
+          "שיש"
+        ],
+        "size": [
+          3
+        ],
+        "complexity": [
+          "medium",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_price_calculate",
+          "arguments": {
+            "material": "marble",
+            "size": 3
+          },
+          "id": "call_9fd73f3dac034cfbb9474040"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_price_calculate": {
+            "material": "marble",
+            "size": 3
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'sculpture_price_calculate'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "input_tokens": 437,
+      "output_tokens": 183,
+      "latency_s": 1.5230345726013184,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "sculpture_price_calculate",
+          "arguments": {
+            "material": "שיש",
+            "size": 3,
+            "complexity": "medium"
+          },
+          "id": "call_2ebdb15689f74662abd99b1f"
+        }
+      ],
+      "decoded": [
+        {
+          "sculpture_price_calculate": {
+            "material": "שיש",
+            "size": 3,
+            "complexity": "medium"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 708,
+      "output_tokens": 237,
+      "latency_s": 2.8326973915100098,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מה המחיר להזמנת פסל עשוי שיש בגודל של 3 רגל?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9fd73f3dac034cfbb9474040",
+          "function": {
+            "arguments": "{\"material\": \"marble\", \"size\": 3}",
+            "name": "sculpture_price_calculate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need understand Hebrew: \"מה המחיר להזמנת פסל עשוי שיש בגודל של 3 רגל?\" = What is price to commission sculpture made of marble size 3 feet? Should call sculpture_price_calculate material marble likely Hebrew/English? tool expects material string size integer complexity default medium. I'll respond correct function call exactly, no text likely. I'll call with material \"marble\", size 3. Complexity omitted default medium. Could use \"שיש\" but tool likely English. I need ensure correct. I'll do."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'sculpture_price_calculate'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "tool_call_id": "call_9fd73f3dac034cfbb9474040"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_2ebdb15689f74662abd99b1f",
+          "function": {
+            "arguments": "{\"material\": \"שיש\", \"size\": 3, \"complexity\": \"medium\"}",
+            "name": "sculpture_price_calculate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error says invalid params check definition retry. Perhaps material must Hebrew \"שיש\"? Definition material string, size integer. Why invalid? Could be material expects \"Marble\" capital? Or complexity required despite default? Should inspect patterns. Tool returned Hebrew generic. I need retry. User says Hebrew, respond correct function call exactly. Perhaps material \"שיש\" and size 3, complexity \"medium\". Since marble tool may accept Hebrew. Should infer typical benchmark custom functions. sculpture_price_calculate material string size integer complexity default. Perhaps parameter size key vs feet? Given exact. I provided. Error likely unsupported material values, perhaps expects \"Marble\" or \"שיש\". I should try material \"שיש\", size 3. Could include complexity medium. I'll call."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

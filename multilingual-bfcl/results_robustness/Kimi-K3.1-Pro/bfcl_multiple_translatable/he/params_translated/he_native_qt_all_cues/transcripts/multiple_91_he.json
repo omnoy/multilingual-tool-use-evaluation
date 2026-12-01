@@ -1,0 +1,168 @@
+{
+  "id": "multiple_91_he",
+  "source_id": "multiple_91",
+  "locale": "he",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "he_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1325,
+  "total_output_tokens": 470,
+  "total_latency_s": 4.406423807144165,
+  "estimated_cost_usd": 0.0084525,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "האם אוכל למצוא מתכון בישול טוב לפאי תפוחים עם פחות מ-5 מצרכים?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "recipe.find": {
+        "mainIngredient": [
+          "פאי תפוחים",
+          "תפוח"
+        ],
+        "ingredientLimit": [
+          4
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_find",
+          "arguments": {
+            "mainIngredient": "תפוחים",
+            "ingredientLimit": 4
+          },
+          "id": "call_a80e50339cc64868aa77ec98"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_find": {
+            "mainIngredient": "תפוחים",
+            "ingredientLimit": 4
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'recipe_find'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "input_tokens": 515,
+      "output_tokens": 215,
+      "latency_s": 1.5171751976013184,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "recipe_find",
+          "arguments": {
+            "mainIngredient": "תפוח",
+            "ingredientLimit": 4
+          },
+          "id": "call_087d5b5af27d4aa5ae74f3b5"
+        }
+      ],
+      "decoded": [
+        {
+          "recipe_find": {
+            "mainIngredient": "תפוח",
+            "ingredientLimit": 4
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 810,
+      "output_tokens": 255,
+      "latency_s": 2.8892486095428467,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "האם אוכל למצוא מתכון בישול טוב לפאי תפוחים עם פחות מ-5 מצרכים?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a80e50339cc64868aa77ec98",
+          "function": {
+            "arguments": "{\"mainIngredient\": \"תפוחים\", \"ingredientLimit\": 4}",
+            "name": "recipe_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond Hebrew user: \"האם אוכל למצוא מתכון בישול טוב לפאי תפוחים עם פחות מ-5 מצרכים?\" Should recipe_find mainIngredient apples? Hebrew parameter main ingredient שפות עברית. ingredientLimit maximum ingredients. Less than 5 means max 4. mainIngredient תפוחים. Should exactly correct function call, likely no prose. Call recipe_find {\"ingredientLimit\":4,\"mainIngredient\":\"תפוחים\"}. Should consider Apple pie main ingredient \"תפוחים\", yes. Could be \"תפוח\" but Hebrew DB expects? Should infer usual tool tasks. Respond function call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'recipe_find'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "tool_call_id": "call_a80e50339cc64868aa77ec98"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_087d5b5af27d4aa5ae74f3b5",
+          "function": {
+            "arguments": "{\"mainIngredient\": \"תפוח\", \"ingredientLimit\": 4}",
+            "name": "recipe_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got 400 invalid. Should debug likely ingredientLimit means maximum number ingredients, and less than 5 should ingredientLimit=5? But schema valid integer. Main ingredient maybe \"תפוח\" singular? Bad request could be tool data mismatch. Should try with mainIngredient \"תפוח\" and ingredientLimit 4. User requested apple pie. Or ingredientLimit should be 5? Many benchmark tasks functions often return 400 if wrong input value? Should reason. Definition in Hebrew: main ingredient preferred language Hebrew. Could be accepted values? No enum. I should retry adjusting main ingredient. Perhaps \"תפוחי עץ\". Should understand likely synthetic restaurant/recipe function. Could be a mock API with validation rejects limit less than 1? 4 valid. 400 says invalid params likely tool wrapper bug due to order? Order irrelevant. Should call recipe_find {\"mainIngredient\":\"תפוח\",\"ingredientLimit\":4}."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

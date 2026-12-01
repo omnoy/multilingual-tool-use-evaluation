@@ -1,0 +1,421 @@
+{
+  "id": "multiple_68_zh",
+  "source_id": "multiple_68",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 5337,
+  "total_output_tokens": 642,
+  "total_latency_s": 8.380529880523682,
+  "estimated_cost_usd": 0.01152054,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "我能在纽约公共图书馆找到一本历史小说吗？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.search_books": {
+        "location": [
+          "纽约",
+          "纽约州纽约",
+          "纽约市",
+          "纽约州纽约市",
+          "纽约公共图书馆"
+        ],
+        "genre": [
+          "历史小说"
+        ],
+        "title": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "好的！我来帮你在纽约公共图书馆搜索历史小说。"
+      ],
+      "tool_calls": [
+        {
+          "name": "library_search_books",
+          "arguments": {
+            "location": "New York",
+            "genre": "historical fiction"
+          },
+          "id": "call_0ace573e58434fb58ce7a97a"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_books": {
+            "location": "New York",
+            "genre": "historical fiction"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'library_search_books' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 539,
+      "output_tokens": 75,
+      "latency_s": 1.1198129653930664,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "抱歉，让我重新调用。我需要检查一下参数，可能\"New York\"需要更准确的格式。让我用\"New York Public Library\"作为地点再试一次。"
+      ],
+      "tool_calls": [
+        {
+          "name": "library_search_books",
+          "arguments": {
+            "location": "New York Public Library",
+            "genre": "historical fiction"
+          },
+          "id": "call_7a95459ec7984791ac10d159"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_books": {
+            "location": "New York Public Library",
+            "genre": "historical fiction"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'library_search_books' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 648,
+      "output_tokens": 100,
+      "latency_s": 1.4918394088745117,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "抱歉，似乎 `library_search_books` 函数目前遇到了一些问题。不过我们可以换一个方式——让我通过 **Google Books** 和 **Open Library** 来帮你搜索历史小说，这两个都是大型的在线图书数据库："
+      ],
+      "tool_calls": [
+        {
+          "name": "google_books_search",
+          "arguments": {
+            "genre": "historical fiction"
+          },
+          "id": "call_1e65e55ed90f40c8b6b2e47c"
+        },
+        {
+          "name": "openlibrary_books_search",
+          "arguments": {
+            "genre": "historical fiction"
+          },
+          "id": "call_53c3530b2d2342ce905f7158"
+        }
+      ],
+      "decoded": [
+        {
+          "google_books_search": {
+            "genre": "historical fiction"
+          }
+        },
+        {
+          "openlibrary_books_search": {
+            "genre": "historical fiction"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'google_books_search' 的参数无效。请检查函数定义后重试。 | 400 Bad Request: 函数 'openlibrary_books_search' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 782,
+      "output_tokens": 129,
+      "latency_s": 1.4706411361694336,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "很遗憾，目前这三个图书搜索接口都返回了参数错误。让我再仔细看一下函数定义，尝试使用更简洁的参数调用："
+      ],
+      "tool_calls": [
+        {
+          "name": "library_search_books",
+          "arguments": {
+            "location": "New York",
+            "genre": "historical fiction",
+            "title": ""
+          },
+          "id": "call_f12fad60132d469f8c2cff17"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_books": {
+            "location": "New York",
+            "genre": "historical fiction",
+            "title": ""
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'library_search_books' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 977,
+      "output_tokens": 105,
+      "latency_s": 1.2930049896240234,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "非常抱歉，我目前无法成功调用这些图书搜索接口，系统一直返回参数错误。这可能是服务端暂时的问题。\n\n总结一下你的需求：你是想在**纽约公共图书馆（NYPL）**找到**历史小说**。建议你可以：\n\n- 直接访问纽约公共图书馆的官网 [nypl.org](https://www.nypl.org)，在其在线目录中搜索 \"historical fiction\"。\n- 或者使用 NYPL 的 **SimplyE** 应用浏览历史小说分类。\n\n如果你有其他具体的书名或更详细的需求（比如特定时期的历史小说，如二战、维多利亚时代等），也可以告诉我，我可以再尝试帮你搜索！"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1116,
+      "output_tokens": 135,
+      "latency_s": 1.5554256439208984,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "你说得对，让我再尝试调用。我会用所有可能的组合来搜索："
+      ],
+      "tool_calls": [
+        {
+          "name": "library_search_books",
+          "arguments": {
+            "location": "New York Public Library",
+            "genre": "historical fiction",
+            "title": "history"
+          },
+          "id": "call_a5d895baedb049deb2188073"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_books": {
+            "location": "New York Public Library",
+            "genre": "historical fiction",
+            "title": "history"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1275,
+      "output_tokens": 98,
+      "latency_s": 1.449805736541748,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "我能在纽约公共图书馆找到一本历史小说吗？"
+    },
+    {
+      "content": "好的！我来帮你在纽约公共图书馆搜索历史小说。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_0ace573e58434fb58ce7a97a",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"genre\": \"historical fiction\"}",
+            "name": "library_search_books"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'library_search_books' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_0ace573e58434fb58ce7a97a"
+    },
+    {
+      "content": "抱歉，让我重新调用。我需要检查一下参数，可能\"New York\"需要更准确的格式。让我用\"New York Public Library\"作为地点再试一次。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7a95459ec7984791ac10d159",
+          "function": {
+            "arguments": "{\"location\": \"New York Public Library\", \"genre\": \"historical fiction\"}",
+            "name": "library_search_books"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'library_search_books' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_7a95459ec7984791ac10d159"
+    },
+    {
+      "content": "抱歉，似乎 `library_search_books` 函数目前遇到了一些问题。不过我们可以换一个方式——让我通过 **Google Books** 和 **Open Library** 来帮你搜索历史小说，这两个都是大型的在线图书数据库：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_1e65e55ed90f40c8b6b2e47c",
+          "function": {
+            "arguments": "{\"genre\": \"historical fiction\"}",
+            "name": "google_books_search"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_53c3530b2d2342ce905f7158",
+          "function": {
+            "arguments": "{\"genre\": \"historical fiction\"}",
+            "name": "openlibrary_books_search"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'google_books_search' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_1e65e55ed90f40c8b6b2e47c"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'openlibrary_books_search' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_53c3530b2d2342ce905f7158"
+    },
+    {
+      "content": "很遗憾，目前这三个图书搜索接口都返回了参数错误。让我再仔细看一下函数定义，尝试使用更简洁的参数调用：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f12fad60132d469f8c2cff17",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"genre\": \"historical fiction\", \"title\": \"\"}",
+            "name": "library_search_books"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'library_search_books' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_f12fad60132d469f8c2cff17"
+    },
+    {
+      "content": "非常抱歉，我目前无法成功调用这些图书搜索接口，系统一直返回参数错误。这可能是服务端暂时的问题。\n\n总结一下你的需求：你是想在**纽约公共图书馆（NYPL）**找到**历史小说**。建议你可以：\n\n- 直接访问纽约公共图书馆的官网 [nypl.org](https://www.nypl.org)，在其在线目录中搜索 \"historical fiction\"。\n- 或者使用 NYPL 的 **SimplyE** 应用浏览历史小说分类。\n\n如果你有其他具体的书名或更详细的需求（比如特定时期的历史小说，如二战、维多利亚时代等），也可以告诉我，我可以再尝试帮你搜索！",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "你说得对，让我再尝试调用。我会用所有可能的组合来搜索：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a5d895baedb049deb2188073",
+          "function": {
+            "arguments": "{\"location\": \"New York Public Library\", \"genre\": \"historical fiction\", \"title\": \"history\"}",
+            "name": "library_search_books"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

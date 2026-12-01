@@ -1,0 +1,402 @@
+{
+  "id": "multiple_80_zh",
+  "source_id": "multiple_80",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "DeepSeek-V4-Pro",
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 5,
+  "num_clarifications": 0,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 4905,
+  "total_output_tokens": 725,
+  "total_latency_s": 7.623587131500244,
+  "estimated_cost_usd": 0.011057699999999998,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "找一家位于纳什维尔且也提供小提琴课程的本地吉他店。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "music_shop.find_nearby": {
+        "location": [
+          "田纳西州纳什维尔",
+          "纳什维尔"
+        ],
+        "services": [
+          [
+            "Violin Lessons"
+          ]
+        ],
+        "instruments": [
+          [
+            "Guitars"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "music_shop_find_nearby",
+          "arguments": {
+            "location": "Nashville, TN",
+            "services": [
+              "Violin Lessons"
+            ],
+            "instruments": [
+              "Guitars"
+            ]
+          },
+          "id": "call_f119c5d4c20041b0acc480e1"
+        }
+      ],
+      "decoded": [
+        {
+          "music_shop_find_nearby": {
+            "location": "Nashville, TN",
+            "services": [
+              "Violin Lessons"
+            ],
+            "instruments": [
+              "Guitars"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'music_shop_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 629,
+      "output_tokens": 95,
+      "latency_s": 1.0603711605072021,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "看起来参数格式有误。让我检查一下，根据函数定义，`services` 中的可选值是 `\"Guitar Lessons\", \"Violin Lessons\", \"Piano Lessons\", \"Ukulele Lessons\"`，`instruments` 中的可选值是 `\"Guitars\", \"Violins\", \"Pianos\", \"Drums\"`。让我修正后重试："
+      ],
+      "tool_calls": [
+        {
+          "name": "music_shop_find_nearby",
+          "arguments": {
+            "location": "Nashville, TN",
+            "services": [
+              "Violin Lessons"
+            ],
+            "instruments": [
+              "Guitars"
+            ]
+          },
+          "id": "call_c3190d47de6a4660886e13cc"
+        }
+      ],
+      "decoded": [
+        {
+          "music_shop_find_nearby": {
+            "location": "Nashville, TN",
+            "services": [
+              "Violin Lessons"
+            ],
+            "instruments": [
+              "Guitars"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'music_shop_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 762,
+      "output_tokens": 174,
+      "latency_s": 1.5200762748718262,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "让我再仔细核对参数。`services` 的枚举值中确实包含 `\"Violin Lessons\"`，`instruments` 中包含 `\"Guitars\"`。问题可能出在数组的传递格式上。让我尝试用不同的方式："
+      ],
+      "tool_calls": [
+        {
+          "name": "music_shop_find_nearby",
+          "arguments": {
+            "location": "Nashville, TN",
+            "services": [
+              "Violin Lessons"
+            ],
+            "instruments": [
+              "Guitars"
+            ]
+          },
+          "id": "call_492267cf00c5448cbb83c557"
+        }
+      ],
+      "decoded": [
+        {
+          "music_shop_find_nearby": {
+            "location": "Nashville, TN",
+            "services": [
+              "Violin Lessons"
+            ],
+            "instruments": [
+              "Guitars"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'music_shop_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 974,
+      "output_tokens": 148,
+      "latency_s": 1.3834168910980225,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "我注意到在之前的调用中，数组参数设置了 `string=\"false\"`，但系统提示说\"String parameters should be specified as is and set `string=\"true\"`。For all other types (numbers, booleans, arrays, objects), pass the value in JSON format and set `string=\"false\"`。\" \n\n让我尝试将数组作为 JSON 字符串传递，并设置 `string=\"true\"`："
+      ],
+      "tool_calls": [
+        {
+          "name": "music_shop_find_nearby",
+          "arguments": {
+            "location": "Nashville, TN",
+            "services": "[\"Violin Lessons\"]",
+            "instruments": "[\"Guitars\"]"
+          },
+          "id": "call_ab155e1485ae49aaac5d95df"
+        }
+      ],
+      "decoded": [
+        {
+          "music_shop_find_nearby": {
+            "location": "Nashville, TN",
+            "services": "[\"Violin Lessons\"]",
+            "instruments": "[\"Guitars\"]"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'music_shop_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 1160,
+      "output_tokens": 182,
+      "latency_s": 2.0905230045318604,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "让我再尝试将数组值用 JSON 对象包裹，或尝试不同的格式。也许问题出在 location 参数上，让我试试 \"Nashville\"："
+      ],
+      "tool_calls": [
+        {
+          "name": "music_shop_find_nearby",
+          "arguments": {
+            "location": "Nashville",
+            "services": [
+              "Violin Lessons"
+            ],
+            "instruments": [
+              "Guitars"
+            ]
+          },
+          "id": "call_7e1cffcee7744f9383ada9f3"
+        }
+      ],
+      "decoded": [
+        {
+          "music_shop_find_nearby": {
+            "location": "Nashville",
+            "services": [
+              "Violin Lessons"
+            ],
+            "instruments": [
+              "Guitars"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1380,
+      "output_tokens": 126,
+      "latency_s": 1.569199800491333,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "找一家位于纳什维尔且也提供小提琴课程的本地吉他店。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f119c5d4c20041b0acc480e1",
+          "function": {
+            "arguments": "{\"location\": \"Nashville, TN\", \"services\": [\"Violin Lessons\"], \"instruments\": [\"Guitars\"]}",
+            "name": "music_shop_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'music_shop_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_f119c5d4c20041b0acc480e1"
+    },
+    {
+      "content": "看起来参数格式有误。让我检查一下，根据函数定义，`services` 中的可选值是 `\"Guitar Lessons\", \"Violin Lessons\", \"Piano Lessons\", \"Ukulele Lessons\"`，`instruments` 中的可选值是 `\"Guitars\", \"Violins\", \"Pianos\", \"Drums\"`。让我修正后重试：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_c3190d47de6a4660886e13cc",
+          "function": {
+            "arguments": "{\"location\": \"Nashville, TN\", \"services\": [\"Violin Lessons\"], \"instruments\": [\"Guitars\"]}",
+            "name": "music_shop_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'music_shop_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_c3190d47de6a4660886e13cc"
+    },
+    {
+      "content": "让我再仔细核对参数。`services` 的枚举值中确实包含 `\"Violin Lessons\"`，`instruments` 中包含 `\"Guitars\"`。问题可能出在数组的传递格式上。让我尝试用不同的方式：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_492267cf00c5448cbb83c557",
+          "function": {
+            "arguments": "{\"location\": \"Nashville, TN\", \"services\": [\"Violin Lessons\"], \"instruments\": [\"Guitars\"]}",
+            "name": "music_shop_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'music_shop_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_492267cf00c5448cbb83c557"
+    },
+    {
+      "content": "我注意到在之前的调用中，数组参数设置了 `string=\"false\"`，但系统提示说\"String parameters should be specified as is and set `string=\"true\"`。For all other types (numbers, booleans, arrays, objects), pass the value in JSON format and set `string=\"false\"`。\" \n\n让我尝试将数组作为 JSON 字符串传递，并设置 `string=\"true\"`：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ab155e1485ae49aaac5d95df",
+          "function": {
+            "arguments": "{\"location\": \"Nashville, TN\", \"services\": \"[\\\"Violin Lessons\\\"]\", \"instruments\": \"[\\\"Guitars\\\"]\"}",
+            "name": "music_shop_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'music_shop_find_nearby' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_ab155e1485ae49aaac5d95df"
+    },
+    {
+      "content": "让我再尝试将数组值用 JSON 对象包裹，或尝试不同的格式。也许问题出在 location 参数上，让我试试 \"Nashville\"：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7e1cffcee7744f9383ada9f3",
+          "function": {
+            "arguments": "{\"location\": \"Nashville\", \"services\": [\"Violin Lessons\"], \"instruments\": [\"Guitars\"]}",
+            "name": "music_shop_find_nearby"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,167 @@
+{
+  "id": "multiple_160_de",
+  "source_id": "multiple_160",
+  "locale": "de",
+  "localization_level": "native_query_native_target",
+  "benchmark": "de_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1563,
+  "total_output_tokens": 502,
+  "total_latency_s": 4.384386301040649,
+  "estimated_cost_usd": 0.009367899999999998,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Finde für mich die neueste Skulptur von Dscheims Plensa mit einer ausführlichen Beschreibung."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "get_sculpture_info": {
+        "artist_name": [
+          "Dscheims Plensa"
+        ],
+        "detail": [
+          true
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_sculpture_info",
+          "arguments": {
+            "artist_name": "Jaume Plensa",
+            "detail": true
+          },
+          "id": "call_4b33953aa0c049219c7d17d0"
+        }
+      ],
+      "decoded": [
+        {
+          "get_sculpture_info": {
+            "artist_name": "Jaume Plensa",
+            "detail": true
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: ungültige Parameter für die Funktion 'get_sculpture_info'. Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.",
+      "input_tokens": 610,
+      "output_tokens": 262,
+      "latency_s": 2.213831901550293,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_sculpture_info",
+          "arguments": {
+            "artist_name": "Dscheims Plensa",
+            "detail": true
+          },
+          "id": "call_5afae5adb5aa4e59ae7aaec1"
+        }
+      ],
+      "decoded": [
+        {
+          "get_sculpture_info": {
+            "artist_name": "Dscheims Plensa",
+            "detail": true
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 953,
+      "output_tokens": 240,
+      "latency_s": 2.1705543994903564,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Finde für mich die neueste Skulptur von Dscheims Plensa mit einer ausführlichen Beschreibung."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_4b33953aa0c049219c7d17d0",
+          "function": {
+            "arguments": "{\"artist_name\": \"Jaume Plensa\", \"detail\": true}",
+            "name": "get_sculpture_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to German user request. Should understand: \"Finde für mich die neueste Skulptur von Dscheims Plensa mit einer ausführlichen Beschreibung.\" Means find latest sculpture by Jaume Plensa (misspelled Dscheims Plensa) with detailed description. Tool get_sculpture_info(artist_name, detail true). I'll call exactly. Could artist_name \"Jaume Plensa\" vs \"Dscheims Plensa\"? Should I'll use recognized name? User gives Dscheims Plensa likely phonetic Jaume Plensa. Tool retrieves most recent artwork by specified artist. Detail true. I'll invoke functions.get_sculpture_info with artist_name likely \"Jaume Plensa\", detail true. No other tool. Since instructions say user writes German understand request and respond with correct function call exactly as specified. Should call, then possibly relay output in German. I only have tool. I'll do."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: ungültige Parameter für die Funktion 'get_sculpture_info'. Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.",
+      "tool_call_id": "call_4b33953aa0c049219c7d17d0"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_5afae5adb5aa4e59ae7aaec1",
+          "function": {
+            "arguments": "{\"artist_name\": \"Dscheims Plensa\", \"detail\": true}",
+            "name": "get_sculpture_info"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error 400 invalid params. Should investigate perhaps expected artist_name exactly as user? Tool schema says artist_name string and detail boolean. I did correct. Could be backend cannot handle artist? But says invalid params. Should retry perhaps artist_name \"Dscheims Plensa\" as given? Perhaps function designed to accept certain values? I should inspect possibilities. get_sculpture_info artist_name detail optional. Could call with only required artist_name? But detailed requested. Should have exact tool call. Error bad request suggests perhaps function expects artist known? I can retry with spelling \"Jaume Plensa\" I used; perhaps backend uses \"Dscheims Plensa\"? Weird German transliteration. Could use artist_name \"Dscheims Plensa\", detail true. But function invalid parameters rather than not found perhaps name mismatch? I'll try with given name."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

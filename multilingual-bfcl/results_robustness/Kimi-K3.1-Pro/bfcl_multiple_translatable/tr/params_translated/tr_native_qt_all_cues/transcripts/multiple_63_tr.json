@@ -1,0 +1,203 @@
+{
+  "id": "multiple_63_tr",
+  "source_id": "multiple_63",
+  "locale": "tr",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "tr_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 3,
+  "num_clarifications": 1,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 2132,
+  "total_output_tokens": 409,
+  "total_latency_s": 6.665035247802734,
+  "estimated_cost_usd": 0.0096071,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Nyu York'un gelecek haftaki hava kalitesi endeksi ne olacak?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "air_quality_forecast": {
+        "location": [
+          "Nyu York",
+          "Nyu York, NY",
+          "Nyu York Şehri",
+          "En Vay Si"
+        ],
+        "days": [
+          7
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"days\": 7, \"location\": \"New York\"}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 514,
+      "output_tokens": 158,
+      "latency_s": 2.2925527095794678,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "air_quality_forecast",
+          "arguments": {
+            "location": "New York",
+            "days": 7
+          },
+          "id": "call_6fd3a345b6aa4c1aa4aa62dd"
+        }
+      ],
+      "decoded": [
+        {
+          "air_quality_forecast": {
+            "location": "New York",
+            "days": 7
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'air_quality_forecast' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 714,
+      "output_tokens": 105,
+      "latency_s": 2.246108055114746,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "air_quality_forecast",
+          "arguments": {
+            "location": "Nyu York",
+            "days": 7
+          },
+          "id": "call_808ce93d6f88401facabcd14"
+        }
+      ],
+      "decoded": [
+        {
+          "air_quality_forecast": {
+            "location": "Nyu York",
+            "days": 7
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 904,
+      "output_tokens": 146,
+      "latency_s": 2.1263744831085205,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Nyu York'un gelecek haftaki hava kalitesi endeksi ne olacak?"
+    },
+    {
+      "content": "{\"days\": 7, \"location\": \"New York\"}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond in Turkish with tool call exactly specified. Should parse: \"Nyu York'un gelecek haftaki hava kalitesi endeksi ne olacak?\" User asks New York air quality index next week. Should use air_quality_forecast location city in Turkish, days likely 7. Should call functions.air_quality_forecast {\"days\":7,\"location\":\"New York\"} or \"Nyu York\" as user? Tool says city Turkish languages. \"Nyu York\" Turkish spelling. Should decide whether forecast next week could 7 days. Yes. Call. No need current date. Only call the tool, no prose probably."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6fd3a345b6aa4c1aa4aa62dd",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"days\": 7}",
+            "name": "air_quality_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need understand situation: previous assistant emitted raw JSON rather than actual tool call, error says must call function. Now do actual tool call air_quality_forecast days 7 location likely New York. Should comply."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'air_quality_forecast' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_6fd3a345b6aa4c1aa4aa62dd"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_808ce93d6f88401facabcd14",
+          "function": {
+            "arguments": "{\"location\": \"Nyu York\", \"days\": 7}",
+            "name": "air_quality_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got invalid parameters. Should inspect function definitions: air_quality_forecast days integer location string Turkish. I passed correct. Perhaps location should be \"Nyu York\" exactly Turkish because diller Türkçe and backend only accepts Turkish city? Error ambiguous. Should retry with \"Nyu York\". Could days next week perhaps 7 accepted? likely. Use location \"Nyu York\" days 7."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

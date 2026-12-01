@@ -1,0 +1,175 @@
+{
+  "id": "multiple_13_zh",
+  "source_id": "multiple_13",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 960,
+  "total_output_tokens": 594,
+  "total_latency_s": 5.915292978286743,
+  "estimated_cost_usd": 0.009039,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "corporate_finance.revenue_forecast": {
+        "company": [
+          "XYZ"
+        ],
+        "product": [
+          "A",
+          "产品A"
+        ],
+        "sales_units_increase_percentage": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "XYZ公司",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_592719170da645d184cf8159"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ公司",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'corporate_finance_revenue_forecast' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 352,
+      "output_tokens": 188,
+      "latency_s": 2.417215347290039,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "XYZ",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_9d2da780fe984ab182c4c62f"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ",
+            "product": "产品A",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 608,
+      "output_tokens": 406,
+      "latency_s": 3.498077630996704,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_592719170da645d184cf8159",
+          "function": {
+            "arguments": "{\"company\": \"XYZ公司\", \"product\": \"产品A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问的是：如果XYZ公司将产品A的销量提高10%，同时保持价格不变，收入将达到多少？\n\n这正好对应 corporate_finance_revenue_forecast 工具，它通过将产品销量乘以其销售价格来估算公司的营收，参数包括公司、产品和销量增长百分比。\n\ncompany: \"XYZ公司\"\nproduct: \"产品A\"\nsales_units_increase_percentage: 10\n\nKimi 直接调用 revenue_forecast 即可，不需要先查价格，因为这个工具应该就是处理这个的。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'corporate_finance_revenue_forecast' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_592719170da645d184cf8159"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_9d2da780fe984ab182c4c62f",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"产品A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回400 Bad Request，参数无效。让我检查一下函数定义：\n\ncorporate_finance_revenue_forecast:\n- company: string, required\n- product: string, required\n- sales_units_increase_percentage: integer, optional\n\n我传的参数看起来是对的。可能是公司名或产品名的格式问题？也许应该用 \"XYZ\" 而不是 \"XYZ公司\"，产品用 \"A\" 而不是 \"产品A\"？或者也许这个工具内部需要先获取价格？\n\n另一个可能是这个工具内部调用失败（比如它不认识这个公司/产品组合），返回400。我可以尝试用英文或不同的名称。用户说\"XYZ公司\"和\"产品A\"。也许系统里公司名是\"XYZ\"，产品是\"产品A\"。\n\n我可以先调用 corporate_finance_product_price 获取价格，验证公司和产品名称是否被接受。这两个调用无依赖，但现在只需要重试。让我先尝试 revenue_forecast 用 company=\"XYZ\", product=\"产品A\"。或者先查价格来确认名称。\n\n稳妥做法：并行调用 product_price（company=XYZ公司, product=产品A）和重试 revenue_forecast？但如果名称错了，两个都失败。先单独试 revenue_forecast 用 XYZ。\n\n其实错误信息是\"参数无效。请检查函数定义后重试\"，可能指的是参数类型问题，比如 sales_units_increase_percentage 需要 integer，我传了10是integer，没问题。也许问题在于它要求所有参数包括可选的？我已经传了全部。也许 company 应是 \"XYZ\"。\n\n让我重试，company 用 \"XYZ\"。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

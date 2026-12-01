@@ -1,0 +1,151 @@
+{
+  "id": "multiple_38_tr",
+  "source_id": "multiple_38",
+  "locale": "tr",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "tr_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1262,
+  "total_output_tokens": 288,
+  "total_latency_s": 10.890253067016602,
+  "estimated_cost_usd": 0.006214600000000001,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Nyu York şehrindeki kütüphane şubelerinde 'Simyacı' adlı kitabı bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.search_book": {
+        "book_name": [
+          "Simyacı"
+        ],
+        "city": [
+          "Nyu York",
+          "Nyu York, Nyu York",
+          "Nyu York Şehri"
+        ],
+        "availability": [
+          "",
+          false
+        ],
+        "genre": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"name\": \"library_search_book\", \"arguments\": {\"book_name\": \"Simyacı\", \"city\": \"Nyu York\", \"availability\": false}}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 528,
+      "output_tokens": 164,
+      "latency_s": 9.372347354888916,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_search_book",
+          "arguments": {
+            "book_name": "Simyacı",
+            "city": "Nyu York",
+            "availability": false
+          },
+          "id": "call_2a7674b1bd6f4a01afcc269c"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_book": {
+            "book_name": "Simyacı",
+            "city": "Nyu York",
+            "availability": false
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 734,
+      "output_tokens": 124,
+      "latency_s": 1.5179057121276855,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Nyu York şehrindeki kütüphane şubelerinde 'Simyacı' adlı kitabı bul."
+    },
+    {
+      "content": "{\"name\": \"library_search_book\", \"arguments\": {\"book_name\": \"Simyacı\", \"city\": \"Nyu York\", \"availability\": false}}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond tool call exactly. User Turkish: Find book 'Simyacı' at library branches in Nyu York city. Should library_search_book book_name Simyacı city Nyu York. availability unspecified false optional? Should pass false or omit? Tool parameters availability optional? Schema shows required? availability description but not listed required. Should call exact. Could use false default. User wants all branches, not only available. So availability false. No genre. City \"Nyu York\" preserving user spelling likely. Make sure identify title Simyacı. Call search."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_2a7674b1bd6f4a01afcc269c",
+          "function": {
+            "arguments": "{\"book_name\": \"Simyacı\", \"city\": \"Nyu York\", \"availability\": false}",
+            "name": "library_search_book"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to correct a prior mistake where the response was raw json not tool. Must actually call function via tool. Should call functions.library_search_book. availability false. City Nyu York. Do that."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

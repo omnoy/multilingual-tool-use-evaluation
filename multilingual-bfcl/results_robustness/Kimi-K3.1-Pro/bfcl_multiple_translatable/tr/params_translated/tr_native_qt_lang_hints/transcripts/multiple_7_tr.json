@@ -1,0 +1,143 @@
+{
+  "id": "multiple_7_tr",
+  "source_id": "multiple_7",
+  "locale": "tr",
+  "localization_level": "native_qt_lang_hints",
+  "benchmark": "tr_native_qt_lang_hints",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": true,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 477,
+  "total_output_tokens": 721,
+  "total_latency_s": 7.910903215408325,
+  "estimated_cost_usd": 0.0093886,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Son on yılda Vaşington eyaletindeki geyik nüfusunun artışı ve geyiklerin ormanlık alanlar üzerindeki etkisi nasıl değerlendirilebilir?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "wildlife_population.assess_growth": {
+        "species": [
+          "geyik",
+          "Geyik"
+        ],
+        "location": [
+          "Vaşington eyaleti",
+          "Vaşington"
+        ],
+        "duration": [
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "Her iki değerlendirmeyi de yapmak için ilgili fonksiyonları çağırıyorum:"
+      ],
+      "tool_calls": [
+        {
+          "name": "wildlife_population_assess_growth",
+          "arguments": {
+            "species": "geyik",
+            "location": "Vaşington eyaleti",
+            "duration": 10
+          },
+          "id": "call_942e1fafb27e491989451cf9"
+        },
+        {
+          "name": "ecological_impact_analyze",
+          "arguments": {
+            "species": "geyik",
+            "ecosystem": "ormanlık alanlar",
+            "location": "Vaşington eyaleti",
+            "timeframe": 10
+          },
+          "id": "call_63f7150c476249108111bc56"
+        }
+      ],
+      "decoded": [
+        {
+          "wildlife_population_assess_growth": {
+            "species": "geyik",
+            "location": "Vaşington eyaleti",
+            "duration": 10
+          }
+        },
+        {
+          "ecological_impact_analyze": {
+            "species": "geyik",
+            "ecosystem": "ormanlık alanlar",
+            "location": "Vaşington eyaleti",
+            "timeframe": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 477,
+      "output_tokens": 721,
+      "latency_s": 7.910903215408325,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": true,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Son on yılda Vaşington eyaletindeki geyik nüfusunun artışı ve geyiklerin ormanlık alanlar üzerindeki etkisi nasıl değerlendirilebilir?"
+    },
+    {
+      "content": "Her iki değerlendirmeyi de yapmak için ilgili fonksiyonları çağırıyorum:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_942e1fafb27e491989451cf9",
+          "function": {
+            "arguments": "{\"species\": \"geyik\", \"location\": \"Vaşington eyaleti\", \"duration\": 10}",
+            "name": "wildlife_population_assess_growth"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_63f7150c476249108111bc56",
+          "function": {
+            "arguments": "{\"species\": \"geyik\", \"ecosystem\": \"ormanlık alanlar\", \"location\": \"Vaşington eyaleti\", \"timeframe\": 10}",
+            "name": "ecological_impact_analyze"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ],
+      "reasoning_content": "Kullanıcı Türkçe yazıyor ve şunu soruyor: \"Son on yılda Vaşington eyaletindeki geyik nüfusunun artışı ve geyiklerin ormanlık alanlar üzerindeki etkisi nasıl değerlendirilebilir?\"\n\nİki fonksiyonum var:\n1. `wildlife_population_assess_growth` - belirli bir türün belirli bir yerde belirli bir süre boyunca nüfus artışını değerlendirir. Parametreler: species (Türkçe), location (Türkçe), duration (yıl olarak tam sayı).\n2. `ecological_impact_analyze` - bir türün belirli bir ekosistem üzerindeki etkisini analiz eder. Parametreler: species (Türkçe), ecosystem (Türkçe), location (Türkçe), timeframe (yıl, varsayılan 5).\n\nKullanıcı her iki değerlendirmeyi de istiyor: 10 yıllık nüfus artışı ve ormanlık alanlar üzerindeki etki. Her iki fonksiyonu da çağırmalıyım, bağımsız oldukları için aynı blokta.\n\nParametreler:\n- wildlife_population_assess_growth: species = \"geyik\", location = \"Vaşington eyaleti\", duration = 10.\n- ecological_impact_analyze: species = \"geyik\", ecosystem = \"ormanlık alanlar\", location = \"Vaşington eyaleti\", timeframe = 10 (kullanıcı son on yılı belirtti, bu yüzden etki analizi için de 10 yıl uygun; varsayılan 5 ama kullanıcı 10 yıllık dönemi kastediyor).\n\nAraç tanımlarına göre location ve species Türkçe olmalı. \"Vaşington eyaleti\" Türkçe, uygun. \"geyik\" Türkçe. ecosystem \"ormanlık alanlar\" Türkçe.\n\nHer iki çağrıyı aynı blokta yapayım."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

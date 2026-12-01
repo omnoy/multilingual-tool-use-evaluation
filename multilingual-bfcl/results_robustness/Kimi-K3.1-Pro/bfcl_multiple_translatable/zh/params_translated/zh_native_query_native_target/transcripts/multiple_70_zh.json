@@ -1,0 +1,167 @@
+{
+  "id": "multiple_70_zh",
+  "source_id": "multiple_70",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1142,
+  "total_output_tokens": 267,
+  "total_latency_s": 3.57753849029541,
+  "estimated_cost_usd": 0.0056971,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "18世纪法国有哪些国王？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "european_history.get_monarchs": {
+        "country": [
+          "法国"
+        ],
+        "century": [
+          18
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "european_history_get_monarchs",
+          "arguments": {
+            "country": "France",
+            "century": 18
+          },
+          "id": "call_390c562ec5bc4a8aaea5f7d3"
+        }
+      ],
+      "decoded": [
+        {
+          "european_history_get_monarchs": {
+            "country": "France",
+            "century": 18
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'european_history_get_monarchs' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 473,
+      "output_tokens": 130,
+      "latency_s": 1.6536509990692139,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "european_history_get_monarchs",
+          "arguments": {
+            "country": "法国",
+            "century": 18
+          },
+          "id": "call_b8ca287f12454b83bcd478b3"
+        }
+      ],
+      "decoded": [
+        {
+          "european_history_get_monarchs": {
+            "country": "法国",
+            "century": 18
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 669,
+      "output_tokens": 137,
+      "latency_s": 1.9238874912261963,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "18世纪法国有哪些国王？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_390c562ec5bc4a8aaea5f7d3",
+          "function": {
+            "arguments": "{\"country\": \"France\", \"century\": 18}",
+            "name": "european_history_get_monarchs"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问18世纪法国有哪些国王。需要用工具查询法国、18世纪的君主。直接调用 european_history_get_monarchs country France century 18。需要用中文理解，但工具参数国家名可能用 France。最后依据工具结果用中文回答。注意世纪整数18代表1700s。调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'european_history_get_monarchs' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_390c562ec5bc4a8aaea5f7d3"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b8ca287f12454b83bcd478b3",
+          "function": {
+            "arguments": "{\"country\": \"法国\", \"century\": 18}",
+            "name": "european_history_get_monarchs"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "错误是参数无效。国家也许需要中文？工具定义国家名字符串，世纪整数。400 可能只支持特定国家名，比如 \"French\"？需要检查？没有其他说明。通常这类工具用国家英文名和世纪，应该可行。可能期望 country \"法国\"？尝试使用中文国家名。既然用户用中文。重试。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

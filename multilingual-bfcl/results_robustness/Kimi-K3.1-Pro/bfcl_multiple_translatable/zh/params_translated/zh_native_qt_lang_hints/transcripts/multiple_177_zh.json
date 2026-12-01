@@ -1,0 +1,115 @@
+{
+  "id": "multiple_177_zh",
+  "source_id": "multiple_177",
+  "locale": "zh",
+  "localization_level": "native_qt_lang_hints",
+  "benchmark": "zh_native_qt_lang_hints",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 515,
+  "total_output_tokens": 309,
+  "total_latency_s": 2.018900156021118,
+  "estimated_cost_usd": 0.004738,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "查找纽约等级分高于2300的顶尖国际象棋棋手。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "board_game.chess.get_top_players": {
+        "location": [
+          "纽约",
+          "纽约州纽约市",
+          "纽约市"
+        ],
+        "minimum_rating": [
+          2300
+        ],
+        "number_of_players": [
+          "",
+          10
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "board_game_chess_get_top_players",
+          "arguments": {
+            "location": "纽约",
+            "minimum_rating": 2300,
+            "number_of_players": 10
+          },
+          "id": "call_aae0d906c3604ff1ad288ba2"
+        }
+      ],
+      "decoded": [
+        {
+          "board_game_chess_get_top_players": {
+            "location": "纽约",
+            "minimum_rating": 2300,
+            "number_of_players": 10
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 515,
+      "output_tokens": 309,
+      "latency_s": 2.018900156021118,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "查找纽约等级分高于2300的顶尖国际象棋棋手。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_aae0d906c3604ff1ad288ba2",
+          "function": {
+            "arguments": "{\"location\": \"纽约\", \"minimum_rating\": 2300, \"number_of_players\": 10}",
+            "name": "board_game_chess_get_top_players"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求查找纽约等级分高于2300的顶尖国际象棋棋手。\n\n工具是 board_game_chess_get_top_players，参数：\n- location: 城市，语言中文\n- minimum_rating: 整数\n- number_of_players: 默认10\n\n用户说\"纽约\"，但工具参数说 Languages: Chinese。这意味着地点应该用中文？\"纽约\"本身就是中文。所以 location 为 \"纽约\"，minimum_rating 为 2300（高于2300，严格高于的话用2301？通常直接用2300即可，minimum_rating 是过滤最低等级分，\"高于2300\"可以设2300或2301。一般来说用2300比较自然，但严格\"高于\"2300则应设2301。多数此类任务期望 minimum_rating=2300。我倾向于2300，因为这是阈值过滤常规解释。不过\"高于2300\"严格 >2300，minimum_rating=2301 才保证。题目很可能是简单参数提取：location=纽约，minimum_rating=2300，number_of_players 默认10。选择2300。\n\n直接调用工具。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,166 @@
+{
+  "id": "multiple_196_de",
+  "source_id": "multiple_196",
+  "locale": "de",
+  "localization_level": "native_query_native_target",
+  "benchmark": "de_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1568,
+  "total_output_tokens": 438,
+  "total_latency_s": 4.181165933609009,
+  "estimated_cost_usd": 0.008643399999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Wie heißen die Proteine, die in der Plasmamembran vorkommen?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "cellbio.get_proteins": {
+        "cell_compartment": [
+          "Plasmamembran"
+        ],
+        "include_description": [
+          "",
+          false
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "plasma membrane",
+            "include_description": false
+          },
+          "id": "call_4eecd975d22345d5a139a3af"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "plasma membrane",
+            "include_description": false
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: ungültige Parameter für die Funktion 'cellbio_get_proteins'. Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.",
+      "input_tokens": 645,
+      "output_tokens": 199,
+      "latency_s": 1.6879544258117676,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "cellbio_get_proteins",
+          "arguments": {
+            "cell_compartment": "Plasmamembran"
+          },
+          "id": "call_ac6c3e4813d047dab1787c6b"
+        }
+      ],
+      "decoded": [
+        {
+          "cellbio_get_proteins": {
+            "cell_compartment": "Plasmamembran"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 923,
+      "output_tokens": 239,
+      "latency_s": 2.493211507797241,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Wie heißen die Proteine, die in der Plasmamembran vorkommen?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_4eecd975d22345d5a139a3af",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"plasma membrane\", \"include_description\": false}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to user in German: \"Wie heißen die Proteine, die in der Plasmamembran vorkommen?\" User wants names of proteins occurring in plasma membrane. Tool cellbio_get_proteins cell_compartment specific cell compartment, include_description optional default false. Should call with cell_compartment likely \"plasma membrane\" perhaps English expected. User asks list of proteins. I'll call exactly specified. Could set {\"cell_compartment\":\"Plasmamembran\"} or \"plasma membrane\". Tool likely underlying database accepts specific names; better \"plasma membrane\". Should have no extra response until result. Use tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: ungültige Parameter für die Funktion 'cellbio_get_proteins'. Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.",
+      "tool_call_id": "call_4eecd975d22345d5a139a3af"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ac6c3e4813d047dab1787c6b",
+          "function": {
+            "arguments": "{\"cell_compartment\": \"Plasmamembran\"}",
+            "name": "cellbio_get_proteins"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got 400 invalid params. Should retry. Perhaps include_description shouldn't be included? Description says default false but schema boolean. Cell compartment perhaps \"Plasmamembran\" German? Or \"plasma_membrane\"? Should understand likely dataset tool expects \"Plasma membrane\" exactly? Invalid parameters generic could be because cell_compartment values enumerated unknown? Perhaps retry \"Plasmamembran\" since user German? Tools often benchmark generated with specific compartment examples: \"mitochondrial matrix\", \"nucleus\", etc. I'll inspect no further. Could call {\"cell_compartment\":\"Plasmamembran\"} with no include_description. Tool says 400 Bad Request in German \"ungültige Parameter für die Funktion ... Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.\" Could indicate tool parser expected only required, optional mishandled? Use German exact."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

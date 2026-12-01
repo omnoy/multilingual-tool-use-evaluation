@@ -1,0 +1,182 @@
+{
+  "id": "multiple_166_zh",
+  "source_id": "multiple_166",
+  "locale": "zh",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "zh_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1250,
+  "total_output_tokens": 442,
+  "total_latency_s": 3.7515957355499268,
+  "estimated_cost_usd": 0.007958,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "帮我找一场本周末在洛杉矶举办、票价便宜的古典音乐会。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "concert.search": {
+        "genre": [
+          "古典音乐"
+        ],
+        "location": [
+          "洛杉矶"
+        ],
+        "date": [
+          "本周末",
+          "周末"
+        ],
+        "price_range": [
+          "cheap"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "concert_search",
+          "arguments": {
+            "genre": "古典",
+            "location": "洛杉矶",
+            "date": "本周末",
+            "price_range": "cheap"
+          },
+          "id": "call_fc193277cab74792971d8ac7"
+        }
+      ],
+      "decoded": [
+        {
+          "concert_search": {
+            "genre": "古典",
+            "location": "洛杉矶",
+            "date": "本周末",
+            "price_range": "cheap"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'concert_search' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 515,
+      "output_tokens": 162,
+      "latency_s": 1.5928082466125488,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "concert_search",
+          "arguments": {
+            "genre": "古典音乐",
+            "location": "洛杉矶",
+            "date": "本周末",
+            "price_range": "cheap"
+          },
+          "id": "call_7d548d2df0334509ba3efbec"
+        }
+      ],
+      "decoded": [
+        {
+          "concert_search": {
+            "genre": "古典音乐",
+            "location": "洛杉矶",
+            "date": "本周末",
+            "price_range": "cheap"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 735,
+      "output_tokens": 280,
+      "latency_s": 2.158787488937378,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "帮我找一场本周末在洛杉矶举办、票价便宜的古典音乐会。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_fc193277cab74792971d8ac7",
+          "function": {
+            "arguments": "{\"genre\": \"古典\", \"location\": \"洛杉矶\", \"date\": \"本周末\", \"price_range\": \"cheap\"}",
+            "name": "concert_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求：帮我找一场本周末在洛杉矶举办、票价便宜的古典音乐会。\n\n映射工具 concert_search：\n- genre: 古典 (中文；工具参数语言中文， location 城市 洛杉矶, date 本周末, price_range cheap (枚举必须英文 cheap))\n需要调用。然后可能工具返回结果。只需正确函数调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'concert_search' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_fc193277cab74792971d8ac7"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7d548d2df0334509ba3efbec",
+          "function": {
+            "arguments": "{\"genre\": \"古典音乐\", \"location\": \"洛杉矶\", \"date\": \"本周末\", \"price_range\": \"cheap\"}",
+            "name": "concert_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need handle tool error. Should determine invalid cause perhaps location/genre language? I called exact enum etc. Should retry check definition. All fields required yes. date 本周末 genre 古典 location 洛杉矶 price_range cheap. Tool says bad request invalid parameters, perhaps expects genre \"古典音乐\" not \"古典\"? Or location English? Definition says 语言：中文。 Could be date needs actual date string? It accepts 本周末. Why invalid? Should inspect possibilities. This is simulated API tools. Often if call rejected, adapt parameters likely enum expects \"cheap\" which used. Could be concert_search tool schema has location city in Chinese, genre Chinese. 洛杉矶 valid. The request exactly fits. Perhaps date \"本周末\" acceptable. Could be genre should be \"古典音乐\" (classical) to match backend. I can retry with \"古典音乐\". Should have no extra response? I should call again."
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

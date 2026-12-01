@@ -1,0 +1,150 @@
+{
+  "id": "multiple_38_de",
+  "source_id": "multiple_38",
+  "locale": "de",
+  "localization_level": "native_query_native_target",
+  "benchmark": "de_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 1015,
+  "total_output_tokens": 212,
+  "total_latency_s": 2.9118435382843018,
+  "estimated_cost_usd": 0.0047725,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Finde das Buch „Der Alchimist“ in den Bibliotheksfilialen der Stadt New York."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.search_book": {
+        "book_name": [
+          "Der Alchimist"
+        ],
+        "city": [
+          "New York",
+          "New York, NY",
+          "Stadt New York",
+          "NY"
+        ],
+        "availability": [
+          "",
+          false
+        ],
+        "genre": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [
+        "{\"book_name\": \"Der Alchimist\", \"city\": \"New York\"}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 424,
+      "output_tokens": 125,
+      "latency_s": 1.5749869346618652,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_search_book",
+          "arguments": {
+            "book_name": "Der Alchimist",
+            "city": "New York"
+          },
+          "id": "call_ad56db3dd30e4e6587bc499c"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_book": {
+            "book_name": "Der Alchimist",
+            "city": "New York"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 591,
+      "output_tokens": 87,
+      "latency_s": 1.3368566036224365,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Finde das Buch „Der Alchimist“ in den Bibliotheksfilialen der Stadt New York."
+    },
+    {
+      "content": "{\"book_name\": \"Der Alchimist\", \"city\": \"New York\"}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I need respond with correct function call exactly as tool definitions. User German: \"Finde das Buch 'Der Alchimist' in den Bibliotheksfilialen der Stadt New York.\" Should search book in city New York. library_search_book book_name \"Der Alchimist\", city \"New York\". Availability? User says find, no availability explicitly. Default false or omitted. So call tool. Should not respond prose. Call library_search_book."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ad56db3dd30e4e6587bc499c",
+          "function": {
+            "arguments": "{\"book_name\": \"Der Alchimist\", \"city\": \"New York\"}",
+            "name": "library_search_book"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need actually make the tool call via the namespace, not output JSON manually. Availability optional omitted."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

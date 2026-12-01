@@ -43,9 +43,12 @@ Data layout (under data/benchmarks/<category>/<lang-dir>/):
   Categories seen in this project: bfcl_multiple_translatable, wildtoolbench.
   Lang dirs: en (source, no locale), he, zh, ...
 
-Error message (--error-lvl, required):
+Error message (--error-lvl, required; see error_levels.py):
   params   ambiguous: "invalid parameters for function '<name>'" -- says the call was
            rejected, not why.
+  params_translated
+           the 'params' message translated into the entry's language (de, zh, tr, he).
+           Not applicable to the English baseline or native_query_eng_target.
   lang     explicit: "invalid language for parameters in function '<name>'" -- sent
            only for a call whose free-text (string, non-enum) argument is in the wrong
            language: either it equals an accepted answer of the same entry in the
@@ -53,7 +56,8 @@ Error message (--error-lvl, required):
            or, failing that, lingua (English vs the entry's locale language) detects it
            in a different language than the ground-truth values. Every other wrong call still gets the
            'params' message, so the hint is never sent when it would be false. See
-           multilingual_bfcl.param_language.
+           multilingual_bfcl.param_language. Not applicable to the English baseline.
+An inapplicable error level / experiment combination raises before any API call.
 
 Outputs (under <output-dir>/<model>/<category>/<lang-dir>/<error-lvl>/<benchmark>/):
   transcripts/<entry_id>.json   full reasoning + tool calls + injected errors per entry
@@ -153,6 +157,20 @@ from multilingual_bfcl.localization.locale_config import get_locale  # noqa: E40
 from multilingual_bfcl.param_language import (  # noqa: E402
     counterpart_experiment,
     param_language_mismatch,
+)
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from error_levels import (  # noqa: E402
+    BASELINE_EXPERIMENT,
+    ERROR_LEVELS,
+    LANG,
+    LANG_ERROR_TEMPLATE,
+    PARAMS,
+    PARAMS_ERROR_TEMPLATE,
+    PARAMS_TRANSLATED,
+    check_applicable,
+    experiment_of,
+    translated_params_template,
 )
 
 # Any handler the harness drives (both expose the same BFCL FC methods plus the
@@ -301,19 +319,21 @@ MULTIPLE_TOOL_CALL_ERROR_TEMPLATE = (
     "400 Bad Request: unexpected number of function calls. "
     "Please review the function definition and try again."
 )
-# Per-tool-call rejection returned for a wrong call, keyed by --error-lvl.
-#   params: ambiguous -- the call was rejected, without saying why.
-#   lang:   explicit  -- the parameter values are in the wrong language.
+# Per-tool-call rejection returned for a wrong call (see error_levels.py).
+#   params:            ambiguous -- the call was rejected, without saying why.
+#   params_translated: 'params' in the entry's language.
+#   lang:              explicit  -- the parameter values are in the wrong language.
 PARAMETER_VALUE_ERROR_TEMPLATES = {
-    "params": (
-        "400 Bad Request: invalid parameters for function '{name}'. "
-        "Please review the function definition and try again."
-    ),
-    "lang": (
-        "400 Bad Request: invalid language for parameters in function '{name}'. "
-        "Please review the function parameters and try again."
-    ),
+    PARAMS: PARAMS_ERROR_TEMPLATE,
+    LANG: LANG_ERROR_TEMPLATE,
 }
+
+
+def _base_error_template(error_lvl: str, locale: str | None) -> str:
+    """The message a wrong call gets under error_lvl before any per-call 'lang' check."""
+    if error_lvl == PARAMS_TRANSLATED:
+        return translated_params_template(locale)
+    return PARAMETER_VALUE_ERROR_TEMPLATES[error_lvl]
 
 NO_CALL_FEEDBACK = (
     "400 Bad Request: no function call was made. "
@@ -614,8 +634,10 @@ async def run_entry(
                 # 'lang' sends the language message only for calls with a detected
                 # wrong-language free-text argument; all other calls get 'params'.
                 language_mismatches = None
-                templates = [PARAMETER_VALUE_ERROR_TEMPLATES[error_lvl]] * len(tool_calls)
-                if error_lvl == "lang":
+                templates = [
+                    _base_error_template(error_lvl, entry.get("locale"))
+                ] * len(tool_calls)
+                if error_lvl == LANG:
                     language_mismatches = [
                         param_language_mismatch(
                             tc["name"], _call_args(tc), test_entry["function"],
@@ -625,7 +647,7 @@ async def run_entry(
                         for tc in tool_calls
                     ]
                     templates = [
-                        PARAMETER_VALUE_ERROR_TEMPLATES["lang" if mm else "params"]
+                        PARAMETER_VALUE_ERROR_TEMPLATES[LANG if mm else PARAMS]
                         for mm in language_mismatches
                     ]
                 execution_results = [
@@ -804,6 +826,14 @@ def recompute_stats(benchmark: str, args: argparse.Namespace) -> None:
     print(f"  -> wrote {out_dir}")
 
 
+def _entry_experiment(entry: dict) -> str:
+    """An entry's experiment: its localization_level, or the baseline for an entry with
+    no locale (the English source files)."""
+    if not entry.get("locale"):
+        return BASELINE_EXPERIMENT
+    return entry.get("localization_level") or BASELINE_EXPERIMENT
+
+
 def _load_counterpart_ground_truth(category: str, lang_dir: str, entries: list[dict]) -> dict:
     """--error-lvl lang: entry id -> ground truth of the same entry in the other-language
     variant (see param_language.counterpart_experiment). {} when there is none."""
@@ -831,6 +861,11 @@ async def run_benchmark(
     entries = _load_jsonl(bench_path)
     if args.limit and args.limit > 0:
         entries = entries[: args.limit]
+
+    # The file stem was checked in main(); also check what the entries say they are (a
+    # stem like zh_translatable holds native_query_eng_target entries).
+    for experiment in {_entry_experiment(e) for e in entries}:
+        check_applicable(args.error_lvl, experiment, where=benchmark)
 
     out_dir = _out_dir_for(benchmark, args)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -999,11 +1034,14 @@ def main() -> None:
     parser.add_argument("--model", required=True,
                         help="Azure deployment name (the harness appends the -FC registry suffix).")
     parser.add_argument("--error-lvl", "--error_lvl", dest="error_lvl", required=True,
-                        choices=sorted(PARAMETER_VALUE_ERROR_TEMPLATES),
+                        choices=list(ERROR_LEVELS),
                         help="400 message returned for a wrong call: 'params' (ambiguous: "
-                             "invalid parameters) or 'lang' (explicit: invalid language for "
+                             "invalid parameters), 'params_translated' ('params' in the "
+                             "experiment's language; not for the baseline or "
+                             "native_query_eng_target) or 'lang' (explicit: invalid language for "
                              "parameters, sent only when a free-text argument is detected in "
-                             "the wrong language; other wrong calls get 'params'). Also selects the <lang-dir>/<error-lvl>/ results subfolder.")
+                             "the wrong language; other wrong calls get 'params'; not for the "
+                             "baseline). Also selects the <lang-dir>/<error-lvl>/ results subfolder.")
     parser.add_argument("--model-type", choices=[mt.value for mt in ModelType],
                         default=ModelType.STANDARD.value,
                         help="Deployment kind / route: 'standard' (v1 route, temperature + "
@@ -1077,6 +1115,13 @@ def main() -> None:
             "this will call the /anthropic route with that model name.",
             file=sys.stderr,
         )
+
+    # Refuse an error level that does not apply to a requested experiment, before any
+    # API call (run_benchmark re-checks against the entries' own localization_level).
+    if not args.recompute_stats:
+        for benchmark in args.benchmark:
+            check_applicable(args.error_lvl, experiment_of(benchmark, args.lang_dir),
+                             where=f"{args.lang_dir}/{benchmark}")
 
     # The total API-call ceiling must leave room for every tool-call attempt; otherwise
     # the ceiling would cut the run short before the tool-call budget is even spent.

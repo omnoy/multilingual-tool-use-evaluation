@@ -1,0 +1,168 @@
+{
+  "id": "multiple_75_he",
+  "source_id": "multiple_75",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1162,
+  "total_output_tokens": 456,
+  "total_latency_s": 3.875771999359131,
+  "estimated_cost_usd": 0.0079166,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "איזה צבע צבע הוא הפופולרי ביותר כיום לסלונים?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "paint_color.trends": {
+        "room": [
+          "סלון"
+        ],
+        "period": [
+          "",
+          "Daily"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "paint_color_trends",
+          "arguments": {
+            "room": "living room",
+            "period": "Daily"
+          },
+          "id": "call_30e9317c0acc4551949c33d7"
+        }
+      ],
+      "decoded": [
+        {
+          "paint_color_trends": {
+            "room": "living room",
+            "period": "Daily"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'paint_color_trends'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "input_tokens": 446,
+      "output_tokens": 186,
+      "latency_s": 1.8775577545166016,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "paint_color_trends",
+          "arguments": {
+            "room": "סלון",
+            "period": "Daily"
+          },
+          "id": "call_0d42d834e21c406c95df4fcc"
+        }
+      ],
+      "decoded": [
+        {
+          "paint_color_trends": {
+            "room": "סלון",
+            "period": "Daily"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 716,
+      "output_tokens": 270,
+      "latency_s": 1.9982142448425293,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "איזה צבע צבע הוא הפופולרי ביותר כיום לסלונים?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_30e9317c0acc4551949c33d7",
+          "function": {
+            "arguments": "{\"room\": \"living room\", \"period\": \"Daily\"}",
+            "name": "paint_color_trends"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to Hebrew question. Should understand: \"איזה צבע צבע הוא הפופולרי ביותר כיום לסלונים?\" likely asks \"What paint color is most popular today for living rooms?\" Tool paint_color_trends room type room, period default daily. I'll call exactly. User says respond correct function call exactly as specified. Should have tool call room \"living room\" perhaps Hebrew? Tool likely expected English. I have done. Should have no extra. Use period \"Daily\" because \"כיום\" today. Room \"living room\"."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'paint_color_trends'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "tool_call_id": "call_30e9317c0acc4551949c33d7"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_0d42d834e21c406c95df4fcc",
+          "function": {
+            "arguments": "{\"room\": \"סלון\", \"period\": \"Daily\"}",
+            "name": "paint_color_trends"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool returned 400 invalid params. Should retry? Must correct function call exactly. Perhaps room in Hebrew? Should think. Tool definition room string no enum. Error could because period? Says default Daily valid. \"living room\" should be valid normally but not specified. Could use \"סלון\" in Hebrew? User says living rooms plural. This environment sometimes tools want exact values? Should infer from function. paint_color_trends: room Type of room. period default Daily. My params valid according to given definition. Why 400? Could be tool only accepts rooms specific e.g. \"Living Room\" case? Should retry with Hebrew? I should call with \"סלון\". Since user language Hebrew and errors Hebrew, tool backend might expect Hebrew room names. Could also omit period as optional? Yet explicit daily should be valid. Perhaps 400 intentionally injected? Should try alternative. I should not simply respond unable. Make one or two attempts. Function call exact. Use room \"סלון\", period \"Daily\"."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

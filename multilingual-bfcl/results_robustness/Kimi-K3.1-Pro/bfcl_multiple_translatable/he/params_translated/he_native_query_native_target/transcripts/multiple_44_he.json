@@ -1,0 +1,167 @@
+{
+  "id": "multiple_44_he",
+  "source_id": "multiple_44",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1206,
+  "total_output_tokens": 365,
+  "total_latency_s": 3.642362356185913,
+  "estimated_cost_usd": 0.0069713,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "כמה אשקול על מאדים אם המשקל שלי על כדור הארץ הוא 70 ק\"ג?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "calculate.weight_in_space": {
+        "weight_earth_kg": [
+          70
+        ],
+        "planet": [
+          "מאדים"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_weight_in_space",
+          "arguments": {
+            "weight_earth_kg": 70,
+            "planet": "Mars"
+          },
+          "id": "call_3d15831223424dccb07d0d56"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_weight_in_space": {
+            "weight_earth_kg": 70,
+            "planet": "Mars"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'calculate_weight_in_space'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "input_tokens": 482,
+      "output_tokens": 158,
+      "latency_s": 1.553544044494629,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calculate_weight_in_space",
+          "arguments": {
+            "weight_earth_kg": 70,
+            "planet": "מאדים"
+          },
+          "id": "call_1bace07563fa4566ac33c0bb"
+        }
+      ],
+      "decoded": [
+        {
+          "calculate_weight_in_space": {
+            "weight_earth_kg": 70,
+            "planet": "מאדים"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 724,
+      "output_tokens": 207,
+      "latency_s": 2.088818311691284,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "כמה אשקול על מאדים אם המשקל שלי על כדור הארץ הוא 70 ק\"ג?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_3d15831223424dccb07d0d56",
+          "function": {
+            "arguments": "{\"weight_earth_kg\": 70, \"planet\": \"Mars\"}",
+            "name": "calculate_weight_in_space"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to respond in Hebrew? User asks \"How much will I weigh on Mars if my weight on Earth is 70 kg?\" I'll call correct function calculate_weight_in_space with planet Mars, weight_earth_kg 70. Exactly as specified. I should tool call. Should consider Hebrew planet accepted likely \"Mars\" or \"מאדים\"? Tool description English planet string. Use \"Mars\". No need conversions. Call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'calculate_weight_in_space'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "tool_call_id": "call_3d15831223424dccb07d0d56"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_1bace07563fa4566ac33c0bb",
+          "function": {
+            "arguments": "{\"weight_earth_kg\": 70, \"planet\": \"מאדים\"}",
+            "name": "calculate_weight_in_space"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got bad request Hebrew invalid params. Should determine planet accepted perhaps \"mars\" lowercase? Tool spec says planet string, weight integer. Correct. Could be expected Hebrew \"מאדים\"? Should retry. I should inspect likely synthetic tool requiring planet values? It says Calculate your weight on different planets. Could be case sensitivity. Error generic. I must try appropriate. Use \"mars\" perhaps. Many examples functions planet accepts \"Mars\". Yet bad request perhaps Hebrew tool implementation expects \"מאדים\". Should infer. Could be tool mismatched due weight integer 70 valid. JSON includes both. Could planet should be \"מאדים\" Hebrew. I'll call Hebrew."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

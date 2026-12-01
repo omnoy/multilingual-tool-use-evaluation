@@ -1,0 +1,169 @@
+{
+  "id": "multiple_63_zh",
+  "source_id": "multiple_63",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 987,
+  "total_output_tokens": 270,
+  "total_latency_s": 3.9041290283203125,
+  "estimated_cost_usd": 0.0053751,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "纽约未来一周的空气质量指数会是多少？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "air_quality_forecast": {
+        "location": [
+          "纽约",
+          "纽约州纽约市",
+          "纽约市"
+        ],
+        "days": [
+          7
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "air_quality_forecast",
+          "arguments": {
+            "location": "New York",
+            "days": 7
+          },
+          "id": "call_39802fc26f7e4af5a4c69768"
+        }
+      ],
+      "decoded": [
+        {
+          "air_quality_forecast": {
+            "location": "New York",
+            "days": 7
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'air_quality_forecast' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 407,
+      "output_tokens": 113,
+      "latency_s": 1.7872138023376465,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "air_quality_forecast",
+          "arguments": {
+            "location": "纽约",
+            "days": 7
+          },
+          "id": "call_b6e99d2241ff41ec96f01718"
+        }
+      ],
+      "decoded": [
+        {
+          "air_quality_forecast": {
+            "location": "纽约",
+            "days": 7
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 580,
+      "output_tokens": 157,
+      "latency_s": 2.116915225982666,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "纽约未来一周的空气质量指数会是多少？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_39802fc26f7e4af5a4c69768",
+          "function": {
+            "arguments": "{\"location\": \"New York\", \"days\": 7}",
+            "name": "air_quality_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户问纽约未来一周的空气质量指数。需要用中文理解请求并调用正确的函数。应调用 air_quality_forecast，location 用 New York，days 为 7（一周）。工具定义 location 是 city 字符串。可直接调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'air_quality_forecast' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_39802fc26f7e4af5a4c69768"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b6e99d2241ff41ec96f01718",
+          "function": {
+            "arguments": "{\"location\": \"纽约\", \"days\": 7}",
+            "name": "air_quality_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "需要处理工具报错 400 参数无效。函数定义 days integer location string，我传了 New York 和 7 应该符合。可能位置需要中文“纽约”？或者城市仅支持特定格式？用户是中文，工具说明 location city。天气工具常见可接受中文。需要重试，可能 location=\"纽约\"。我们应根据错误检查定义后重试，参数仍符合。可改为纽约试试。只需调用工具，不解释。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

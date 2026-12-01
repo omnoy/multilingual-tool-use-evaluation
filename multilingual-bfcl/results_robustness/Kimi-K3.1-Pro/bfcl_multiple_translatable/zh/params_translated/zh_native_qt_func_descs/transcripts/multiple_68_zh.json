@@ -1,0 +1,114 @@
+{
+  "id": "multiple_68_zh",
+  "source_id": "multiple_68",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 391,
+  "total_output_tokens": 341,
+  "total_latency_s": 2.0968639850616455,
+  "estimated_cost_usd": 0.0048208,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "我能在纽约公共图书馆找到一本历史小说吗？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "library.search_books": {
+        "location": [
+          "纽约",
+          "纽约州纽约",
+          "纽约市",
+          "纽约州纽约市",
+          "纽约公共图书馆"
+        ],
+        "genre": [
+          "历史小说"
+        ],
+        "title": [
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "library_search_books",
+          "arguments": {
+            "location": "纽约公共图书馆",
+            "genre": "历史小说"
+          },
+          "id": "call_f754dc7e13a145298eb4a1d1"
+        }
+      ],
+      "decoded": [
+        {
+          "library_search_books": {
+            "location": "纽约公共图书馆",
+            "genre": "历史小说"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 391,
+      "output_tokens": 341,
+      "latency_s": 2.0968639850616455,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "我能在纽约公共图书馆找到一本历史小说吗？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f754dc7e13a145298eb4a1d1",
+          "function": {
+            "arguments": "{\"location\": \"纽约公共图书馆\", \"genre\": \"历史小说\"}",
+            "name": "library_search_books"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户用中文问：“我能在纽约公共图书馆找到一本历史小说吗？” 需要理解请求并按工具定义调用正确函数。可用工具：library_search_books(genre, location, title optional), google_books_search(genre,title), openlibrary_books_search(genre,title). 用户明确问纽约公共图书馆，应使用 library_search_books，location 为 \"纽约公共图书馆\" 或 \"New York Public Library\"？工具描述参数是图书馆名称或所在城市。用户中文，但图书馆名称可能用中文也行。genre 应 \"历史小说\" 或 \"historical fiction\"？需要决定。通常这些任务期望函数调用参数可能中文原样？指令：User writes in Chinese, understand request in Chinese and respond with correct function call exactly as specified in tool definitions. 需要调用 library_search_books，genre \"历史小说\", location \"纽约公共图书馆\". title 可省。是否还需要其它搜索？不需要，只问能否在该图书馆找到一本历史小说，使用特定图书馆搜索即可。只需工具调用，无文字。确保 genre required, location required. 可能 location 用 \"New York Public Library\" 更符合工具数据，但用户中文。往年类似 benchmark 预期 location: \"纽约公共图书馆\", genre: \"历史小说\". 工具描述中文，接受中文。直接调用。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

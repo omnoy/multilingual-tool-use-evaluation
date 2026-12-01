@@ -1,0 +1,185 @@
+{
+  "id": "multiple_90_de",
+  "source_id": "multiple_90",
+  "locale": "de",
+  "localization_level": "native_qt_all_cues",
+  "benchmark": "de_native_qt_all_cues",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1252,
+  "total_output_tokens": 481,
+  "total_latency_s": 3.5243775844573975,
+  "estimated_cost_usd": 0.0084111,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Ich suche ein Fischrestaurant in Seattle, das Platz für eine Gruppe von 5 Personen hat."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "restaurant.find_group": {
+        "location": [
+          "Seattle",
+          "Seattle, WA"
+        ],
+        "cuisine": [
+          [
+            "Seafood"
+          ]
+        ],
+        "group_size": [
+          5
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_group",
+          "arguments": {
+            "location": "Seattle, Washington",
+            "group_size": 5,
+            "cuisine": [
+              "Seafood"
+            ]
+          },
+          "id": "call_ca0b1bfe79854b138fe8257d"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_group": {
+            "location": "Seattle, Washington",
+            "group_size": 5,
+            "cuisine": [
+              "Seafood"
+            ]
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: ungültige Parameter für die Funktion 'restaurant_find_group'. Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.",
+      "input_tokens": 509,
+      "output_tokens": 157,
+      "latency_s": 1.3693435192108154,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "restaurant_find_group",
+          "arguments": {
+            "location": "Seattle, WA",
+            "group_size": 5,
+            "cuisine": [
+              "Seafood"
+            ]
+          },
+          "id": "call_742ea17c126e49879199a29c"
+        }
+      ],
+      "decoded": [
+        {
+          "restaurant_find_group": {
+            "location": "Seattle, WA",
+            "group_size": 5,
+            "cuisine": [
+              "Seafood"
+            ]
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 743,
+      "output_tokens": 324,
+      "latency_s": 2.155034065246582,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Ich suche ein Fischrestaurant in Seattle, das Platz für eine Gruppe von 5 Personen hat."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ca0b1bfe79854b138fe8257d",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, Washington\", \"group_size\": 5, \"cuisine\": [\"Seafood\"]}",
+            "name": "restaurant_find_group"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need need respond tool exact. User German: looking fish restaurant in Seattle group 5. restaurant_find_group cuisine Seafood group_size 5 location city/state. Seattle, Washington. Tool says Sprachen Deutsch location city and federal state. Could be \"Seattle, Washington\" or \"Seattle, Bundesstaat Washington\"? Usually location exact. I'll call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: ungültige Parameter für die Funktion 'restaurant_find_group'. Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.",
+      "tool_call_id": "call_ca0b1bfe79854b138fe8257d"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_742ea17c126e49879199a29c",
+          "function": {
+            "arguments": "{\"location\": \"Seattle, WA\", \"group_size\": 5, \"cuisine\": [\"Seafood\"]}",
+            "name": "restaurant_find_group"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool error invalid params, need retry. Could be location requires German: \"Seattle, Washington\" vs \"Seattle, WA\"? \"Die Stadt und der Bundesstaat. Sprachen: Deutsch.\" Perhaps location expected \"Seattle, Washington\" fine. Why invalid? Perhaps array type seafood accepted. group size 5. Tool itself perhaps weird: expecting location German \"Seattle, Washington\" but invalid? Could be \"Seattle, Bundesstaat Washington\". Should assess expected location perhaps \"Seattle, WA\". There is common benchmark tool calls error to fix using German enums? Cuisine enum \"Seafood\" yes. Location \"Seattle, Washington\" conventional. Error perhaps invalid because \"Seafood\" cuisine is okay. Could parameter order irrelevant. Perhaps location must be \"Seattle, WA\" because city and state. \"Sprachen: Deutsch\" suggests location should German: \"Seattle, Washington\". Hmm.\n\nCould call with cuisine []? User Fischrestaurant => Seafood. No.\n\nPerhaps tool schema wants group_size integer, exactly. I gave.\n\nError 400 could be backend service outage? User instructs try again. Try location \"Seattle, WA\"."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

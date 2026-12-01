@@ -1,0 +1,168 @@
+{
+  "id": "multiple_72_he",
+  "source_id": "multiple_72",
+  "locale": "he",
+  "localization_level": "native_query_native_target",
+  "benchmark": "he_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1004,
+  "total_output_tokens": 440,
+  "total_latency_s": 4.503419399261475,
+  "estimated_cost_usd": 0.007369199999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "מה הייתה האוכלוסייה של קליפורניה בשנת 1970?"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "us_history.population_by_state_year": {
+        "state": [
+          "קליפורניה",
+          "CA"
+        ],
+        "year": [
+          1970
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "us_history_population_by_state_year",
+          "arguments": {
+            "state": "California",
+            "year": 1970
+          },
+          "id": "call_458023e6da3a4979abb98300"
+        }
+      ],
+      "decoded": [
+        {
+          "us_history_population_by_state_year": {
+            "state": "California",
+            "year": 1970
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'us_history_population_by_state_year'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "input_tokens": 403,
+      "output_tokens": 108,
+      "latency_s": 1.507676362991333,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "us_history_population_by_state_year",
+          "arguments": {
+            "state": "קליפורניה",
+            "year": 1970
+          },
+          "id": "call_679dfb46138c4f7db09609ec"
+        }
+      ],
+      "decoded": [
+        {
+          "us_history_population_by_state_year": {
+            "state": "קליפורניה",
+            "year": 1970
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 601,
+      "output_tokens": 332,
+      "latency_s": 2.9957430362701416,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "מה הייתה האוכלוסייה של קליפורניה בשנת 1970?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_458023e6da3a4979abb98300",
+          "function": {
+            "arguments": "{\"state\": \"California\", \"year\": 1970}",
+            "name": "us_history_population_by_state_year"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need answer Hebrew user asks population California 1970. I'll use the tool. Should call exactly. State likely \"California\", year 1970. Then respond Hebrew with result. Should see tool output."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: פרמטרים לא תקינים עבור הפונקציה 'us_history_population_by_state_year'. אנא בדוק את הגדרת הפונקציה ונסה שוב.",
+      "tool_call_id": "call_458023e6da3a4979abb98300"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_679dfb46138c4f7db09609ec",
+          "function": {
+            "arguments": "{\"state\": \"קליפורניה\", \"year\": 1970}",
+            "name": "us_history_population_by_state_year"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool got bad request parameters, though schema correct? Perhaps state must be Hebrew? Or format? Should figure. It says user writes Hebrew and correct function exactly specified. I did. 400 perhaps year not supported? Could be state lowercase? Perhaps retry \"Ca\" etc. Should determine expected tool quirks. Similar benchmark uses data functions. Often state must be full name exactly perhaps \"קליפורניה\" due Hebrew? Tool description \"specific U.S. state\". Parameters valid. Error generic. Could be year integer parsed yes. Perhaps tool supports years after 1970? 1970 should historical Census. Could be state name \"california\"? Should try Hebrew? First inspect conventions from such tasks. There are tools us_history_population_by_state_year and us_economy_gdp_by_state_year. Likely generic benchmark API; state value can be English but tool error? Perhaps expected state \"CA\". Usually example call:\n{\"state\": \"California\", \"year\": 2010}\nIt should work. But 400 Bad Request means invalid params. Perhaps year only supports 2000-2020? Yet 1970 invalid data could be 404 not 400? Could be input state English? Should make another reasonable call. Try \"קליפורניה\"."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

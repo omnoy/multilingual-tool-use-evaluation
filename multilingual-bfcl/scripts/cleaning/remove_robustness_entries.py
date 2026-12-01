@@ -55,7 +55,7 @@ def main() -> None:
                              "(multiple_2_de, that language only).")
     parser.add_argument("--lang-dir", nargs="+", default=None,
                         help="Language subfolders to search, e.g. de he. Default: all.")
-    parser.add_argument("--error-lvl", nargs="+", default=None, choices=["lang", "params"],
+    parser.add_argument("--error-lvl", nargs="+", default=None, choices=["lang", "params", "params_translated"],
                         help="Error-level subfolders to search. Default: all.")
     parser.add_argument("--output-dir", default="results_robustness",
                         help="Results root (relative to the package root).")

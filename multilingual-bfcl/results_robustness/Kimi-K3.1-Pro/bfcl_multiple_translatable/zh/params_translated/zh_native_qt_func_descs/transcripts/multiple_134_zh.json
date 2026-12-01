@@ -1,0 +1,175 @@
+{
+  "id": "multiple_134_zh",
+  "source_id": "multiple_134",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1524,
+  "total_output_tokens": 352,
+  "total_latency_s": 3.453982353210449,
+  "estimated_cost_usd": 0.0075531999999999995,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "查询圣迭戈县案件编号为 CA123456 的重罪犯罪记录详情"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "crime_record.get_record": {
+        "case_number": [
+          "CA123456"
+        ],
+        "county": [
+          "圣迭戈",
+          "圣迭戈县"
+        ],
+        "details": [
+          true
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "crime_record_get_record",
+          "arguments": {
+            "case_number": "CA123456",
+            "county": "San Diego",
+            "details": true
+          },
+          "id": "call_764141190cbe4e0f8f2df83f"
+        }
+      ],
+      "decoded": [
+        {
+          "crime_record_get_record": {
+            "case_number": "CA123456",
+            "county": "San Diego",
+            "details": true
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'crime_record_get_record' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 624,
+      "output_tokens": 216,
+      "latency_s": 2.141413927078247,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "crime_record_get_record",
+          "arguments": {
+            "case_number": "CA123456",
+            "county": "圣迭戈县",
+            "details": true
+          },
+          "id": "call_8dc4c7f93c7b4307b7519aa1"
+        }
+      ],
+      "decoded": [
+        {
+          "crime_record_get_record": {
+            "case_number": "CA123456",
+            "county": "圣迭戈县",
+            "details": true
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 900,
+      "output_tokens": 136,
+      "latency_s": 1.3125684261322021,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "查询圣迭戈县案件编号为 CA123456 的重罪犯罪记录详情"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_764141190cbe4e0f8f2df83f",
+          "function": {
+            "arguments": "{\"case_number\": \"CA123456\", \"county\": \"San Diego\", \"details\": true}",
+            "name": "crime_record_get_record"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想查询圣迭戈县案件编号为 CA123456 的重罪犯罪记录详情。我应该使用 crime_record_get_record 函数，county 设为 San Diego（圣迭戈县），case_number 为 CA123456，details 设为 true 因为需要详情。\n\n工具定义 county 参数是犯罪发生所在的县，用中文\"圣迭戈县\"还是英文\"San Diego\"？通常工具调用应该使用英文地名更准确，不过没有明确限制。鉴于工具描述中文，但地名用\"San Diego\"更通用。Kimi 可以选择 \"San Diego\"。以往类似任务期望 county: \"San Diego\"。details: true。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'crime_record_get_record' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_764141190cbe4e0f8f2df83f"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_8dc4c7f93c7b4307b7519aa1",
+          "function": {
+            "arguments": "{\"case_number\": \"CA123456\", \"county\": \"圣迭戈县\", \"details\": true}",
+            "name": "crime_record_get_record"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回 400 Bad Request 参数无效。可能 county 需要中文\"圣迭戈县\"？或者 details 不能传？让我重试，用中文 county。case_number 没问题。可能县名需要\"圣迭戈县\"。试试。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

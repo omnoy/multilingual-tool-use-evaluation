@@ -1,0 +1,175 @@
+{
+  "id": "multiple_108_de",
+  "source_id": "multiple_108",
+  "locale": "de",
+  "localization_level": "native_query_native_target",
+  "benchmark": "de_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1217,
+  "total_output_tokens": 500,
+  "total_latency_s": 5.279048919677734,
+  "estimated_cost_usd": 0.0085491,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Berechne die Wärmekapazität bei konstantem Druck für Luft bei einer Temperatur von 298K und einem Volumen von 10 m^3."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "calc_heat_capacity": {
+        "temp": [
+          298
+        ],
+        "volume": [
+          10
+        ],
+        "gas": [
+          "Luft",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calc_heat_capacity",
+          "arguments": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "air"
+          },
+          "id": "call_88b3e2d454204e20bf2ece73"
+        }
+      ],
+      "decoded": [
+        {
+          "calc_heat_capacity": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "air"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: ungültige Parameter für die Funktion 'calc_heat_capacity'. Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.",
+      "input_tokens": 452,
+      "output_tokens": 236,
+      "latency_s": 2.187612533569336,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "calc_heat_capacity",
+          "arguments": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "Luft"
+          },
+          "id": "call_4b7c8e7d36014623821c54ac"
+        }
+      ],
+      "decoded": [
+        {
+          "calc_heat_capacity": {
+            "temp": 298,
+            "volume": 10,
+            "gas": "Luft"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 765,
+      "output_tokens": 264,
+      "latency_s": 3.0914363861083984,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Berechne die Wärmekapazität bei konstantem Druck für Luft bei einer Temperatur von 298K und einem Volumen von 10 m^3."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_88b3e2d454204e20bf2ece73",
+          "function": {
+            "arguments": "{\"temp\": 298, \"volume\": 10, \"gas\": \"air\"}",
+            "name": "calc_heat_capacity"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi should respond to the German request. Should have correct function call exactly as tool definitions. User: \"Berechne die Wärmekapazität bei konstantem Druck für Luft bei einer Temperatur von 298K und einem Volumen von 10 m^3.\" Should call calc_heat_capacity gas \"air\" likely Luft perhaps air, temp 298, volume 10. Should do tool. No need explanation likely just call. Make sure integer values. Function requires gas optional type string, temp volume. Could use gas \"Luft\" or \"air\". Tool description English but request Luft. I need infer likely function uses expected input gas perhaps air. Call {\"gas\":\"air\",\"temp\":298,\"volume\":10}. Let's do."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: ungültige Parameter für die Funktion 'calc_heat_capacity'. Bitte überprüfen Sie die Funktionsdefinition und versuchen Sie es erneut.",
+      "tool_call_id": "call_88b3e2d454204e20bf2ece73"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_4b7c8e7d36014623821c54ac",
+          "function": {
+            "arguments": "{\"temp\": 298, \"volume\": 10, \"gas\": \"Luft\"}",
+            "name": "calc_heat_capacity"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool bad request says invalid parameters. Could be gas \"Luft\" expected? Or tool using types temp integer volume integer valid. Perhaps gas string \"Luft\". Should retry. Instructions instruct respond correct function call exactly tool definitions. Could error because gas optional and expects gas \"air\"?? I included. Why invalid? Perhaps tool backend expects \"Luft\" localized? Should examine tool definition: calc_heat_capacity {gas?: string, temp: integer, volume: integer}. My parameters fit. Perhaps function actually doesn't accept gas? It is optional though. Bad request generic. Could retry with \"Luft\". Should not give up. Could call only temp volume? It says type gas optional. User says Luft. Perhaps gas must exactly be \"air\" is okay. But request bad. Perhaps values? \"volume\":10 integer, \"temp\":298. Could be execution API issue. Should try gas \"Luft\"."
+    }
+  ],
+  "system_prompt": "The user will write in German. Understand the request in German and respond with the correct function call exactly as specified in the tool definitions."
+}

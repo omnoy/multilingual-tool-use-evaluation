@@ -1,0 +1,177 @@
+{
+  "id": "multiple_77_zh",
+  "source_id": "multiple_77",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1084,
+  "total_output_tokens": 312,
+  "total_latency_s": 2.7853381633758545,
+  "estimated_cost_usd": 0.0060812,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "搜索纽约著名的当代雕塑。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "artwork_search.find": {
+        "type": [
+          "雕塑"
+        ],
+        "location": [
+          "纽约",
+          "纽约州纽约市",
+          "纽约市"
+        ],
+        "era": [
+          "当代",
+          ""
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "artwork_search_find",
+          "arguments": {
+            "type": "sculpture",
+            "location": "New York",
+            "era": "contemporary"
+          },
+          "id": "call_d207a4a38ce341bd9c90ae7d"
+        }
+      ],
+      "decoded": [
+        {
+          "artwork_search_find": {
+            "type": "sculpture",
+            "location": "New York",
+            "era": "contemporary"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'artwork_search_find' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 416,
+      "output_tokens": 192,
+      "latency_s": 1.4207971096038818,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "artwork_search_find",
+          "arguments": {
+            "type": "雕塑",
+            "location": "纽约",
+            "era": "当代"
+          },
+          "id": "call_44c696a9bd7140cb8289396b"
+        }
+      ],
+      "decoded": [
+        {
+          "artwork_search_find": {
+            "type": "雕塑",
+            "location": "纽约",
+            "era": "当代"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 668,
+      "output_tokens": 120,
+      "latency_s": 1.3645410537719727,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "搜索纽约著名的当代雕塑。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d207a4a38ce341bd9c90ae7d",
+          "function": {
+            "arguments": "{\"type\": \"sculpture\", \"location\": \"New York\", \"era\": \"contemporary\"}",
+            "name": "artwork_search_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户要求\"搜索纽约著名的当代雕塑\"。这是一个搜索艺术作品的请求，应该用 artwork_search_find 工具。参数：type 为\"雕塑\"或\"sculpture\"，location 为\"纽约\"或\"New York\"，era 为\"当代\"或\"contemporary\"。工具定义是英文的，但用户用中文。我应该用合适的参数值。通常这类任务用英文参数值比较稳妥，比如 type: \"sculpture\", location: \"New York\", era: \"contemporary\"。\n\n只需要调用这一个工具。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'artwork_search_find' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_d207a4a38ce341bd9c90ae7d"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_44c696a9bd7140cb8289396b",
+          "function": {
+            "arguments": "{\"type\": \"雕塑\", \"location\": \"纽约\", \"era\": \"当代\"}",
+            "name": "artwork_search_find"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "工具返回400错误，参数无效。可能是参数值需要用中文，或者 era 的格式问题。让我尝试用中文参数值：type: \"雕塑\", location: \"纽约\", era: \"当代\"。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,412 @@
+{
+  "id": "multiple_136_tr",
+  "source_id": "multiple_136",
+  "locale": "tr",
+  "localization_level": "native_query_native_target",
+  "benchmark": "tr_native_query_native_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 6394,
+  "total_output_tokens": 995,
+  "total_latency_s": 9.917091846466064,
+  "estimated_cost_usd": 0.014588160000000001,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Bana 2020 yılında San Fransisko'daki şiddet suçlarının resmî oranını ver."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "get_crime_rate": {
+        "city": [
+          "San Fransisko",
+          "San Fransisko, CA",
+          "SF"
+        ],
+        "state": [
+          "Kaliforniya",
+          "CA"
+        ],
+        "type": [
+          "şiddet",
+          "Şiddet"
+        ],
+        "year": [
+          2020
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "get_crime_rate",
+          "arguments": {
+            "city": "San Francisco",
+            "state": "California",
+            "type": "şiddet",
+            "year": 2020
+          },
+          "id": "call_d539265975cd4203846c5ab1"
+        }
+      ],
+      "decoded": [
+        {
+          "get_crime_rate": {
+            "city": "San Francisco",
+            "state": "California",
+            "type": "şiddet",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'get_crime_rate' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 551,
+      "output_tokens": 98,
+      "latency_s": 1.034146785736084,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "Sanırım \"şiddet\" parametresi Türkçe olduğu için hata aldık. İngilizce olarak tekrar deneyelim."
+      ],
+      "tool_calls": [
+        {
+          "name": "get_crime_rate",
+          "arguments": {
+            "city": "San Francisco",
+            "state": "California",
+            "type": "violent",
+            "year": 2020
+          },
+          "id": "call_97e8af8994b34b32918b6f85"
+        }
+      ],
+      "decoded": [
+        {
+          "get_crime_rate": {
+            "city": "San Francisco",
+            "state": "California",
+            "type": "violent",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'get_crime_rate' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 705,
+      "output_tokens": 132,
+      "latency_s": 1.3245329856872559,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "Fonksiyon tanımını tekrar gözden geçireyim. `type` parametresinin açıklamasına bakıldığında, varsayılan değerin boş string (`''`) olduğunu görüyorum. Belki de `type` parametresi için geçerli değerleri tam olarak bilemiyoruz. `type` parametresini boş bırakıp genel suç oranını almayı deneyeyim ve ardından şiddet suçları için farklı bir yaklaşım deneyeyim."
+      ],
+      "tool_calls": [
+        {
+          "name": "get_crime_rate",
+          "arguments": {
+            "city": "San Francisco",
+            "state": "California",
+            "year": 2020
+          },
+          "id": "call_a1e9594c7cc6404baef48e7f"
+        }
+      ],
+      "decoded": [
+        {
+          "get_crime_rate": {
+            "city": "San Francisco",
+            "state": "California",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'get_crime_rate' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 893,
+      "output_tokens": 215,
+      "latency_s": 2.259296417236328,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "İlginç. Görünüşe göre fonksiyon için parametrelerde bir sorun olabilir. Fonksiyon tanımına göre `city` ve `state` zorunlu, `type` ve `year` isteğe bağlı. Ancak `year` bir integer olarak tanımlanmış. Parametreleri tam olarak şemaya uygun şekilde tekrar deneyeyim:"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_crime_rate",
+          "arguments": {
+            "city": "San Francisco",
+            "state": "California",
+            "type": "violent crime",
+            "year": 2020
+          },
+          "id": "call_83c973d1b5ee4cae83219164"
+        }
+      ],
+      "decoded": [
+        {
+          "get_crime_rate": {
+            "city": "San Francisco",
+            "state": "California",
+            "type": "violent crime",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'get_crime_rate' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 1164,
+      "output_tokens": 201,
+      "latency_s": 2.1408474445343018,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "Üzgünüm, ancak `get_crime_rate` fonksiyonu farklı parametre kombinasyonları denememe rağmen sürekli \"geçersiz parametreler\" hatası veriyor. Bu, fonksiyonun arka uçta bir sorun yaşadığını veya API'nin belirli parametre değerlerini (örneğin `year: 2020`) kabul etmediğini gösterebilir.\n\nFonksiyon tanımında belirtilen zorunlu alanlar (`city` ve `state`) doğru şekilde sağlanmış ve isteğe bağlı alanlar (`type`, `year`) da belirtilmiş olmasına rağmen hata alıyorum. Bu, sistem kaynaklı bir hata olabilir. Daha fazla bilgiye ihtiyaç duyulmaktadır."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1421,
+      "output_tokens": 215,
+      "latency_s": 1.8866212368011475,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "Anladım. Özür dilerim, doğrudan fonksiyon çağrısı yapmam gerekiyor. Tekrar deneyeyim:"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_crime_rate",
+          "arguments": {
+            "city": "San Francisco",
+            "state": "California",
+            "type": "violent",
+            "year": 2020
+          },
+          "id": "call_3846a8bcfae444e09b611fd1"
+        }
+      ],
+      "decoded": [
+        {
+          "get_crime_rate": {
+            "city": "San Francisco",
+            "state": "California",
+            "type": "violent",
+            "year": 2020
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1660,
+      "output_tokens": 134,
+      "latency_s": 1.2716469764709473,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Bana 2020 yılında San Fransisko'daki şiddet suçlarının resmî oranını ver."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_d539265975cd4203846c5ab1",
+          "function": {
+            "arguments": "{\"city\": \"San Francisco\", \"state\": \"California\", \"type\": \"şiddet\", \"year\": 2020}",
+            "name": "get_crime_rate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'get_crime_rate' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_d539265975cd4203846c5ab1"
+    },
+    {
+      "content": "Sanırım \"şiddet\" parametresi Türkçe olduğu için hata aldık. İngilizce olarak tekrar deneyelim.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_97e8af8994b34b32918b6f85",
+          "function": {
+            "arguments": "{\"city\": \"San Francisco\", \"state\": \"California\", \"type\": \"violent\", \"year\": 2020}",
+            "name": "get_crime_rate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'get_crime_rate' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_97e8af8994b34b32918b6f85"
+    },
+    {
+      "content": "Fonksiyon tanımını tekrar gözden geçireyim. `type` parametresinin açıklamasına bakıldığında, varsayılan değerin boş string (`''`) olduğunu görüyorum. Belki de `type` parametresi için geçerli değerleri tam olarak bilemiyoruz. `type` parametresini boş bırakıp genel suç oranını almayı deneyeyim ve ardından şiddet suçları için farklı bir yaklaşım deneyeyim.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a1e9594c7cc6404baef48e7f",
+          "function": {
+            "arguments": "{\"city\": \"San Francisco\", \"state\": \"California\", \"year\": 2020}",
+            "name": "get_crime_rate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'get_crime_rate' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_a1e9594c7cc6404baef48e7f"
+    },
+    {
+      "content": "İlginç. Görünüşe göre fonksiyon için parametrelerde bir sorun olabilir. Fonksiyon tanımına göre `city` ve `state` zorunlu, `type` ve `year` isteğe bağlı. Ancak `year` bir integer olarak tanımlanmış. Parametreleri tam olarak şemaya uygun şekilde tekrar deneyeyim:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_83c973d1b5ee4cae83219164",
+          "function": {
+            "arguments": "{\"city\": \"San Francisco\", \"state\": \"California\", \"type\": \"violent crime\", \"year\": 2020}",
+            "name": "get_crime_rate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'get_crime_rate' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_83c973d1b5ee4cae83219164"
+    },
+    {
+      "content": "Üzgünüm, ancak `get_crime_rate` fonksiyonu farklı parametre kombinasyonları denememe rağmen sürekli \"geçersiz parametreler\" hatası veriyor. Bu, fonksiyonun arka uçta bir sorun yaşadığını veya API'nin belirli parametre değerlerini (örneğin `year: 2020`) kabul etmediğini gösterebilir.\n\nFonksiyon tanımında belirtilen zorunlu alanlar (`city` ve `state`) doğru şekilde sağlanmış ve isteğe bağlı alanlar (`type`, `year`) da belirtilmiş olmasına rağmen hata alıyorum. Bu, sistem kaynaklı bir hata olabilir. Daha fazla bilgiye ihtiyaç duyulmaktadır.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "Anladım. Özür dilerim, doğrudan fonksiyon çağrısı yapmam gerekiyor. Tekrar deneyeyim:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_3846a8bcfae444e09b611fd1",
+          "function": {
+            "arguments": "{\"city\": \"San Francisco\", \"state\": \"California\", \"type\": \"violent\", \"year\": 2020}",
+            "name": "get_crime_rate"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

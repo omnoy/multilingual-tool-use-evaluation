@@ -1,0 +1,175 @@
+{
+  "id": "multiple_180_zh",
+  "source_id": "multiple_180",
+  "locale": "zh",
+  "localization_level": "native_qt_func_descs",
+  "benchmark": "zh_native_qt_func_descs",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1593,
+  "total_output_tokens": 670,
+  "total_latency_s": 6.188273191452026,
+  "estimated_cost_usd": 0.0113689,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "获取用户“萨姆”在斯威奇平台上玩《塞尔达》的玩家统计数据。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "game_stats.fetch_player_statistics": {
+        "game": [
+          "塞尔达"
+        ],
+        "username": [
+          "萨姆"
+        ],
+        "platform": [
+          "斯威奇",
+          "任天堂斯威奇"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "game_stats_fetch_player_statistics",
+          "arguments": {
+            "game": "Zelda",
+            "username": "Sam",
+            "platform": "Switch"
+          },
+          "id": "call_db18d1d4e26c440aa91345f3"
+        }
+      ],
+      "decoded": [
+        {
+          "game_stats_fetch_player_statistics": {
+            "game": "Zelda",
+            "username": "Sam",
+            "platform": "Switch"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'game_stats_fetch_player_statistics' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 559,
+      "output_tokens": 413,
+      "latency_s": 3.5768625736236572,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "game_stats_fetch_player_statistics",
+          "arguments": {
+            "game": "塞尔达",
+            "username": "萨姆",
+            "platform": "斯威奇"
+          },
+          "id": "call_21ae58b69e304246af118e2b"
+        }
+      ],
+      "decoded": [
+        {
+          "game_stats_fetch_player_statistics": {
+            "game": "塞尔达",
+            "username": "萨姆",
+            "platform": "斯威奇"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 1034,
+      "output_tokens": 257,
+      "latency_s": 2.611410617828369,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "获取用户“萨姆”在斯威奇平台上玩《塞尔达》的玩家统计数据。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_db18d1d4e26c440aa91345f3",
+          "function": {
+            "arguments": "{\"game\": \"Zelda\", \"username\": \"Sam\", \"platform\": \"Switch\"}",
+            "name": "game_stats_fetch_player_statistics"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户想获取用户“萨姆”在斯威奇平台上玩《塞尔达》的玩家统计数据。需要用 game_stats_fetch_player_statistics 工具。参数：game 视频游戏名，platform 用户名平台，username 玩家用户名。中文映射：username \"萨姆\" 可能应为 Sam？平台“斯威奇”是 Switch 音译，游戏《塞尔达》是 Zelda。需要按照用户原词还是翻译？工具描述是中文但参数可能英文。通常这些任务要求函数调用，值应合理转换。需要决定 game 为 \"塞尔达\" 还是 \"The Legend of Zelda\"，platform \"Switch\" 或 \"斯威奇\"，username \"萨姆\" 或 \"Sam\"。在这种函数调用基准中，往往中文输入是英文请求的翻译，需要将姓名和实体适当英文化？思考常见案例：用户“获取用户‘萨姆’在斯威奇平台上玩《塞尔达》的玩家统计数据。”原文可能 \"Fetch player statistics for user 'Sam' playing Zelda on the Switch platform.\" 工具 game_stats_fetch_player_statistics {game:\"Zelda\", platform:\"Switch\", username:\"Sam\"}。斯威奇 = Switch（任天堂Switch 的音译“斯威奇”不常见，一般为“任天堂Switch”），萨姆 = Sam。应调用一次，无额外说明。需输出工具调用仅。可设 game \"Zelda\", platform \"Switch\", username \"Sam\". 是否 game \"The Legend of Zelda\"？原英文可能 Zelda。用户说《塞尔达》通常指 Zelda，最直白 game \"Zelda\". 不需要其他工具。最终工具调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'game_stats_fetch_player_statistics' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_db18d1d4e26c440aa91345f3"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_21ae58b69e304246af118e2b",
+          "function": {
+            "arguments": "{\"game\": \"塞尔达\", \"username\": \"萨姆\", \"platform\": \"斯威奇\"}",
+            "name": "game_stats_fetch_player_statistics"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "调用失败 400 参数无效。需检查定义：game string required, platform string optional, username required. 调用都正确类型。可能是值需要中文原始？工具验证可能接受受控值或空 platform? 需要重试根据用户原词。错误只说参数无效。可能 game_stats_fetch_player_statistics 参数顺序不问题。platform 是 \"斯威奇\" 或 \"Nintendo Switch\"，game 是 \"塞尔达\", username \"萨姆\". 400 常由模拟 API 对非预期值? 应尝试用中文原词，因为系统说明中文用户，正确调用可能 Preserve exact names. 我们上一轮用了英文，可能无效。需要修正。调用 game \"塞尔达\", platform \"斯威奇\", username \"萨姆\". 但 username 用户“萨姆” 可能字符串。我们试。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

@@ -1,0 +1,176 @@
+{
+  "id": "multiple_27_zh",
+  "source_id": "multiple_27",
+  "locale": "zh",
+  "localization_level": "native_query_native_target",
+  "benchmark": "zh_native_query_native_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1157,
+  "total_output_tokens": 752,
+  "total_latency_s": 6.8462440967559814,
+  "estimated_cost_usd": 0.011309099999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "乘坐公共交通从法国巴黎到意大利罗马的最短路线是什么？"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "maps.shortest_path": {
+        "start_location": [
+          "法国巴黎",
+          "巴黎"
+        ],
+        "end_location": [
+          "意大利罗马",
+          "罗马"
+        ],
+        "mode": [
+          "公共交通"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "maps_shortest_path",
+          "arguments": {
+            "start_location": "Paris, France",
+            "end_location": "Rome, Italy",
+            "mode": "transit"
+          },
+          "id": "call_73025cf98e3e48a2b7c08ea0"
+        }
+      ],
+      "decoded": [
+        {
+          "maps_shortest_path": {
+            "start_location": "Paris, France",
+            "end_location": "Rome, Italy",
+            "mode": "transit"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'maps_shortest_path' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 355,
+      "output_tokens": 387,
+      "latency_s": 2.0896124839782715,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "maps_shortest_path",
+          "arguments": {
+            "start_location": "法国巴黎",
+            "end_location": "意大利罗马",
+            "mode": "公共交通"
+          },
+          "id": "call_cbb26403ba2e4ed8a3e6961f"
+        }
+      ],
+      "decoded": [
+        {
+          "maps_shortest_path": {
+            "start_location": "法国巴黎",
+            "end_location": "意大利罗马",
+            "mode": "公共交通"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 802,
+      "output_tokens": 365,
+      "latency_s": 4.75663161277771,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "乘坐公共交通从法国巴黎到意大利罗马的最短路线是什么？"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_73025cf98e3e48a2b7c08ea0",
+          "function": {
+            "arguments": "{\"start_location\": \"Paris, France\", \"end_location\": \"Rome, Italy\", \"mode\": \"transit\"}",
+            "name": "maps_shortest_path"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户询问：乘坐公共交通从法国巴黎到意大利罗马的最短路线是什么？\n\n我需要使用 maps_shortest_path 工具，参数：\n- start_location: 法国巴黎 (Paris, France)\n- end_location: 意大利罗马 (Rome, Italy)\n- mode: 公共交通 (public transit / public transportation)\n\nmode 用什么字符串？工具描述：\"Find the shortest path from one location to another by using a specific mode of transportation.\" 没有枚举值说明。参考类似任务，通常用 \"driving\", \"walking\", \"bicycling\", \"transit\" 等。公共交通通常用 \"transit\" 或 \"public transit\"。我应该使用 \"transit\" 还是中文 \"公共交通\"？用户用中文写，但工具参数通常是英文。选择 \"transit\" 比较标准。地点用 \"Paris, France\" 和 \"Rome, Italy\" 或中文 \"法国巴黎\" 和 \"意大利罗马\"。用户中文，可以用中文地点名，但工具可能理解英文更好。为稳妥，用英文地名 \"Paris, France\" 和 \"Rome, Italy\"，mode \"transit\"。\n\n只调用 maps_shortest_path，不是 route_times，因为问最短路线。无需再调用 route_times，除非想要时间。用户只问最短路线。调用一次，然后简短回答。\n\n需要注意系统说\"respond with the correct function call exactly as specified in the tool definitions\"，即应直接函数调用。调用后根据结果回答。\n\n我现在调用。"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'maps_shortest_path' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_73025cf98e3e48a2b7c08ea0"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_cbb26403ba2e4ed8a3e6961f",
+          "function": {
+            "arguments": "{\"start_location\": \"法国巴黎\", \"end_location\": \"意大利罗马\", \"mode\": \"公共交通\"}",
+            "name": "maps_shortest_path"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "调用失败 400 Bad Request 参数无效。需要检查定义重试。可能 mode 不接受 \"transit\"，需要 \"public transportation\" 或 \"公共交通\"。或者 start/end 需要中文。定义只有 start_location, end_location, mode，均合理。可能工具期望 mode 为 \"public transit\" 或 \"public_transport\"。由于错误只说参数无效，需尝试不同 mode。常见地图最短路径工具来自某 benchmark：maps_shortest_path(start_location, end_location, mode) mode examples? 可能接受 \"driving\", \"walking\", \"cycling\", \"public transport\". 用户中文请求，可能需要 mode=\"公共交通\"。地点用中文 \"法国巴黎\" / \"意大利罗马\"。我应该重试，改中文参数和 mode=\"公共交通\"，可能匹配后端。如果失败再试其他。\n\n注意用户要求乘坐公共交通。可尝试 mode=\"public transportation\"。哪个更可能？工具说明英文，但 Bad Request 可能后端要求 mode in [\"driving\",\"walking\",\"transit\"]? \"transit\" 应该常见。也许必须 mode=\"public transit\"。或者参数无效因为地名？用中文全名更符合用户。可以重试中文。\n\n我选择 start_location=\"法国巴黎\", end_location=\"意大利罗马\", mode=\"公共交通\"。如果后端是中文模拟，可能有效。若再失败，尝试 \"public transportation\". 但多次调用无妨。只一个工具调用。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

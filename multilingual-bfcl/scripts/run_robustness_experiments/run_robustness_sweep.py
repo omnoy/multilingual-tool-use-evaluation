@@ -10,8 +10,14 @@ nargs="+"), so one model failing does not stop the others.
 Any argument not recognised here is forwarded verbatim to run_robustness_eval.py
 (e.g. --resume, --concurrency 8, --max-api-calls 12).
 
---error-lvl (params | lang) is required and forwarded; it picks the 400 message wording
-and the results subfolder <output-dir>/<model>/<category>/<lang-dir>/<error-lvl>/.
+--error-lvls (one or more of params | params_translated | lang) is required; each level gets its own processes
+(run in parallel with the rest) and is forwarded as --error-lvl. It picks the 400 message
+wording and the results subfolder <output-dir>/<model>/<category>/<lang-dir>/<error-lvl>/.
+A level that does not apply to a selected variant (params_translated on baseline /
+native_query_eng_target, lang on baseline; see error_levels.py) raises before anything runs.
+
+    # Both error levels at once:
+    python scripts/run_robustness_sweep.py --error-lvls params lang --lang-dir de ...
 
 Usage:
     # Every model in MODELS on every German variant, full files:
@@ -43,6 +49,8 @@ import csv
 import subprocess
 import sys
 from pathlib import Path
+
+from error_levels import ERROR_LEVELS, check_applicable, experiment_of
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent.parent
 EVAL_SCRIPT = PACKAGE_ROOT / "scripts" / "run_robustness_experiments" /"run_robustness_eval.py"
@@ -81,6 +89,7 @@ def discover_benchmarks(category: str, lang_dir: str, variants: list[str] | None
 
 def has_transcripts(output_dir: str, error_lvl: str, model: str, category: str, lang_dir: str,
                     benchmark: str) -> bool:
+    """Arguments in job-tuple order: (error_lvl, model, category, lang_dir, benchmark)."""
     transcripts = (PACKAGE_ROOT / output_dir / model / category / lang_dir / error_lvl
                    / benchmark / "transcripts")
     return any(transcripts.glob("*.json"))
@@ -102,10 +111,12 @@ def main() -> None:
     parser.add_argument("--variants", nargs="+", required=True,
                         help="Benchmark variants (file stem with or without the '<lang>_' "
                              "prefix). Default: every .jsonl in the language folder.")
-    parser.add_argument("--error-lvls", "--error_lvls", dest="error_lvl", required=True,
-                        choices=["lang", "params"],
-                        help="Forwarded --error-lvl: 400 message wording, 'params' (ambiguous: "
-                             "invalid parameters) or 'lang' (explicit: invalid language).")
+    parser.add_argument("--error-lvls", "--error_lvls", "--error-lvl", dest="error_lvls",
+                        nargs="+", required=True, choices=list(ERROR_LEVELS),
+                        help="Forwarded --error-lvl, one process per level: 400 message wording, "
+                             "'params' (ambiguous: invalid parameters), 'params_translated' "
+                             "('params' in the experiment's language) or 'lang' (explicit: "
+                             "invalid language). E.g. --error-lvls params lang.")
     parser.add_argument("--limit", default="0",
                         help="Forwarded --limit (default 0 = full file).")
     parser.add_argument("--recompute-stats", action="store_true",
@@ -140,33 +151,40 @@ def main() -> None:
     if not combo_benchmarks:
         sys.exit("No benchmark files found for any category/lang-dir combination.")
 
-    # (model, category, lang_dir, benchmark), one process each.
-    jobs = [(m, c, l, b)
+    error_lvls = list(dict.fromkeys(args.error_lvls))  # dedupe, keep order
+
+    # (error_lvl, model, category, lang_dir, benchmark), one process each.
+    jobs = [(e, m, c, l, b)
+            for e in error_lvls
             for m in args.models
             for (c, l), bms in combo_benchmarks.items()
             for b in bms]
+    if not args.recompute_stats:
+        # Refuse inapplicable error level / experiment combinations before launching.
+        for e, m, c, l, b in jobs:
+            check_applicable(e, experiment_of(b, l), where=f"{c}/{l}/{b}")
     if args.recompute_stats:
         # The harness raises on a benchmark with no transcripts, so skip those up front.
-        skipped = [j for j in jobs if not has_transcripts(args.output_dir, args.error_lvl, *j)]
-        for m, c, l, b in skipped:
-            print(f"Skipping {m} / {c}/{l}/{b} (no transcripts)")
+        skipped = [j for j in jobs if not has_transcripts(args.output_dir, *j)]
+        for e, m, c, l, b in skipped:
+            print(f"Skipping {m} / {c}/{l}/{e}/{b} (no transcripts)")
         jobs = [j for j in jobs if j not in skipped]
         passthrough.append("--recompute-stats")
 
     commands = {
-        f"{model} / {category}/{lang_dir}/{benchmark}": [
+        f"{model} / {category}/{lang_dir}/{error_lvl}/{benchmark}": [
             sys.executable, str(EVAL_SCRIPT),
             "--category", category,
             "--lang-dir", lang_dir,
             "--benchmark", benchmark,
             "--model", model,
             "--model-type", MODELS[model],
-            "--error-lvl", args.error_lvl,
+            "--error-lvl", error_lvl,
             "--limit", args.limit,
             "--output-dir", args.output_dir,
             *passthrough,
         ]
-        for model, category, lang_dir, benchmark in jobs
+        for error_lvl, model, category, lang_dir, benchmark in jobs
     }
 
     if args.dry_run:

@@ -102,7 +102,7 @@ def main() -> None:
     parser.add_argument("--variants", nargs="+", required=True,
                         help="Benchmark variants (file stem with or without the '<lang>_' "
                              "prefix). Default: every .jsonl in the language folder.")
-    parser.add_argument("--error-lvl", "--error_lvl", dest="error_lvl", required=True,
+    parser.add_argument("--error-lvls", "--error_lvls", dest="error_lvl", required=True,
                         choices=["lang", "params"],
                         help="Forwarded --error-lvl: 400 message wording, 'params' (ambiguous: "
                              "invalid parameters) or 'lang' (explicit: invalid language).")

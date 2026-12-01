@@ -38,14 +38,6 @@ FAMILY_PREFIXES = {
     "deepseek": "DeepSeek",
 }
 
-LANGAUGE_ORDER: list[str] = [
-    "en",
-    "de",
-    "zh",
-    "tr",
-    "he"
-]
-
 MODEL_FAMILY_ORDER: list[str] = [
     "Claude",
     "GPT",
@@ -54,15 +46,30 @@ MODEL_FAMILY_ORDER: list[str] = [
     "Kimi"
 ]
 
+LANGAUGE_ORDER: list[str] = [
+    "en",
+    "de",
+    "zh",
+    "tr",
+    "he"
+]
+
+ERROR_LEVEL_ORDER: list[str] = [
+    "params",
+    "lang",
+    "params_translated"
+]
+
 COLUMNS = [
     "model_family",
     "model_name",
     "benchmark",
     "language",
-    "experiment",
     "error_lvl",
-    "max_retries_acc",
+    "experiment",
     "first_attempt_acc",
+    "two_attempts_acc",
+    "five_attempts_acc",
     "avg_attempts_per_success",
     "cost",
 ]
@@ -85,9 +92,10 @@ def sort_key(row: dict) -> tuple:
     model_family_name = row["model_family"]
     lang = row["language"]
     exp = row["experiment"]
-
+    err = row["error_lvl"]
     model_family_rank = MODEL_FAMILY_ORDER.index(model_family_name) if model_family_name in MODEL_FAMILY_ORDER else len(MODEL_FAMILY_ORDER)
     lang_rank = LANGAUGE_ORDER.index(lang) if lang in LANGAUGE_ORDER else len(LANGAUGE_ORDER)
+    err_rank = ERROR_LEVEL_ORDER.index(err) if err in ERROR_LEVEL_ORDER else len(ERROR_LEVEL_ORDER)
     exp_rank = EXPERIMENT_ORDER.index(exp) if exp in EXPERIMENT_ORDER else len(EXPERIMENT_ORDER)
 
     return (
@@ -95,8 +103,8 @@ def sort_key(row: dict) -> tuple:
         row["model_name"].lower(),
         row["benchmark"],
         (lang_rank, lang),
+        (err_rank, err),
         (exp_rank, exp),
-        row["error_lvl"],
     )
 
 
@@ -119,8 +127,9 @@ def collect_rows(results_dir: Path) -> list[dict]:
             "language": lang,
             "experiment": experiment_name(benchmark, lang),
             "error_lvl": error_lvl,
-            "max_retries_acc": f'{summary.get("success_rate"):.4f}',
             "first_attempt_acc": f'{summary.get("first_attempt_success_rate"):.4f}',
+            "two_attempts_acc": f'{summary.get("two_attempts_success_rate"):.4f}',
+            "five_attempts_acc": f'{summary.get("success_rate"):.4f}',
             "avg_attempts_per_success": f'{summary.get("avg_attempts_per_success"):.2f}',
             "cost": f'{summary.get("total_estimated_cost_usd"):.3f}',
         })

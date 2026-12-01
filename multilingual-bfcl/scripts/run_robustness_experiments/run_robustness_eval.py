@@ -710,6 +710,8 @@ def _write_summary(out_dir: Path, results: list[EntryResult], meta: dict) -> dic
         "first_attempt_success_rate": (
             sum(r.first_attempt_success for r in scored) / len(scored) if scored else None
         ),
+        "two_attempts_success_count": sum(r.num_attempts <= 2 for r in scored),
+        "two_attempts_success_rate": (sum(r.num_attempts <= 2 for r in scored) / len(scored) if scored else None),
         "success_with_extra_calls_count": sum(r.success_with_extra_calls for r in scored),
         "total_failed_calls": sum(r.num_failed_calls for r in scored),
         "total_clarifications": sum(r.num_clarifications for r in scored),

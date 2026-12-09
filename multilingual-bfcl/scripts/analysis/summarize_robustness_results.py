@@ -72,6 +72,11 @@ COLUMNS = [
     "five_attempts_acc",
     "avg_attempts_per_success",
     "cost",
+    "solved_in_one",
+    "solved_in_two",
+    "solved_in_three",
+    "solved_in_four",
+    "solved_in_five"
 ]
 
 
@@ -132,6 +137,11 @@ def collect_rows(results_dir: Path) -> list[dict]:
             "five_attempts_acc": f'{summary.get("success_rate"):.4f}',
             "avg_attempts_per_success": f'{summary.get("avg_attempts_per_success"):.2f}',
             "cost": f'{summary.get("total_estimated_cost_usd"):.3f}',
+            "solved_in_one": f'{summary.get("first_attempt_success_count"):.4f}',
+            "solved_in_two": f'{summary.get("two_attempts_success_count"):.4f}',
+            "solved_in_three": f'{summary.get("three_attempts_success_count"):.4f}',
+            "solved_in_four": f'{summary.get("four_attempts_success_count"):.4f}',
+            "solved_in_five": f'{summary.get("success_count"):.4f}',
         })
     rows.sort(key=sort_key)
     return rows

@@ -1,10 +1,10 @@
 """
-apply_gt_reviews.py — apply the ground-truth review (from scripts/gt_review.html) to a
+apply_benchmark_reviews.py — apply the ground-truth review (from "analysis gui/benchmark_review.html") to a
 benchmark and to the variants derived from the reviewed file, writing the result to a
 separate benchmark folder.
 
 Input
-  data/gt_reviews/<benchmark>/<stem>.review.csv     one row per entry id
+  data/benchmark_reviews/<benchmark>/<stem>.review.csv     one row per entry id
   data/benchmarks/<benchmark>/<lang>/*.jsonl
 
 Which files a review CSV is applied to
@@ -16,12 +16,16 @@ Which files a review CSV is applied to
                        " Languages: English, Hebrew." descriptor
     <lang>_native_qt_func_descs   everything EXCEPT function/parameter description text (those
                        are translated there); defaults and enums ARE changed, because
-                       build_native_max_context.py requires func_desc and lang_desc to have
+                       build_native_all_cues.py requires func_desc and lang_desc to have
                        identical function structure
     <lang>_native_qt_all_cues  is NOT written: rebuild it afterwards with
-                       build_native_max_context.py --benchmark <output-benchmark>
+                       build_native_all_cues.py --benchmark <output-benchmark>
 
-  Every other file (other locales, en/, _query, manifests) is copied unchanged.
+  English edits (en_<stem>.review.csv, e.g. en_baseline.review.csv, made in the page's
+  "English benchmark" mode) apply to en/en_<stem>.jsonl the same way. They are NOT propagated
+  to the translated files.
+
+  Every other file (other locales, unreviewed en/ files, _query, manifests) is copied unchanged.
 
 What is applied, per reviewed entry
   entry_removed          the entry is dropped
@@ -41,9 +45,9 @@ Output
   Unchanged lines are copied byte-for-byte.
 
 Usage
-  python scripts/apply_gt_reviews.py --dry-run                        # report only
-  python scripts/apply_gt_reviews.py                                  # bfcl_multiple_translatable_fixed_desc -> bfcl_multiple_translatable_fixed_desc_gt
-  python scripts/apply_gt_reviews.py --benchmark X --output-benchmark Y --force
+  python scripts/cleaning/apply_benchmark_reviews.py --dry-run                        # report only
+  python scripts/cleaning/apply_benchmark_reviews.py                                  # bfcl_multiple_translatable_fixed_desc -> bfcl_multiple_translatable_fixed_desc_gt
+  python scripts/cleaning/apply_benchmark_reviews.py --benchmark X --output-benchmark Y --force
 """
 
 from __future__ import annotations
@@ -58,12 +62,12 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-PACKAGE_ROOT = Path(__file__).resolve().parent.parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]  # scripts/cleaning/ -> multilingual-bfcl/
 sys.path.insert(0, str(PACKAGE_ROOT / "src"))
 from multilingual_bfcl.experiment_names import derived_stem, level_of_stem  # noqa: E402
 DATA_ROOT = PACKAGE_ROOT / "data"
 BENCHMARKS_ROOT = DATA_ROOT / "benchmarks"
-REVIEWS_ROOT = DATA_ROOT / "gt_reviews"
+REVIEWS_ROOT = DATA_ROOT / "benchmark_reviews"
 
 # Appended by add_language_hints.py, e.g. " Languages: English, Hebrew."
 LANG_SUFFIX_RE = re.compile(r"( Languages?: [^.]*\.)$")
@@ -72,6 +76,12 @@ LANG_SUFFIX_RE = re.compile(r"( Languages?: [^.]*\.)$")
 # derived_stem() maps (stem, "lang_desc") -> <lang>_native_qt_lang_hints, etc.
 DERIVED = {"lang_desc": "lang_desc", "func_desc": "func_desc"}
 REBUILD_VARIANT = "full_full"  # full + full_full == full_full_full (<lang>_native_qt_all_cues)
+
+
+def pkg_rel(p: Path) -> str:
+    """Path relative to the package root when possible (for printing and the manifest)."""
+    p = p.resolve()
+    return p.relative_to(PACKAGE_ROOT).as_posix() if p.is_relative_to(PACKAGE_ROOT) else str(p)
 
 
 def jkey(v) -> str:
@@ -289,7 +299,7 @@ def process_file(src: Path, dst: Path, review: dict, mode: str, check_final: boo
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--benchmark", default="bfcl_multiple_translatable_fixed_desc", help="Source folder under data/benchmarks/ (default: %(default)s).")
-    ap.add_argument("--reviews-dir", type=Path, help="Folder with *.review.csv (default: data/gt_reviews/<benchmark>).")
+    ap.add_argument("--reviews-dir", type=Path, help="Folder with *.review.csv (default: data/benchmark_reviews/<benchmark>).")
     ap.add_argument("--output-benchmark", help="Output folder under data/benchmarks/ (default: <benchmark>_gt).")
     ap.add_argument("--dry-run", action="store_true", help="Report what would change without writing anything.")
     ap.add_argument("--force", action="store_true", help="Overwrite files in an existing output folder.")
@@ -320,7 +330,7 @@ def main() -> None:
         if not base.is_file():
             sys.exit(f"{csv_path.name}: matching data file not found: {base}")
         n_rm = sum(c["removed"] for c in review.values())
-        print(f"{csv_path.relative_to(PACKAGE_ROOT).as_posix()}: {len(review)} entries with changes ({n_rm} removed)")
+        print(f"{pkg_rel(csv_path)}: {len(review)} entries with changes ({n_rm} removed)")
         plan[base] = (review, "base", True, csv_path)
         if level_of_stem(stem, lang) == "full":
             for variant, mode in DERIVED.items():
@@ -339,7 +349,7 @@ def main() -> None:
         rel = src.relative_to(src_root)
         dst = out_root / rel
         if src in no_rebuild:
-            print(f"{rel.as_posix():45s} NOT written: rebuild with build_native_max_context.py")
+            print(f"{rel.as_posix():45s} NOT written: rebuild with build_native_all_cues.py")
             continue
         if src not in plan:
             if src.name in ("gt_fix_manifest.json",):
@@ -352,7 +362,7 @@ def main() -> None:
             continue
         review, mode, check_final, csv_path = plan[src]
         res = process_file(src, dst, review, mode, check_final, args.dry_run)
-        res["review_csv"] = csv_path.relative_to(PACKAGE_ROOT).as_posix()
+        res["review_csv"] = pkg_rel(csv_path)
         report[rel.as_posix()] = res
         s = res["stats"]
         print(f"{rel.as_posix():45s} [{mode}] entries {s.get('entries', 0)} -> changed {s.get('entries_changed', 0)}, "
@@ -370,17 +380,17 @@ def main() -> None:
         manifest = {
             "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "source_benchmark": args.benchmark,
-            "review_dir": rev_dir.relative_to(PACKAGE_ROOT).as_posix() if rev_dir.is_relative_to(PACKAGE_ROOT) else str(rev_dir),
+            "review_dir": pkg_rel(rev_dir),
             "needs_rebuild": [p.relative_to(src_root).as_posix() for p in no_rebuild],
             "files": report,
         }
         (out_root / "gt_fix_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"\nWrote {out_root.relative_to(PACKAGE_ROOT)}")
+        print(f"\nWrote {pkg_rel(out_root)}")
     else:
         print("\nDry run: nothing written.")
     for p in no_rebuild:
         lang = p.parent.name
-        print(f"Next: python scripts/build_native_max_context.py --benchmark {out_name} --locale {lang}")
+        print(f"Next: python scripts/benchmark_construction/build_native_all_cues.py --benchmark {out_name} --locale {lang}")
     if problems:
         print("WARNING: some changes could not be applied cleanly (see '!' lines above).")
 

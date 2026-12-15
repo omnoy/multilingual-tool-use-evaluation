@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ground Truth Review</title>
+<title>Benchmark Review</title>
 <style>
 :root {
   --bg: #f6f7f9; --panel: #ffffff; --border: #d9dde3; --text: #1d2330; --muted: #6b7380;
@@ -36,6 +36,7 @@ header .title { font-weight:600; margin-right:6px; }
 #saveStatus.err { color:var(--del); }
 main { max-width:1500px; margin:0 auto; padding:16px; display:grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap:16px; }
 @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+.tag.en { background:var(--accent-weak); color:var(--accent); font-weight:600; }
 .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
 .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 10px; font-weight:600; }
 .entry-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
@@ -131,7 +132,7 @@ nav.bottom #jump { max-width:320px; }
 </head>
 <body>
 <header>
-  <span class="title">GT Review</span>
+  <span class="title">Benchmark Review</span>
   <button id="openBtn" class="primary">Open data folder…</button>
   <button id="reopenBtn" hidden></button>
   <select id="fileSelect" hidden></select>
@@ -148,8 +149,10 @@ nav.bottom #jump { max-width:320px; }
     <h2>Getting started</h2>
     <p>Click <b>Open data folder…</b> and choose <code>multilingual-bfcl/data</code> (grant edit access when asked).
       The page lists every translated <code>.jsonl</code> under <code>data/benchmarks</code>. English files (<code>en/</code>) are used as the reference panel.</p>
-    <p>For each data file, review results are written to <code>data/gt_reviews/&lt;benchmark&gt;/&lt;file&gt;.review.csv</code>
-      (e.g. <code>gt_reviews/bfcl_multiple_translatable/he_native_query_native_target.review.csv</code>), one row per entry id.
+    <p>The English benchmark files themselves can be edited too: pick one from the <b>English benchmark</b> group in the file list.
+      They are edited without the English comparison panel and saved the same way (e.g. <code>benchmark_reviews/bfcl_multiple_translatable/en_baseline.review.csv</code>).</p>
+    <p>For each data file, review results are written to <code>data/benchmark_reviews/&lt;benchmark&gt;/&lt;file&gt;.review.csv</code>
+      (e.g. <code>benchmark_reviews/bfcl_multiple_translatable/he_native_query_native_target.review.csv</code>), one row per entry id.
       The CSV is saved whenever you move to another entry or file; existing CSVs are loaded so you can resume.</p>
     <p>An entry counts as <b>tagged</b> once it has a row in the CSV (i.e. once you've moved on from it). Use <b>Untag</b> to drop the row.</p>
     <p class="muted">Requires Chrome or Edge (File System Access API).</p>
@@ -192,7 +195,7 @@ nav.bottom #jump { max-width:320px; }
   </section>
 
   <aside id="refCol" hidden>
-    <div class="card ref">
+    <div class="card ref" id="refCard">
       <h2>English source <span id="refId" class="muted" style="text-transform:none"></span></h2>
       <div id="refBody"></div>
     </div>
@@ -289,11 +292,11 @@ async function scanDir(dir, prefix, depth) {
 }
 const isEnglish = f => /(^|\/)en\//.test(f.path);
 const csvName = f => f.name.replace(/\.jsonl$/, "") + ".review.csv";
-// Reviews live in <data>/gt_reviews/<benchmark>/<file>.review.csv
+// Reviews live in <data>/benchmark_reviews/<benchmark>/<file>.review.csv
 const benchOf = f => f.path.includes("/") ? f.path.split("/")[0] : "";
-const reviewRel = f => "gt_reviews/" + (benchOf(f) ? benchOf(f) + "/" : "") + csvName(f);
+const reviewRel = f => "benchmark_reviews/" + (benchOf(f) ? benchOf(f) + "/" : "") + csvName(f);
 async function reviewDir(f, create) {
-  let d = await root.getDirectoryHandle("gt_reviews", { create });
+  let d = await root.getDirectoryHandle("benchmark_reviews", { create });
   if (benchOf(f)) d = await d.getDirectoryHandle(benchOf(f), { create });
   return d;
 }
@@ -308,12 +311,17 @@ async function useRoot(handle) {
   enCache.clear();
   const sel = $("fileSelect"); sel.innerHTML = "";
   const translated = files.filter(f => !isEnglish(f));
-  if (!translated.length) { setStatus("No translated .jsonl files found in this folder.", true); return; }
-  for (const f of translated) sel.append(el("option", { value: f.path }, f.path));
+  const english = files.filter(isEnglish);
+  if (!translated.length && !english.length) { setStatus("No .jsonl files found in this folder.", true); return; }
+  if (translated.length) sel.append(el("optgroup", { label: "Translated (with English comparison)" },
+    translated.map(f => el("option", { value: f.path }, f.path))));
+  if (english.length) sel.append(el("optgroup", { label: "English benchmark (edit source)" },
+    english.map(f => el("option", { value: f.path }, "EN · " + f.path))));
   sel.hidden = false; $("reopenBtn").hidden = true;
   await idbSet("root", handle);
   const last = await idbGet("lastFile:" + root.name);
-  const start = translated.find(f => f.path === last) || translated[0];
+  const selectable = [...translated, ...english];
+  const start = selectable.find(f => f.path === last) || selectable[0];
   sel.value = start.path;
   await loadFile(start);
 }
@@ -358,13 +366,16 @@ async function loadFile(f) {
     const ch = await (await reviewDir(f, false)).getFileHandle(csvName(f));
     for (const r of parseCSV(await (await ch.getFile()).text())) if (r.id) rows.set(r.id, r);
   } catch { /* no CSV yet */ }
-  const en = await englishFor(f);
-  cur = { file: f, entries, rows, en, idx: 0 };
+  // Editing an English file: no English comparison (the entry is its own source).
+  const enMode = isEnglish(f);
+  const en = enMode ? new Map() : await englishFor(f);
+  cur = { file: f, entries, rows, en, enMode, idx: 0 };
   await idbSet("lastFile:" + root.name, f.path);
   const lastIdx = await idbGet("lastIdx:" + f.path);
   const firstUntagged = entries.findIndex(e => !rows.has(e.id));
   cur.idx = Number.isInteger(lastIdx) && lastIdx < entries.length ? lastIdx : Math.max(0, firstUntagged);
   $("welcome").hidden = true; $("editCol").hidden = false; $("refCol").hidden = false; $("nav").hidden = false; $("counter").hidden = false;
+  $("refCard").hidden = enMode;
   openEntry(cur.idx);
   setStatus(`Loaded ${entries.length} entries from ${f.path}` + (rows.size ? ` · resumed ${rows.size} tagged from data/${reviewRel(f)}` : "")
     + (bad.length ? ` · ⚠ ${bad.length} unparseable line(s): ${bad.slice(0, 10).join(", ")}` : ""), bad.length > 0);
@@ -520,6 +531,8 @@ function render() {
   $("entryId").textContent = e.id;
   $("entryPos").textContent = `${cur.idx + 1} of ${cur.entries.length}`;
   $("entryMeta").textContent = [e.locale, e.localization_level].filter(Boolean).join(" · ") || cur.file.name;
+  $("entryMeta").className = "tag" + (cur.enMode ? " en" : "");
+  if (cur.enMode) $("entryMeta").textContent = "English benchmark · " + cur.file.name;
   const st = $("entryState");
   st.className = "tag " + (!row ? "" : row.entry_removed === "true" ? "rm" : row.has_changes === "true" ? "chg" : "ok");
   st.textContent = !row ? "untagged" : row.entry_removed === "true" ? "tagged · removed" : row.has_changes === "true" ? "tagged · changed" : "tagged · OK";
@@ -571,6 +584,7 @@ function notifyParam(k) {
   for (const [w, r] of m) { if (w.isConnected) r(); else m.delete(w); }
 }
 function enParamSchema(fn, p) {
+  if (cur.enMode) return undefined;
   const e = cur.entries[cur.idx];
   const en = cur.en.get(e.source_id || e.id.replace(/_(he|de|zh|[a-z]{2})$/, ""));
   const f = en && (en.function || []).find(x => x.name === fn);
@@ -874,6 +888,7 @@ function renderSummary() {
 
 function renderRef() {
   const e = cur.entries[cur.idx];
+  if (cur.enMode) { $("refBody").innerHTML = ""; renderFuncList(e); return; }
   const sid = e.source_id || e.id.replace(/_(he|de|zh|[a-z]{2})$/, "");
   const en = cur.en.get(sid);
   $("refId").textContent = en ? "· " + sid : "";
@@ -889,6 +904,9 @@ function renderRef() {
       body.append(t);
     }
   }
+  renderFuncList(e);
+}
+function renderFuncList(e) {
   const fb = $("funcsBody"); fb.innerHTML = "";
   for (const f of e.function || []) {
     const props = (f.parameters && f.parameters.properties) || {};

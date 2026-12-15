@@ -44,10 +44,21 @@ Output
   data/benchmarks/<output-benchmark>/gt_fix_manifest.json
   Unchanged lines are copied byte-for-byte.
 
+Single files (--file, repeatable)
+  Only the named data files are fixed; nothing else is copied. A file gets its own review, or,
+  for a _lang_hints / _func_descs variant, the review of the file it was built from (files that
+  share that review but were not named are listed, not changed). The result goes to
+  <output-benchmark>/<lang>/<file>.jsonl (other files there are left alone, the manifest is
+  merged), or with --in-place overwrites the source file after backing it up to
+  data/benchmark_backups/<benchmark>/<lang>/<file>.<timestamp>.jsonl. Re-applying a review to
+  an already fixed file is harmless (edits already present are counted as "already").
+
 Usage
-  python scripts/cleaning/apply_benchmark_reviews.py --dry-run                        # report only
-  python scripts/cleaning/apply_benchmark_reviews.py                                  # bfcl_multiple_translatable_fixed_desc -> bfcl_multiple_translatable_fixed_desc_gt
+  python scripts/cleaning/apply_benchmark_reviews.py --benchmark X --dry-run          # report only
+  python scripts/cleaning/apply_benchmark_reviews.py --benchmark X                    # X -> X_gt
   python scripts/cleaning/apply_benchmark_reviews.py --benchmark X --output-benchmark Y --force
+  python scripts/cleaning/apply_benchmark_reviews.py --benchmark X --file en_baseline              # -> X_gt/en/en_baseline.jsonl
+  python scripts/cleaning/apply_benchmark_reviews.py --benchmark X --file en_baseline --in-place   # fix X/en/en_baseline.jsonl
 """
 
 from __future__ import annotations
@@ -296,57 +307,110 @@ def process_file(src: Path, dst: Path, review: dict, mode: str, check_final: boo
             "reviewed_ids_not_in_file": sorted(set(review) - seen)}
 
 
+def resolve_targets(src_root: Path, names: list[str]) -> list[Path]:
+    """--file values (stem, file name or <lang>/<file>.jsonl) -> data files in src_root."""
+    out = []
+    for name in names:
+        direct = src_root / name
+        if direct.is_file():
+            out.append(direct.resolve())
+            continue
+        fname = Path(name).name
+        if not fname.endswith(".jsonl"):
+            fname += ".jsonl"
+        hits = [p for p in src_root.rglob(fname) if p.is_file()]
+        if len(hits) != 1:
+            sys.exit(f"--file {name}: {'no' if not hits else len(hits)} matching .jsonl file(s) in {src_root}")
+        out.append(hits[0].resolve())
+    return out
+
+
+def merge_manifest(path: Path, fields: dict, files: dict) -> None:
+    """Single-file runs add their files to the target folder's manifest; existing top-level
+    fields (how the folder was built) are kept, and the run's details go on each file entry."""
+    old = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    files = {k: {**v, **fields} for k, v in files.items()}
+    top = {k: v for k, v in fields.items() if k != "applied_at"}
+    merged = {**top, **old, "updated_at": fields["applied_at"], "files": {**old.get("files", {}), **files}}
+    path.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--benchmark", required=True, help="Source folder under data/benchmarks/ (default: %(default)s).")
+    ap.add_argument("--benchmark", required=True, help="Source folder under data/benchmarks/.")
     ap.add_argument("--reviews-dir", type=Path, help="Folder with *.review.csv (default: data/benchmark_reviews/<benchmark>).")
     ap.add_argument("--output-benchmark", help="Output folder under data/benchmarks/ (default: <benchmark>_gt).")
+    ap.add_argument("--file", action="append", metavar="NAME",
+                    help="Only fix this data file (stem, file name or <lang>/<file>.jsonl); repeatable. "
+                         "Nothing else is copied or written.")
+    ap.add_argument("--in-place", action="store_true",
+                    help="With --file: overwrite the file in the source benchmark (a backup goes to "
+                         "data/benchmark_backups/<benchmark>/) instead of writing to the output benchmark.")
     ap.add_argument("--dry-run", action="store_true", help="Report what would change without writing anything.")
-    ap.add_argument("--force", action="store_true", help="Overwrite files in an existing output folder.")
+    ap.add_argument("--force", action="store_true", help="Overwrite existing output files.")
     args = ap.parse_args()
 
     src_root = BENCHMARKS_ROOT / args.benchmark
     rev_dir = args.reviews_dir or REVIEWS_ROOT / args.benchmark
-    out_name = args.output_benchmark or f"{args.benchmark}_gt"
+    if args.in_place and not args.file:
+        sys.exit("--in-place needs --file.")
+    if args.in_place and args.output_benchmark:
+        sys.exit("--in-place and --output-benchmark are mutually exclusive.")
+    out_name = args.benchmark if args.in_place else (args.output_benchmark or f"{args.benchmark}_gt")
     out_root = BENCHMARKS_ROOT / out_name
     if not src_root.is_dir():
         sys.exit(f"Benchmark folder not found: {src_root}")
     csvs = sorted(rev_dir.glob("*.review.csv"))
     if not csvs:
         sys.exit(f"No *.review.csv files in {rev_dir}")
-    if out_root.resolve() == src_root.resolve():
-        sys.exit("Output folder must differ from the source benchmark folder.")
-    if out_root.exists() and any(out_root.rglob("*.jsonl")) and not args.force and not args.dry_run:
+    if not args.in_place and out_root.resolve() == src_root.resolve():
+        sys.exit("Output folder must differ from the source benchmark folder (use --file ... --in-place to fix in place).")
+    targets = resolve_targets(src_root, args.file) if args.file else None
+    if targets is None and out_root.exists() and any(out_root.rglob("*.jsonl")) and not args.force and not args.dry_run:
         sys.exit(f"{out_root} already has .jsonl files; pass --force to overwrite.")
 
     # plan: target file -> (review, mode, check_final, review csv)
     plan: dict[Path, tuple] = {}
-    no_rebuild: list[Path] = []
+    no_rebuild: dict[Path, Path] = {}  # all_cues file -> review CSV it depends on
     for csv_path in csvs:
         stem = csv_path.name[: -len(".review.csv")]
         lang = stem.split("_")[0]
-        review = load_review(csv_path)
-        base = src_root / lang / f"{stem}.jsonl"
+        base = (src_root / lang / f"{stem}.jsonl").resolve()
         if not base.is_file():
-            sys.exit(f"{csv_path.name}: matching data file not found: {base}")
-        n_rm = sum(c["removed"] for c in review.values())
-        print(f"{pkg_rel(csv_path)}: {len(review)} entries with changes ({n_rm} removed)")
+            if targets is None:
+                sys.exit(f"{csv_path.name}: matching data file not found: {base}")
+            continue  # unrelated stale review; irrelevant when fixing single files
+        review = load_review(csv_path)
         plan[base] = (review, "base", True, csv_path)
         if level_of_stem(stem, lang) == "full":
             for variant, mode in DERIVED.items():
-                p = src_root / lang / f"{derived_stem(stem, lang, variant)}.jsonl"
+                p = (src_root / lang / f"{derived_stem(stem, lang, variant)}.jsonl").resolve()
                 if p.is_file():
                     plan[p] = (review, mode, False, csv_path)
-            fff = src_root / lang / f"{derived_stem(stem, lang, REBUILD_VARIANT)}.jsonl"
+            fff = (src_root / lang / f"{derived_stem(stem, lang, REBUILD_VARIANT)}.jsonl").resolve()
             if fff.is_file() and review:
-                no_rebuild.append(fff)
+                no_rebuild[fff] = csv_path
+
+    if targets is None:
+        files = [p.resolve() for p in sorted(src_root.rglob("*")) if p.is_file()]
+    else:
+        files = targets
+        for t in targets:
+            if t in no_rebuild:
+                sys.exit(f"{t.relative_to(src_root.resolve()).as_posix()} is built from other files: fix those, "
+                         f"then rebuild it with build_native_all_cues.py.")
+            if t not in plan:
+                sys.exit(f"No review CSV in {pkg_rel(rev_dir)} applies to {t.name}.")
+    for csv_path in sorted({plan[f][3] for f in files if f in plan}):
+        review = load_review(csv_path)
+        n_rm = sum(c["removed"] for c in review.values())
+        print(f"{pkg_rel(csv_path)}: {len(review)} entries with changes ({n_rm} removed)")
     print()
 
     report, problems = {}, False
-    for src in sorted(src_root.rglob("*")):
-        if not src.is_file():
-            continue
-        rel = src.relative_to(src_root)
+    backups = []
+    for src in files:
+        rel = src.relative_to(src_root.resolve())
         dst = out_root / rel
         if src in no_rebuild:
             print(f"{rel.as_posix():45s} NOT written: rebuild with build_native_all_cues.py")
@@ -361,6 +425,14 @@ def main() -> None:
                 print(f"{rel.as_posix():45s} copied unchanged")
             continue
         review, mode, check_final, csv_path = plan[src]
+        if targets is not None and not args.in_place and dst.exists() and not args.force and not args.dry_run:
+            sys.exit(f"{pkg_rel(dst)} already exists; pass --force to overwrite.")
+        if args.in_place and not args.dry_run:
+            stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+            bak = DATA_ROOT / "benchmark_backups" / args.benchmark / rel.parent / f"{src.stem}.{stamp}.jsonl"
+            bak.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, bak)
+            backups.append(bak)
         res = process_file(src, dst, review, mode, check_final, args.dry_run)
         res["review_csv"] = pkg_rel(csv_path)
         report[rel.as_posix()] = res
@@ -376,19 +448,35 @@ def main() -> None:
             problems = True
             print(f"    ! {w}")
 
+    # Other files built from the same review that were not part of this single-file run.
+    if targets is not None:
+        used = {plan[t][3] for t in targets}
+        for p in sorted(p for p, v in plan.items() if v[3] in used and p not in targets):
+            print(f"note: {p.relative_to(src_root.resolve()).as_posix()} also uses this review and was not changed "
+                  f"(add --file {p.stem} to include it)")
+
     if not args.dry_run:
-        manifest = {
-            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        fields = {
+            "created_at" if targets is None else "applied_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "source_benchmark": args.benchmark,
             "review_dir": pkg_rel(rev_dir),
-            "needs_rebuild": [p.relative_to(src_root).as_posix() for p in no_rebuild],
-            "files": report,
         }
-        (out_root / "gt_fix_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"\nWrote {pkg_rel(out_root)}")
+        manifest_path = out_root / "gt_fix_manifest.json"
+        if targets is None:
+            fields["needs_rebuild"] = [p.relative_to(src_root.resolve()).as_posix() for p in no_rebuild]
+            manifest_path.write_text(json.dumps({**fields, "files": report}, ensure_ascii=False, indent=2), encoding="utf-8")
+        else:
+            out_root.mkdir(parents=True, exist_ok=True)
+            merge_manifest(manifest_path, fields, report)
+        for b in backups:
+            print(f"Backup: {pkg_rel(b)}")
+        print(f"\nWrote {pkg_rel(out_root) if targets is None else ', '.join(pkg_rel(out_root / r) for r in report)}")
     else:
         print("\nDry run: nothing written.")
-    for p in no_rebuild:
+    # all_cues is built from the func_desc + lang_desc variants: rebuild it when one of those changed.
+    rebuild = list(no_rebuild) if targets is None else \
+        [p for p, c in no_rebuild.items() if any(plan[t][3] == c and plan[t][1] != "base" for t in targets)]
+    for p in rebuild:
         lang = p.parent.name
         print(f"Next: python scripts/benchmark_construction/build_native_all_cues.py --benchmark {out_name} --locale {lang}")
     if problems:

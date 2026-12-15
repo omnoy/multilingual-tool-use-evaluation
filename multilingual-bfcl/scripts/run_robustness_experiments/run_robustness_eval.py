@@ -699,12 +699,31 @@ STATS_COLUMNS = [
 ]
 
 
+def _entry_number(entry_id: str) -> int | None:
+    """The numeric index embedded in an entry id ('multiple_2_he' -> 2,
+    'wild_tool_bench_0_zh' -> 0): the last integer token, or None when there is none."""
+    numbers = re.findall(r"\d+", entry_id)
+    return int(numbers[-1]) if numbers else None
+
+
 def _entry_sort_key(result: EntryResult) -> tuple:
     """Stable ordering by the numeric index embedded in the id, robust across id shapes
-    like 'multiple_2_he' and 'wild_tool_bench_0_zh'. Uses the last integer token found,
-    falling back to the raw id when there is none."""
-    numbers = re.findall(r"\d+", result.id)
-    return (int(numbers[-1]) if numbers else float("inf"), result.id)
+    like 'multiple_2_he' and 'wild_tool_bench_0_zh', falling back to the raw id when
+    there is none."""
+    number = _entry_number(result.id)
+    return (number if number is not None else float("inf"), result.id)
+
+
+def parse_specific_entries(value: str) -> list[int]:
+    """argparse type for --specific-entries: '67,23,56' -> [67, 23, 56]."""
+    try:
+        numbers = [int(tok) for tok in value.split(",") if tok.strip()]
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            f"expected comma-separated entry numbers like 67,23,56, got {value!r}")
+    if not numbers:
+        raise argparse.ArgumentTypeError("no entry numbers given")
+    return list(dict.fromkeys(numbers))  # dedupe, keep order
 
 
 def _write_statistics(out_dir: Path, results: list[EntryResult]) -> None:
@@ -863,7 +882,18 @@ async def run_benchmark(
         raise FileNotFoundError(f"Benchmark not found: {bench_path}")
 
     entries = _load_jsonl(bench_path)
-    if args.limit and args.limit > 0:
+    if args.specific_entries:
+        # --specific-entries: rerun only these entry numbers (--limit is ignored).
+        wanted = set(args.specific_entries)
+        entries = [e for e in entries if _entry_number(e["id"]) in wanted]
+        missing = sorted(wanted - {_entry_number(e["id"]) for e in entries})
+        if missing:
+            print(f"  ! {benchmark}: no entries numbered {missing}", file=sys.stderr)
+        if not entries:
+            print(f"  ! {benchmark}: none of --specific-entries found; skipping",
+                  file=sys.stderr)
+            return
+    elif args.limit and args.limit > 0:
         entries = entries[: args.limit]
 
     # The file stem was checked in main(); also check what the entries say they are (a
@@ -944,8 +974,9 @@ async def run_benchmark(
 
     # On a --resume run, this invocation only produced the missing entries. Rebuild the
     # stats over EVERY transcript on disk so statistics.csv / summary.json describe the
-    # whole benchmark (the entries done earlier + the ones just filled in).
-    if args.resume:
+    # whole benchmark (the entries done earlier + the ones just filled in). The same goes
+    # for --specific-entries, whose new transcripts replace the old ones for those ids.
+    if args.resume or args.specific_entries:
         results = _load_results_from_transcripts(out_dir, args.model)
     # Keep statistics ordered by entry index for stable diffs.
     results.sort(key=_entry_sort_key)
@@ -1099,7 +1130,18 @@ def main() -> None:
                         help="Do not call the API: rebuild statistics.csv and summary.json "
                              "(including the cost column) from existing transcripts for the "
                              "given --benchmark/--model/--category/--lang-dir.")
+    parser.add_argument("--specific-entries", type=parse_specific_entries, default=None,
+                        help="Rerun only these entries, given as comma-separated entry "
+                             "numbers (the number in the id, e.g. 67 for multiple_67_de), "
+                             "e.g. --specific-entries 67,23,56. Overwrites their transcripts, "
+                             "ignores --limit, and rebuilds statistics.csv/summary.json over "
+                             "all transcripts on disk.")
     args = parser.parse_args()
+    if args.specific_entries and args.resume:
+        parser.error("--specific-entries reruns the given entries; do not combine it with "
+                     "--resume, which would skip the ones that already have transcripts")
+    if args.specific_entries and args.recompute_stats:
+        parser.error("--specific-entries has no effect with --recompute-stats")
 
     # Route guard: Claude deployments are served on the Foundry /anthropic route
     # (--model-type claude), NOT the OpenAI-compatible /openai/v1 route. Sending a

@@ -13,6 +13,9 @@ Any argument not recognised here is forwarded verbatim to run_robustness_eval.py
 --max-threads N (default 30) caps how many run_robustness_eval.py processes run at once;
 the remaining jobs start as earlier ones finish.
 
+--specific-entries 67,23,56 is forwarded to every job: only those entry numbers are rerun
+(their transcripts overwritten, stats rebuilt over all transcripts).
+
 --error-lvls (one or more of params | params_translated | lang) is required; each level gets its own processes
 (run in parallel with the rest) and is forwarded as --error-lvl. It picks the 400 message
 wording and the results subfolder <output-dir>/<model>/<category>/<lang-dir>/<error-lvl>/.
@@ -132,7 +135,22 @@ def main() -> None:
     parser.add_argument("--max-threads", type=int, default=30,
                         help="Maximum number of run_robustness_eval.py processes running at "
                              "the same time; the rest wait in a queue (default 30).")
+    parser.add_argument("--specific-entries", default=None,
+                        help="Forwarded --specific-entries: rerun only these entry numbers, "
+                             "comma-separated, e.g. --specific-entries 67,23,56. Applies to "
+                             "every selected model x benchmark.")
     args, passthrough = parser.parse_known_args()
+    if args.specific_entries is not None:
+        try:
+            if not [int(t) for t in args.specific_entries.split(",") if t.strip()]:
+                raise ValueError
+        except ValueError:
+            parser.error(f"--specific-entries expects comma-separated entry numbers like "
+                         f"67,23,56, got {args.specific_entries!r}")
+        if args.recompute_stats or "--resume" in passthrough:
+            parser.error("--specific-entries cannot be combined with --resume or "
+                         "--recompute-stats")
+        passthrough += ["--specific-entries", args.specific_entries]
     if args.max_threads < 1:
         parser.error("--max-threads must be at least 1")
 

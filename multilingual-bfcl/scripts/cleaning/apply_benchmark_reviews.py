@@ -298,7 +298,7 @@ def process_file(src: Path, dst: Path, review: dict, mode: str, check_final: boo
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--benchmark", default="bfcl_multiple_translatable_fixed_desc", help="Source folder under data/benchmarks/ (default: %(default)s).")
+    ap.add_argument("--benchmark", required=True, help="Source folder under data/benchmarks/ (default: %(default)s).")
     ap.add_argument("--reviews-dir", type=Path, help="Folder with *.review.csv (default: data/benchmark_reviews/<benchmark>).")
     ap.add_argument("--output-benchmark", help="Output folder under data/benchmarks/ (default: <benchmark>_gt).")
     ap.add_argument("--dry-run", action="store_true", help="Report what would change without writing anything.")

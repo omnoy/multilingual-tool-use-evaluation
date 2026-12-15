@@ -10,6 +10,9 @@ nargs="+"), so one model failing does not stop the others.
 Any argument not recognised here is forwarded verbatim to run_robustness_eval.py
 (e.g. --resume, --concurrency 8, --max-api-calls 12).
 
+--max-threads N (default 30) caps how many run_robustness_eval.py processes run at once;
+the remaining jobs start as earlier ones finish.
+
 --error-lvls (one or more of params | params_translated | lang) is required; each level gets its own processes
 (run in parallel with the rest) and is forwarded as --error-lvl. It picks the 400 message
 wording and the results subfolder <output-dir>/<model>/<category>/<lang-dir>/<error-lvl>/.
@@ -48,6 +51,7 @@ import argparse
 import csv
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from error_levels import ERROR_LEVELS, check_applicable, experiment_of
@@ -125,7 +129,12 @@ def main() -> None:
     parser.add_argument("--output-dir", default="results_robustness",
                         help="Forwarded --output-dir (relative to the package root).")
     parser.add_argument("--dry-run", action="store_true", help="Print commands only.")
+    parser.add_argument("--max-threads", type=int, default=30,
+                        help="Maximum number of run_robustness_eval.py processes running at "
+                             "the same time; the rest wait in a queue (default 30).")
     args, passthrough = parser.parse_known_args()
+    if args.max_threads < 1:
+        parser.error("--max-threads must be at least 1")
 
     unknown = [m for m in args.models if m not in MODELS]
     if unknown:
@@ -192,10 +201,15 @@ def main() -> None:
             print(subprocess.list2cmdline(cmd))
         return
 
-    failed: list[str] = []
-    print(f"Launching {len(commands)} processes in parallel.", flush=True)
-    procs = {job: subprocess.Popen(cmd, cwd=PACKAGE_ROOT) for job, cmd in commands.items()}
-    failed = [job for job, p in procs.items() if p.wait() != 0]
+    workers = min(args.max_threads, len(commands)) or 1
+    print(f"Launching {len(commands)} processes, at most {workers} at a time.", flush=True)
+
+    def run_job(cmd: list[str]) -> int:
+        return subprocess.run(cmd, cwd=PACKAGE_ROOT).returncode
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {job: pool.submit(run_job, cmd) for job, cmd in commands.items()}
+        failed = [job for job, fut in futures.items() if fut.result() != 0]
 
     print(f"\nDone. {len(commands) - len(failed)}/{len(commands)} jobs succeeded.")
     if failed:

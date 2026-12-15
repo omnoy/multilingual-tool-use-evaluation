@@ -40,6 +40,11 @@ Usage:
     # with no transcripts are skipped:
     python scripts/run_robustness_sweep.py --error-lvl params --lang-dir de --recompute-stats
 
+    # Re-score saved transcripts against the current ground truth (after editing the
+    # benchmark files), no API calls; also rebuilds the stats. Pairs with no transcripts
+    # are skipped:
+    python scripts/run_robustness_sweep.py --error-lvl params lang --lang-dir de tr --rescore ...
+
     # Just print the commands:
     python scripts/run_robustness_sweep.py --error-lvl params --lang-dir de --dry-run
 
@@ -129,6 +134,12 @@ def main() -> None:
     parser.add_argument("--recompute-stats", action="store_true",
                         help="No API calls: rebuild statistics.csv and summary.json from "
                              "existing transcripts. Pairs with no transcripts are skipped.")
+    parser.add_argument("--rescore", action="store_true",
+                        help="No API calls: re-check saved attempts against the benchmark "
+                             "files' current ground truth and rebuild statistics.csv and "
+                             "summary.json (see run_robustness_eval.py --rescore). Pairs with "
+                             "no transcripts are skipped. With --specific-entries, only those "
+                             "entries are rescored.")
     parser.add_argument("--output-dir", default="results_robustness",
                         help="Forwarded --output-dir (relative to the package root).")
     parser.add_argument("--dry-run", action="store_true", help="Print commands only.")
@@ -151,6 +162,9 @@ def main() -> None:
             parser.error("--specific-entries cannot be combined with --resume or "
                          "--recompute-stats")
         passthrough += ["--specific-entries", args.specific_entries]
+    if args.rescore and (args.recompute_stats or "--resume" in passthrough):
+        parser.error("--rescore already rebuilds the stats; do not combine it with "
+                     "--recompute-stats or --resume")
     if args.max_threads < 1:
         parser.error("--max-threads must be at least 1")
 
@@ -186,17 +200,17 @@ def main() -> None:
             for m in args.models
             for (c, l), bms in combo_benchmarks.items()
             for b in bms]
-    if not args.recompute_stats:
+    if not args.recompute_stats and not args.rescore:
         # Refuse inapplicable error level / experiment combinations before launching.
         for e, m, c, l, b in jobs:
             check_applicable(e, experiment_of(b, l), where=f"{c}/{l}/{b}")
-    if args.recompute_stats:
+    if args.recompute_stats or args.rescore:
         # The harness raises on a benchmark with no transcripts, so skip those up front.
         skipped = [j for j in jobs if not has_transcripts(args.output_dir, *j)]
         for e, m, c, l, b in skipped:
             print(f"Skipping {m} / {c}/{l}/{e}/{b} (no transcripts)")
         jobs = [j for j in jobs if j not in skipped]
-        passthrough.append("--recompute-stats")
+        passthrough.append("--rescore" if args.rescore else "--recompute-stats")
 
     commands = {
         f"{model} / {category}/{lang_dir}/{error_lvl}/{benchmark}": [
@@ -231,7 +245,7 @@ def main() -> None:
 
     print(f"\nDone. {len(commands) - len(failed)}/{len(commands)} jobs succeeded.")
     if failed:
-        hint = "" if args.recompute_stats else " — rerun those with --resume"
+        hint = "" if args.recompute_stats or args.rescore else " — rerun those with --resume"
         print(f"Failed: {failed}{hint}")
         sys.exit(1)
 

@@ -5,19 +5,19 @@
   "localization_level": "native_qt_func_descs",
   "benchmark": "zh_native_qt_func_descs",
   "model": "DeepSeek-V4-Pro",
-  "success": false,
-  "first_attempt_success": false,
-  "success_with_extra_calls": false,
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": true,
   "num_attempts": 1,
   "num_api_calls": 1,
   "num_clarifications": 0,
-  "num_failed_calls": 1,
-  "final_error_type": "no_matching_call",
+  "num_failed_calls": 0,
+  "final_error_type": null,
   "total_input_tokens": 485,
-  "total_output_tokens": 86,
-  "total_latency_s": 1.475473165512085,
-  "estimated_cost_usd": 0.0011431800000000002,
-  "error": "BadRequestError: Error code: 400 - {'id': '3cc7563ab34e45b0a98a2c6f08856975', 'model': 'DeepSeek-V4-Pro', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': ''}, 'finish_reason': 'content_filter', 'content_filter_results': {'error': {'code': 'content_filter', 'message': \"Response content blocked by label 'IPNLCitations'.\"}}}], 'usage': {'prompt_tokens': 375, 'completion_tokens': 1376, 'total_tokens': 1751}, 'created': 1795513476, 'object': 'chat.completion', 'prompt_filter_results': None}",
+  "total_output_tokens": 167,
+  "total_latency_s": 2.8080029487609863,
+  "estimated_cost_usd": 0.0014250600000000001,
+  "error": null,
   "query": [
     [
       {
@@ -46,40 +46,92 @@
     {
       "attempt": 1,
       "text": [
-        "我需要先获取XYZ公司产品A的当前价格，然后再计算销量提高10%后的收入。"
+        "我需要先获取XYZ公司产品A的当前价格，然后计算销量提高10%后的收入。让我同时进行这两个调用。"
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
             "company": "XYZ",
-            "product": "产品A"
+            "product": "A"
           },
-          "id": "call_b917b8650e594b71bb8ea163"
+          "id": "call_bc92f71145f4430ca1ea17e2"
+        },
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "XYZ",
+            "product": "A",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_a1bbaf696e0d4f1d83c6026d"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
             "company": "XYZ",
-            "product": "产品A"
+            "product": "A"
+          }
+        },
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ",
+            "product": "A",
+            "sales_units_increase_percentage": 10
           }
         }
       ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
-      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
       "input_tokens": 485,
-      "output_tokens": 86,
-      "latency_s": 1.475473165512085,
-      "num_calls": 1,
+      "output_tokens": 167,
+      "latency_s": 2.8080029487609863,
+      "num_calls": 2,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": true,
+      "language_mismatches": null
     }
   ],
-  "final_messages": null,
-  "system_prompt": null
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+    },
+    {
+      "content": "我需要先获取XYZ公司产品A的当前价格，然后计算销量提高10%后的收入。让我同时进行这两个调用。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_bc92f71145f4430ca1ea17e2",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_a1bbaf696e0d4f1d83c6026d",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
 }

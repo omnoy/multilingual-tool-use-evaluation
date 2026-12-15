@@ -5,19 +5,19 @@
   "localization_level": "native_query_native_target",
   "benchmark": "he_native_query_native_target",
   "model": "Kimi-K3.1-Pro",
-  "success": false,
+  "success": true,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 1,
+  "num_attempts": 2,
   "num_api_calls": 2,
-  "num_clarifications": 1,
+  "num_clarifications": 0,
   "num_failed_calls": 1,
-  "final_error_type": "no_matching_call",
-  "total_input_tokens": 913,
-  "total_output_tokens": 297,
-  "total_latency_s": 3.287461042404175,
-  "estimated_cost_usd": 0.0055154,
-  "error": "NotFoundError: No route found or no valid deployments to route to, please use a deployment specific header to route.",
+  "final_error_type": null,
+  "total_input_tokens": 977,
+  "total_output_tokens": 363,
+  "total_latency_s": 4.723277568817139,
+  "estimated_cost_usd": 0.0064215999999999995,
+  "error": null,
   "query": [
     [
       {
@@ -41,25 +41,6 @@
   "attempts": [
     {
       "attempt": 1,
-      "text": [
-        "{\"era_name\": \"Ice Age\", \"calculate_years_ago\": true}"
-      ],
-      "tool_calls": [],
-      "decoded": null,
-      "valid": false,
-      "error_type": "no_function_call",
-      "checker_error": null,
-      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
-      "input_tokens": 342,
-      "output_tokens": 187,
-      "latency_s": 1.8346045017242432,
-      "num_calls": 0,
-      "is_tool_call": false,
-      "relaxed": false,
-      "language_mismatches": null
-    },
-    {
-      "attempt": 2,
       "text": [],
       "tool_calls": [
         {
@@ -68,7 +49,7 @@
             "era_name": "Ice Age",
             "calculate_years_ago": true
           },
-          "id": "call_82790571fb9c486f9e084e3e"
+          "id": "call_27b08dcb284843b79a7bcddd"
         }
       ],
       "decoded": [
@@ -85,9 +66,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid language for parameters in function 'geology_get_era'. Please review the function parameters and try again.",
-      "input_tokens": 571,
-      "output_tokens": 110,
-      "latency_s": 1.4528565406799316,
+      "input_tokens": 342,
+      "output_tokens": 230,
+      "latency_s": 2.8467371463775635,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -106,8 +87,95 @@
           }
         ]
       ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "geology_get_era",
+          "arguments": {
+            "era_name": "עידן הקרח",
+            "calculate_years_ago": true
+          },
+          "id": "call_5b1470903bd54b91a676165f"
+        }
+      ],
+      "decoded": [
+        {
+          "geology_get_era": {
+            "era_name": "עידן הקרח",
+            "calculate_years_ago": true
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 635,
+      "output_tokens": 133,
+      "latency_s": 1.8765404224395752,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
-  "final_messages": null,
-  "system_prompt": null
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "חשב לפני כמה שנים היה עידן הקרח?"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_27b08dcb284843b79a7bcddd",
+          "function": {
+            "arguments": "{\"era_name\": \"Ice Age\", \"calculate_years_ago\": true}",
+            "name": "geology_get_era"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond to Hebrew user: \"חשב לפני כמה שנים היה עידן הקרח?\" = Calculate how many years ago was the ice age? Should use geology_get_era with era_name likely \"Ice Age\" and calculate_years_ago true. Should determine exact term tool expects perhaps \"Ice Age\" geological era. I must call correct function exactly. Should have no extra prose likely tool call. I have tool definitions. I should call geology_get_era {\"era_name\":\"Ice Age\",\"calculate_years_ago\":true}. But think if Hebrew \"עידן הקרח\" = \"the Ice Age\", could be Pleistocene? User asks calculate years ago was ice age. Tool geological era. Use era_name \"Ice Age\"."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'geology_get_era'. Please review the function parameters and try again.",
+      "tool_call_id": "call_27b08dcb284843b79a7bcddd"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_5b1470903bd54b91a676165f",
+          "function": {
+            "arguments": "{\"era_name\": \"עידן הקרח\", \"calculate_years_ago\": true}",
+            "name": "geology_get_era"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got error invalid language for parameters. Should interpret: perhaps tool requires Hebrew? It says user Hebrew understand request Hebrew and respond correct function exactly. My parameters English considered invalid language? Should try era_name in Hebrew \"עידן הקרח\" perhaps. calculate true. I need call again."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
 }

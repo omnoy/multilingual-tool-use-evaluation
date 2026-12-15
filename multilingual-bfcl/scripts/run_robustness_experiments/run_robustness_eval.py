@@ -72,6 +72,15 @@ unpriced (cost 0) and a warning is printed. Pass --recompute-stats to rebuild
 statistics.csv + summary.json (including cost) from existing transcripts WITHOUT calling
 the API — useful after editing prices or to add the cost column to older runs.
 
+Pass --rescore after changing a benchmark's ground truth: it re-checks every recorded
+attempt against the benchmark file's current ground truth, again WITHOUT calling the API.
+If an earlier attempt now passes, the run would have stopped there, so the transcript is
+cut after it (the dropped attempts/messages and the previous numbers are kept under the
+transcript's "rescore" key). A recorded success that no longer passes cannot be rescored
+(what the model would have done next is unknown); such entries are listed for a rerun with
+--specific-entries. --error-lvl lang caveat: the lang/params message a failed attempt got
+was chosen with the old ground truth and is not re-derived.
+
 A "model" here is an Azure deployment name. --model-type selects the route + how request
 parameters are shaped: 'standard'/'reasoning' use the OpenAI-compatible v1 route, and
 'responses' uses the v1 /responses route, and 'claude' uses the Foundry /anthropic route
@@ -105,6 +114,10 @@ Usage:
 
     # Rebuild stats + cost from existing transcripts, no API calls:
     python scripts/run_robustness_eval.py --benchmark he_native_query_eng_target --error-lvl params --recompute-stats
+
+    # Re-score existing transcripts against the current ground truth, no API calls:
+    python scripts/run_robustness_experiments/run_robustness_eval.py --category bfcl_multiple_translatable \
+        --lang-dir tr --benchmark tr_native_query_native_target --model gpt-4o --error-lvl params --rescore
 
 Environment (multilingual-bfcl/.env):
     AZURE_OPENAI_ENDPOINT=...      # …/openai/v1 (or the resource root)
@@ -849,6 +862,208 @@ def recompute_stats(benchmark: str, args: argparse.Namespace) -> None:
     print(f"  -> wrote {out_dir}")
 
 
+# Items in final_messages that carry OUR side of the conversation (the query and the
+# feedback after each model turn); everything else is model output (OpenAI/Claude
+# assistant messages, Responses function_call/reasoning items).
+_FEEDBACK_ROLES = {"user", "tool", "system", "developer"}
+
+
+def _is_feedback_item(item: Any) -> bool:
+    return isinstance(item, dict) and (
+        item.get("role") in _FEEDBACK_ROLES or item.get("type") == "function_call_output"
+    )
+
+
+def _model_turn_ends(messages: list) -> list[int]:
+    """Index just past each model turn in final_messages (one per API call)."""
+    ends, in_turn = [], False
+    for i, item in enumerate(messages):
+        if _is_feedback_item(item):
+            if in_turn:
+                ends.append(i)
+            in_turn = False
+        else:
+            in_turn = True
+    if in_turn:
+        ends.append(len(messages))
+    return ends
+
+
+_RESCORE_STAT_FIELDS = (
+    "success", "first_attempt_success", "success_with_extra_calls", "num_attempts",
+    "num_api_calls", "num_clarifications", "num_failed_calls", "final_error_type",
+    "total_input_tokens", "total_output_tokens", "total_latency_s",
+)
+
+
+def _rescore_transcript(data: dict, entry: dict, registry_name: str, category: str,
+                        allow_extra_calls: bool) -> tuple[str, dict | None]:
+    """Re-check a transcript's recorded calls against entry's current ground truth.
+
+    Returns (status, new_data): status is 'unchanged', 'updated' (same outcome, error
+    details / ground truth refreshed), 'earlier' / 'now_success' (an earlier attempt now
+    passes; the conversation is cut there), or 'needs_rerun' (the recorded success no
+    longer passes and no earlier attempt does, so what the model would have done next is
+    unknown; new_data is None)."""
+    gt = entry.get("ground_truth")
+    attempts = copy.deepcopy(data.get("attempts") or [])
+    first_valid = None
+    for idx, at in enumerate(attempts):
+        if not at.get("is_tool_call"):
+            continue
+        if at.get("decoded") is None:  # decode_failed: nothing to re-check
+            at.update(valid=False, relaxed=False)
+        else:
+            try:
+                chk = evaluate_call(entry["function"], at["decoded"], gt,
+                                    registry_name, category, allow_extra_calls)
+                at.update(valid=bool(chk.get("valid")), relaxed=bool(chk.get("relaxed")),
+                          error_type=chk.get("error_type"), checker_error=chk.get("error"))
+            except Exception as exc:
+                at.update(valid=False, relaxed=False, error_type="decode_failed",
+                          checker_error=[str(exc)])
+        if at["valid"]:
+            at.update(error_type=None, checker_error=None, feedback_sent=None)
+            first_valid = idx
+            break
+
+    old_success = bool(data.get("success"))
+    if first_valid is None and old_success:
+        return "needs_rerun", None
+
+    new = dict(data)
+    new["ground_truth"] = gt
+    kept = attempts if first_valid is None else attempts[: first_valid + 1]
+    dropped = (data.get("attempts") or [])[len(kept):]
+    new["attempts"] = kept
+    tool = [a for a in kept if a.get("is_tool_call")]
+    new.update(
+        success=first_valid is not None,
+        first_attempt_success=first_valid is not None and len(tool) == 1,
+        success_with_extra_calls=first_valid is not None and bool(kept[-1].get("relaxed")),
+        num_attempts=len(tool),
+        num_api_calls=len(kept),
+        num_clarifications=sum(not a.get("is_tool_call") for a in kept),
+        num_failed_calls=sum(not a.get("valid") for a in tool),
+        final_error_type=None if first_valid is not None else
+        (kept[-1].get("error_type") if kept else data.get("final_error_type")),
+    )
+    outcome_changed = any(new.get(k) != data.get(k) for k in
+                          ("success", "num_attempts", "num_api_calls", "success_with_extra_calls"))
+    if dropped:
+        new.update(
+            total_input_tokens=sum(a.get("input_tokens") or 0 for a in kept),
+            total_output_tokens=sum(a.get("output_tokens") or 0 for a in kept),
+            total_latency_s=sum(a.get("latency_s") or 0.0 for a in kept),
+        )
+        new["estimated_cost_usd"] = estimated_cost_usd(
+            data.get("model") or "", new["total_input_tokens"], new["total_output_tokens"])
+    dropped_messages = None
+    if dropped:
+        msgs = data.get("final_messages")
+        ends = _model_turn_ends(msgs) if isinstance(msgs, list) else []
+        if len(ends) == len(data.get("attempts") or []):
+            new["final_messages"] = msgs[: ends[len(kept) - 1]]
+            dropped_messages = msgs[ends[len(kept) - 1]:]
+    if outcome_changed:
+        history = list(data.get("rescore") or [])
+        history.append({
+            "rescored_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "previous": {k: data.get(k) for k in _RESCORE_STAT_FIELDS},
+            "previous_ground_truth": data.get("ground_truth"),
+            "dropped_attempts": dropped,
+            # None when final_messages could not be split into turns (left uncut).
+            "dropped_messages": dropped_messages,
+        })
+        new["rescore"] = history
+
+    if new == data:
+        return "unchanged", None
+    if not outcome_changed:
+        return "updated", new
+    return ("earlier" if old_success else "now_success"), new
+
+
+def rescore_benchmark(benchmark: str, args: argparse.Namespace) -> None:
+    """--rescore: re-check every recorded attempt against the benchmark file's CURRENT
+    ground truth, without calling the API, then rebuild statistics.csv + summary.json.
+
+    Valid because a conversation up to an attempt does not depend on the ground truth
+    (the error message does not reveal it), so if an earlier attempt now passes, the run
+    would have stopped there: the transcript is cut after that attempt (dropped attempts
+    and messages are kept under "rescore"). Caveat for --error-lvl lang: whether a failed
+    attempt got the 'lang' or 'params' message depended on the old ground truth; that
+    message is not re-derived. If the recorded success no longer passes and no earlier
+    attempt does, the entry is left as is and listed for a real rerun."""
+    out_dir = _out_dir_for(benchmark, args)
+    transcripts = out_dir / "transcripts"
+    if not transcripts.is_dir():
+        raise FileNotFoundError(f"No transcripts under: {transcripts}")
+    bench_path = DATA_ROOT / args.category / args.lang_dir / f"{benchmark}.jsonl"
+    if not bench_path.exists():
+        raise FileNotFoundError(f"Benchmark not found: {bench_path}")
+    entries = {e["id"]: e for e in _load_jsonl(bench_path)}
+
+    old_summary = {}
+    if (out_dir / "summary.json").exists():
+        old_summary = json.loads((out_dir / "summary.json").read_text(encoding="utf-8"))
+    # Score the way the run was scored (the strict/relaxed call-count setting is in its summary).
+    allow_extra_calls = old_summary.get("allow_extra_calls", not args.strict_call_count)
+
+    registry_name = f"{args.model}-FC"
+    template = (_TEMPLATE_CLAUDE_FC_KEY if args.model.lower().startswith("claude")
+                else _TEMPLATE_OPENAI_FC_KEY)
+    ensure_model_config(registry_name, args.model, template)
+
+    wanted = set(args.specific_entries or [])
+    counts: dict[str, int] = {}
+    changes, rerun = [], []
+    for path in sorted(transcripts.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if wanted and _entry_number(data["id"]) not in wanted:
+            continue
+        entry = entries.get(data["id"])
+        if entry is None or entry.get("ground_truth") is None:
+            status, new = "not_in_benchmark", None
+        elif data.get("error"):
+            status, new = "errored", None
+        else:
+            status, new = _rescore_transcript(data, entry, registry_name, args.category,
+                                              allow_extra_calls)
+        counts[status] = counts.get(status, 0) + 1
+        if status == "needs_rerun":
+            rerun.append(data["id"])
+        if new is not None:
+            with path.open("w", encoding="utf-8") as fh:
+                json.dump(new, fh, ensure_ascii=False, indent=2, default=_json_default)
+            if status in ("earlier", "now_success"):
+                changes.append(f"  {status:12s} {data['id']}: attempts {data.get('num_attempts')} -> "
+                               f"{new['num_attempts']}" + ("" if data.get("success") else " (was a failure)"))
+
+    results = _load_results_from_transcripts(out_dir, args.model)
+    meta = _summary_meta(benchmark, args, rescored_from_transcripts=True,
+                         rescored_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+    # Keep the run's own settings, not this invocation's defaults.
+    for k in ("max_tool_call_attempts", "max_api_calls", "lang_prefix", "allow_extra_calls"):
+        if k in old_summary:
+            meta[k] = old_summary[k]
+    _write_statistics(out_dir, results)
+    summary = _write_summary(out_dir, results, meta)
+
+    print(f"=== {benchmark} | rescored against {bench_path.name} (no API calls) ===")
+    print("  " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    for line in changes:
+        print(line)
+    print(f"  -> success {old_summary.get('success_count', '?')} -> {summary['success_count']}"
+          f"/{summary['scored_entries']}, first-attempt "
+          f"{old_summary.get('first_attempt_success_count', '?')} -> {summary['first_attempt_success_count']}")
+    if rerun:
+        nums = ",".join(str(_entry_number(i)) for i in rerun)
+        print(f"  ! {len(rerun)} recorded success(es) no longer pass and need a real rerun: "
+              f"--specific-entries {nums}")
+    print(f"  -> wrote {out_dir}")
+
+
 def _entry_experiment(entry: dict) -> str:
     """An entry's experiment: its localization_level, or the baseline for an entry with
     no locale (the English source files)."""
@@ -1013,6 +1228,11 @@ async def main_async(args: argparse.Namespace) -> None:
         for benchmark in args.benchmark:
             recompute_stats(benchmark, args)
         return
+    if args.rescore:
+        # Re-check saved attempts against the current ground truth — no API calls.
+        for benchmark in args.benchmark:
+            rescore_benchmark(benchmark, args)
+        return
 
     model_type = ModelType(args.model_type)
     registry_name = f"{args.model}-FC"
@@ -1130,6 +1350,12 @@ def main() -> None:
                         help="Do not call the API: rebuild statistics.csv and summary.json "
                              "(including the cost column) from existing transcripts for the "
                              "given --benchmark/--model/--category/--lang-dir.")
+    parser.add_argument("--rescore", action="store_true",
+                        help="Do not call the API: re-check every recorded attempt against the "
+                             "benchmark file's CURRENT ground truth (after editing it), cut a "
+                             "transcript at an earlier attempt that now passes, and rebuild "
+                             "statistics.csv/summary.json. With --specific-entries, only those "
+                             "entries are rescored.")
     parser.add_argument("--specific-entries", type=parse_specific_entries, default=None,
                         help="Rerun only these entries, given as comma-separated entry "
                              "numbers (the number in the id, e.g. 67 for multiple_67_de), "
@@ -1142,6 +1368,9 @@ def main() -> None:
                      "--resume, which would skip the ones that already have transcripts")
     if args.specific_entries and args.recompute_stats:
         parser.error("--specific-entries has no effect with --recompute-stats")
+    if args.rescore and (args.recompute_stats or args.resume):
+        parser.error("--rescore already rebuilds the stats; do not combine it with "
+                     "--recompute-stats or --resume")
 
     # Route guard: Claude deployments are served on the Foundry /anthropic route
     # (--model-type claude), NOT the OpenAI-compatible /openai/v1 route. Sending a
@@ -1149,13 +1378,14 @@ def main() -> None:
     # catch the obvious mismatch here with an actionable message.
     model_is_claude = args.model.lower().startswith("claude")
     type_is_claude = args.model_type == ModelType.CLAUDE.value
-    if model_is_claude and not type_is_claude:
+    offline = args.recompute_stats or args.rescore  # no API calls, so the route is irrelevant
+    if model_is_claude and not type_is_claude and not offline:
         parser.error(
             f"'{args.model}' looks like a Claude deployment but --model-type is "
             f"'{args.model_type}'. Claude models are served on the Foundry /anthropic "
             "route; pass --model-type claude."
         )
-    if type_is_claude and not model_is_claude:
+    if type_is_claude and not model_is_claude and not offline:
         print(
             f"  ! --model-type claude with non-Claude deployment '{args.model}'; "
             "this will call the /anthropic route with that model name.",
@@ -1164,7 +1394,7 @@ def main() -> None:
 
     # Refuse an error level that does not apply to a requested experiment, before any
     # API call (run_benchmark re-checks against the entries' own localization_level).
-    if not args.recompute_stats:
+    if not (args.recompute_stats or args.rescore):
         for benchmark in args.benchmark:
             check_applicable(args.error_lvl, experiment_of(benchmark, args.lang_dir),
                              where=f"{args.lang_dir}/{benchmark}")

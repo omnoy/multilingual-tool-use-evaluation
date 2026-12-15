@@ -8,15 +8,15 @@
   "success": true,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 2,
-  "num_api_calls": 2,
+  "num_attempts": 3,
+  "num_api_calls": 3,
   "num_clarifications": 0,
-  "num_failed_calls": 1,
+  "num_failed_calls": 2,
   "final_error_type": null,
-  "total_input_tokens": 912,
-  "total_output_tokens": 420,
-  "total_latency_s": 4.651011228561401,
-  "estimated_cost_usd": 0.0069276,
+  "total_input_tokens": 1768,
+  "total_output_tokens": 568,
+  "total_latency_s": 6.597525596618652,
+  "estimated_cost_usd": 0.010598400000000001,
   "error": null,
   "query": [
     [
@@ -33,7 +33,8 @@
           "vegan"
         ],
         "recipe_type": [
-          "dessert"
+          "Brownies",
+          "brownie"
         ],
         "time": [
           30
@@ -53,7 +54,7 @@
             "recipe_type": "brownies",
             "time": 29
           },
-          "id": "call_c8d41a271545416380deb898"
+          "id": "call_c9da45177964443cb0b26121"
         }
       ],
       "decoded": [
@@ -72,8 +73,8 @@
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
       "input_tokens": 332,
-      "output_tokens": 191,
-      "latency_s": 2.7891485691070557,
+      "output_tokens": 166,
+      "latency_s": 3.166849136352539,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -88,9 +89,9 @@
           "arguments": {
             "dietary_restrictions": "vegan",
             "recipe_type": "dessert",
-            "time": 30
+            "time": 25
           },
-          "id": "call_295a68d954564782989cd252"
+          "id": "call_775922daa1214a188fad76ef"
         }
       ],
       "decoded": [
@@ -98,6 +99,43 @@
           "find_recipe": {
             "dietary_restrictions": "vegan",
             "recipe_type": "dessert",
+            "time": 25
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "input_tokens": 555,
+      "output_tokens": 269,
+      "latency_s": 2.0524914264678955,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "find_recipe",
+          "arguments": {
+            "dietary_restrictions": "Vegan",
+            "recipe_type": "Brownies",
+            "time": 30
+          },
+          "id": "call_e127c21cea0342aa95d1d225"
+        }
+      ],
+      "decoded": [
+        {
+          "find_recipe": {
+            "dietary_restrictions": "Vegan",
+            "recipe_type": "Brownies",
             "time": 30
           }
         }
@@ -106,9 +144,9 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 580,
-      "output_tokens": 229,
-      "latency_s": 1.8618626594543457,
+      "input_tokens": 881,
+      "output_tokens": 133,
+      "latency_s": 1.3781850337982178,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -129,7 +167,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_c8d41a271545416380deb898",
+          "id": "call_c9da45177964443cb0b26121",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownies\", \"time\": 29}",
             "name": "find_recipe"
@@ -138,12 +176,12 @@
           "index": 0
         }
       ],
-      "reasoning_content": "I need respond to user asking find vegan recipe brownies prep under 30 minutes. I have tool find_recipe. Should call with dietary_restrictions vegan, recipe_type brownies, time perhaps 29 or 30? \"under 30 minutes\" means <30. Tool time \"Time limit in minutes to prep the meal.\" integer. Should use 29 perhaps to ensure under 30, or 30 convention. I should call 29 ideally. Then use result. Should think no other tools relevant. I need not ask. Call."
+      "reasoning_content": "I need respond to user wants find me a vegan recipe for brownies prep time under 30 minutes. Should call find_recipe with dietary restrictions vegan, recipe type brownies, time 29? Under 30 means time limit in minutes to prep meal. Could use 29 or 30? User explicitly under 30, so 29 perhaps. Should use tool. Should see result. I'll invoke find_recipe."
     },
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "tool_call_id": "call_c8d41a271545416380deb898"
+      "tool_call_id": "call_c9da45177964443cb0b26121"
     },
     {
       "content": "",
@@ -154,16 +192,41 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_295a68d954564782989cd252",
+          "id": "call_775922daa1214a188fad76ef",
           "function": {
-            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"dessert\", \"time\": 30}",
+            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"dessert\", \"time\": 25}",
             "name": "find_recipe"
           },
           "type": "function",
           "index": 0
         }
       ],
-      "reasoning_content": "Tool error invalid parameters. Should inspect? Schema seemingly correct. Could be recipe_type expected \"dessert\" not brownies? Or dietary restrictions enum? I need retry likely time 30? Invalid parameters generic. Should infer. Could be exact expected dietary_restrictions \"vegan\", recipe_type \"dessert\", time 30. User brownies. I should retry perhaps recipe_type \"dessert\" time 30. But perhaps function requires capitalized? Should not overthink? I should try with time 30 and recipe_type \"brownies\" because perhaps 29 weird? unlikely. 400 invalid parameters could be recipe_type must be one of breakfast lunch dinner dessert? I can try dessert, time 30."
+      "reasoning_content": "Tool returned 400 invalid parameters though schema matches. Perhaps exact dietary restrictions value perhaps \"Vegan\", recipe_type \"Dessert\" or \"brownies\" and time 30? Should try again. I need reason what API expects. Function definition dietary restrictions string, recipe type string, time integer. Perhaps time must be 30? Under 30 perhaps 25. 400 perhaps value recipe_type brownies unsupported? Could call with \"Vegan\", \"dessert\", 25. I need find recipe. I can retry likely. Use vegan lowercase already. Could set dietary_restrictions \"vegan\", recipe_type \"dessert\", time 25. Brownies might not be recognized recipe type? Tool description \"Find a recipe based on dietary restrictions, recipe type, and time constraints.\" Could be typical mock tool with hidden allowed values. Perhaps \"Vegan\", \"brownies\", 30. Try."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "tool_call_id": "call_775922daa1214a188fad76ef"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e127c21cea0342aa95d1d225",
+          "function": {
+            "arguments": "{\"dietary_restrictions\": \"Vegan\", \"recipe_type\": \"Brownies\", \"time\": 30}",
+            "name": "find_recipe"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Still 400. Perhaps time must be 30? Why 400 all. Could be tool bug? Should try with \"Vegan\" \"Brownies\" 30? Since user under 30, time 30 technically constraint. Could do."
     }
   ],
   "system_prompt": null

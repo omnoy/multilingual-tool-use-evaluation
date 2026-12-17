@@ -14,6 +14,7 @@ Levels:
 
 Outputs (under data/benchmarks/<category>/):
   <locale>/<locale>_<experiment>.jsonl   e.g. he/he_native_query_native_target.jsonl
+  with --specific_entries: <locale>/<locale>_<experiment>_specific_entries.jsonl
 
 Usage:
     # Submit and wait for results:
@@ -29,6 +30,10 @@ Usage:
 
     # No Batch-SKU deployment available? Send plain concurrent requests (full price):
     python scripts/translate_benchmark.py --category bfcl_multiple_translatable --locales he --level full --model gpt-5.6-terra --no-batch
+
+    # Re-translate only specific entries (written with a _specific_entries suffix):
+    python scripts/translate_benchmark.py --category bfcl_multiple_translatable --locales he --level full \
+        --model gpt-5.6-terra --specific_entries multiple_2 multiple_15
 
     # Preview the first prompt and the cost estimate without calling the API:
     python scripts/translate_benchmark.py --category bfcl_multiple_translatable --locales he --level full --model gpt-5.6-terra --dry-run
@@ -54,7 +59,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Make the package importable when run as a plain script.
-PACKAGE_ROOT = Path(__file__).resolve().parent.parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PACKAGE_ROOT / "src"))
 load_dotenv(PACKAGE_ROOT / ".env")
 
@@ -92,6 +97,11 @@ def main() -> None:
                              "'reasoning' (no temperature, max_completion_tokens).")
     parser.add_argument("--limit", type=int, default=None,
                         help="Translate only the first N source entries (per locale).")
+    parser.add_argument("--specific-entries", "--specific_entries", nargs="+", default=None,
+                        metavar="ENTRY_ID",
+                        help="Translate only these source entry ids (e.g. multiple_2 multiple_15). "
+                             "Outputs go to the same locale folders with a '_specific_entries' "
+                             "suffix, e.g. he/he_native_query_native_target_specific_entries.jsonl.")
     parser.add_argument("--dry-run", action="store_true",
                         help="Print the first prompt and exit without calling the API.")
     parser.add_argument("--submit-only", action="store_true",
@@ -131,6 +141,7 @@ def main() -> None:
         model_name=args.model,
         model_type=ModelType(args.model_type),
         limit=args.limit,
+        specific_entries=args.specific_entries,
         dry_run=args.dry_run,
         submit_only=args.submit_only,
         use_batch=not args.no_batch,

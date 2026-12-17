@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-PACKAGE_ROOT = Path(__file__).resolve().parent.parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 BENCHMARKS_ROOT = PACKAGE_ROOT / "data" / "benchmarks"
 sys.path.insert(0, str(PACKAGE_ROOT / "src"))
 

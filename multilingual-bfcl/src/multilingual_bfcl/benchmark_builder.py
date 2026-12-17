@@ -50,7 +50,7 @@ from multilingual_bfcl.localization.locale_config import get_locale
 from multilingual_bfcl.pricing import count_tokens, format_cost
 from multilingual_bfcl.localization.translator import (
     LocalizationLevel,
-    add_language_descriptors_to_entry,
+    add_language_hints_to_entry,
     apply_translation,
     build_input,
     build_prompt,
@@ -119,6 +119,9 @@ def output_path(category: str, source: str, locale_code: str, suffix: str) -> Pa
     return _BENCHMARK_DIR / category / locale_code / name
 
 
+SPECIFIC_ENTRIES_TAG = "_specific_entries"
+
+
 def manifest_path(category: str) -> Path:
     return _BENCHMARK_DIR / category / "translate_manifest.json"
 
@@ -142,8 +145,12 @@ def _write_outputs(
     level: LocalizationLevel,
     units: list[dict[str, str]],
     raws: list[str | None],
+    output_tag: str = "",
 ) -> None:
-    """Reassemble translated entries from raw model replies and write per-locale files."""
+    """Reassemble translated entries from raw model replies and write per-locale files.
+
+    `output_tag` is appended to each output file's stem (e.g. "_specific_entries").
+    """
     entries_by_id = {e["id"]: e for e in load_jsonl(_BENCHMARK_DIR / category / source)}
 
     by_locale: dict[str, list] = defaultdict(list)
@@ -173,6 +180,8 @@ def _write_outputs(
     for locale_code, out_entries in by_locale.items():
         out_entries.sort(key=_id_sort_key)
         out = output_path(category, source, locale_code, level.value)
+        if output_tag:
+            out = out.with_name(f"{out.stem}{output_tag}{out.suffix}")
         write_jsonl(out_entries, out)
         print(f"[done] {len(out_entries)} entries -> {out}")
 
@@ -202,6 +211,7 @@ async def translate_benchmark(
     source: str = DEFAULT_SOURCE,
     model_type: ModelType = ModelType.STANDARD,
     limit: int | None = None,
+    specific_entries: list[str] | None = None,
     dry_run: bool = False,
     submit_only: bool = False,
     use_batch: bool = True,
@@ -214,6 +224,9 @@ async def translate_benchmark(
     sent directly (up to `concurrency` at a time, `max_retries` SDK retries each) and
     the outputs written immediately; submit_only does not apply. Returns the batch id
     (or None for direct runs / dry-run / nothing-to-do).
+
+    `specific_entries` restricts translation to the given source entry ids; outputs then
+    go to the usual per-locale files with a "_specific_entries" suffix on the stem.
     """
     if submit_only and not use_batch:
         raise ValueError("submit_only requires the Batch API (use_batch=True).")
@@ -223,6 +236,16 @@ async def translate_benchmark(
         sys.exit(f"ERROR: {src_q} not found.")
 
     entries = load_jsonl(src_q)
+    output_tag = ""
+    if specific_entries:
+        wanted = list(dict.fromkeys(specific_entries))
+        known = {e["id"] for e in entries}
+        unknown = [eid for eid in wanted if eid not in known]
+        if unknown:
+            sys.exit(f"ERROR: entry id(s) not found in {src_q}: {', '.join(unknown)}")
+        wanted_set = set(wanted)
+        entries = [e for e in entries if e["id"] in wanted_set]
+        output_tag = SPECIFIC_ENTRIES_TAG
     if limit is not None:
         entries = entries[:limit]
 
@@ -244,6 +267,8 @@ async def translate_benchmark(
               file=sys.stderr)
 
     print(f"Source     : {src_q.relative_to(bench)}")
+    if specific_entries:
+        print(f"Entries    : {', '.join(e['id'] for e in entries)}")
     print(f"Locales    : {', '.join(locales)}")
     print(f"Level      : {level.value}")
     print(f"Batch items: {len(inputs)} ({len(entries)} entries × {len(locales)} locale(s))")
@@ -279,7 +304,8 @@ async def translate_benchmark(
     if not use_batch:
         print(f"Sending {len(params)} requests directly to Azure deployment {model_name!r}...")
         results = await run_direct(params, concurrency, max_retries)
-        _write_results(results, category, source, level, units, model_name, batch=False)
+        _write_results(results, category, source, level, units, model_name, batch=False,
+                       output_tag=output_tag)
         return None
 
     # One Batch API request per item; custom_id is the item index (string), matching
@@ -308,6 +334,7 @@ async def translate_benchmark(
         "level": level.value,
         "locales": locales,
         "units": units,
+        "output_tag": output_tag,
     }, indent=2), encoding="utf-8")
     print(f"  Manifest : {mpath}")
 
@@ -326,7 +353,8 @@ async def translate_benchmark(
         print(f"  {status_line(batch)} — checking again in {_POLL_INTERVAL_S}s", file=sys.stderr)
         await asyncio.sleep(_POLL_INTERVAL_S)
 
-    _retrieve_and_write(client, batch_id, category, source, level, units, model_name)
+    _retrieve_and_write(client, batch_id, category, source, level, units, model_name,
+                        output_tag=output_tag)
     return batch_id
 
 
@@ -348,9 +376,11 @@ def retrieve_translation(batch_id: str, category: str) -> None:
     source: str = manifest["source"]
     level = LocalizationLevel(manifest["level"])
     model_name: str = manifest.get("model", "")
+    output_tag: str = manifest.get("output_tag", "")
 
     client = make_sync_client()
-    _retrieve_and_write(client, batch_id, category, source, level, units, model_name)
+    _retrieve_and_write(client, batch_id, category, source, level, units, model_name,
+                        output_tag=output_tag)
 
 
 def _retrieve_and_write(
@@ -361,11 +391,13 @@ def _retrieve_and_write(
     level: LocalizationLevel,
     units: list[dict[str, str]],
     model_name: str,
+    output_tag: str = "",
 ) -> None:
     """Download a completed batch's results, write per-locale output files, report cost."""
     print(f"Retrieving results for batch {batch_id!r}...")
     results = collect_results(client, batch_id)
-    _write_results(results, category, source, level, units, model_name, batch=True)
+    _write_results(results, category, source, level, units, model_name, batch=True,
+                   output_tag=output_tag)
 
 
 def _write_results(
@@ -377,6 +409,7 @@ def _write_results(
     model_name: str,
     *,
     batch: bool,
+    output_tag: str = "",
 ) -> None:
     """Map results (keyed by unit index) back to units, write outputs, report cost."""
     raws: list[str | None] = [None] * len(units)
@@ -396,7 +429,7 @@ def _write_results(
         else:
             print(f"[ERR] unit {idx} — {item.error}", file=sys.stderr)
 
-    _write_outputs(category, source, level, units, raws)
+    _write_outputs(category, source, level, units, raws, output_tag)
     print(f"Cost       : {format_cost(model_name, in_tok, out_tok, batch=batch)}")
 
 
@@ -434,7 +467,7 @@ def add_language_descriptors_file(source: Path, suffix: str = "langdesc") -> Pat
     total_modified = 0
     tagged_entries = 0
     for entry in entries:
-        n = add_language_descriptors_to_entry(entry, _entry_languages(entry))
+        n = add_language_hints_to_entry(entry, _entry_languages(entry))
         total_modified += n
         if n:
             tagged_entries += 1

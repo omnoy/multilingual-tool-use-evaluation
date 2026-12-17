@@ -5,24 +5,24 @@
   "localization_level": "native_query_eng_target",
   "benchmark": "zh_native_query_eng_target",
   "model": "DeepSeek-V4-Pro",
-  "success": false,
+  "success": true,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 5,
-  "num_api_calls": 5,
+  "num_attempts": 3,
+  "num_api_calls": 3,
   "num_clarifications": 0,
-  "num_failed_calls": 5,
-  "final_error_type": "no_matching_call",
-  "total_input_tokens": 3766,
-  "total_output_tokens": 523,
-  "total_latency_s": 7.187133312225342,
-  "estimated_cost_usd": 0.00837288,
+  "num_failed_calls": 2,
+  "final_error_type": null,
+  "total_input_tokens": 1861,
+  "total_output_tokens": 322,
+  "total_latency_s": 4.864762544631958,
+  "estimated_cost_usd": 0.0043587,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "帮我找一个准备时间不到30分钟的纯素布朗尼食谱。"
+        "content": "帮我找一个准备时间少于30分钟的纯素布朗尼食谱。"
       }
     ]
   ],
@@ -33,7 +33,8 @@
           "vegan"
         ],
         "recipe_type": [
-          "dessert"
+          "Brownies",
+          "brownie"
         ],
         "time": [
           30
@@ -53,7 +54,7 @@
             "recipe_type": "布朗尼",
             "time": 30
           },
-          "id": "call_d843e28972a9457bb969549e"
+          "id": "call_6d71cbb486544860879b7c04"
         }
       ],
       "decoded": [
@@ -73,15 +74,16 @@
       "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
       "input_tokens": 496,
       "output_tokens": 85,
-      "latency_s": 1.0497610569000244,
+      "latency_s": 2.25681209564209,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     },
     {
       "attempt": 2,
       "text": [
-        "抱歉，让我修正一下参数。`time` 参数需要是一个整数，重新为您搜索："
+        "抱歉，让我修正一下。`time` 参数需要是整数类型，而不是字符串。让我重新调用："
       ],
       "tool_calls": [
         {
@@ -91,7 +93,7 @@
             "recipe_type": "布朗尼",
             "time": 30
           },
-          "id": "call_0146c79317dc45fd8e19e393"
+          "id": "call_c30bf61940ca4267a7665921"
         }
       ],
       "decoded": [
@@ -110,16 +112,17 @@
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
       "input_tokens": 613,
-      "output_tokens": 104,
-      "latency_s": 1.5944409370422363,
+      "output_tokens": 107,
+      "latency_s": 1.3198318481445312,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     },
     {
       "attempt": 3,
       "text": [
-        "让我再仔细检查一下参数。`time` 需要是整数类型，让我用 JSON 格式传递试试："
+        "我再检查一下参数。根据函数定义，三个参数 `dietary_restrictions`、`recipe_type` 和 `time` 都是必填的。让我尝试用更简洁的关键词重新请求："
       ],
       "tool_calls": [
         {
@@ -129,7 +132,7 @@
             "recipe_type": "brownie",
             "time": 30
           },
-          "id": "call_315ab855ff8b40cb99eaeb0f"
+          "id": "call_da6013cd5df64b53b704cdba"
         }
       ],
       "decoded": [
@@ -141,94 +144,17 @@
           }
         }
       ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
-      "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "input_tokens": 749,
-      "output_tokens": 109,
-      "latency_s": 1.2720298767089844,
-      "num_calls": 1,
-      "is_tool_call": true,
-      "relaxed": false
-    },
-    {
-      "attempt": 4,
-      "text": [
-        "让我尝试将 `time` 作为字符串传递："
-      ],
-      "tool_calls": [
-        {
-          "name": "find_recipe",
-          "arguments": {
-            "dietary_restrictions": "vegan",
-            "recipe_type": "brownie",
-            "time": "30"
-          },
-          "id": "call_133b48dbe9be4d2abb35fcf6"
-        }
-      ],
-      "decoded": [
-        {
-          "find_recipe": {
-            "dietary_restrictions": "vegan",
-            "recipe_type": "brownie",
-            "time": "30"
-          }
-        }
-      ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
-      "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "input_tokens": 890,
-      "output_tokens": 96,
-      "latency_s": 1.0957770347595215,
-      "num_calls": 1,
-      "is_tool_call": true,
-      "relaxed": false
-    },
-    {
-      "attempt": 5,
-      "text": [
-        "抱歉连续遇到问题。根据函数定义，`time` 应为整数类型但之前用 `string=\"false\"` 也未成功。让我再尝试用英文参数值并以正确的 JSON 格式传递整数："
-      ],
-      "tool_calls": [
-        {
-          "name": "find_recipe",
-          "arguments": {
-            "dietary_restrictions": "vegan",
-            "recipe_type": "brownie",
-            "time": 25
-          },
-          "id": "call_476232f596244736bc94961c"
-        }
-      ],
-      "decoded": [
-        {
-          "find_recipe": {
-            "dietary_restrictions": "vegan",
-            "recipe_type": "brownie",
-            "time": 25
-          }
-        }
-      ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 1018,
-      "output_tokens": 129,
-      "latency_s": 2.175124406814575,
+      "input_tokens": 752,
+      "output_tokens": 130,
+      "latency_s": 1.288118600845337,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -238,7 +164,7 @@
     },
     {
       "role": "user",
-      "content": "帮我找一个准备时间不到30分钟的纯素布朗尼食谱。"
+      "content": "帮我找一个准备时间少于30分钟的纯素布朗尼食谱。"
     },
     {
       "content": "",
@@ -249,7 +175,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_d843e28972a9457bb969549e",
+          "id": "call_6d71cbb486544860879b7c04",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"纯素\", \"recipe_type\": \"布朗尼\", \"time\": 30}",
             "name": "find_recipe"
@@ -262,10 +188,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "tool_call_id": "call_d843e28972a9457bb969549e"
+      "tool_call_id": "call_6d71cbb486544860879b7c04"
     },
     {
-      "content": "抱歉，让我修正一下参数。`time` 参数需要是一个整数，重新为您搜索：",
+      "content": "抱歉，让我修正一下。`time` 参数需要是整数类型，而不是字符串。让我重新调用：",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -273,7 +199,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_0146c79317dc45fd8e19e393",
+          "id": "call_c30bf61940ca4267a7665921",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"纯素\", \"recipe_type\": \"布朗尼\", \"time\": 30}",
             "name": "find_recipe"
@@ -286,10 +212,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "tool_call_id": "call_0146c79317dc45fd8e19e393"
+      "tool_call_id": "call_c30bf61940ca4267a7665921"
     },
     {
-      "content": "让我再仔细检查一下参数。`time` 需要是整数类型，让我用 JSON 格式传递试试：",
+      "content": "我再检查一下参数。根据函数定义，三个参数 `dietary_restrictions`、`recipe_type` 和 `time` 都是必填的。让我尝试用更简洁的关键词重新请求：",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -297,57 +223,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_315ab855ff8b40cb99eaeb0f",
+          "id": "call_da6013cd5df64b53b704cdba",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownie\", \"time\": 30}",
-            "name": "find_recipe"
-          },
-          "type": "function",
-          "index": 0
-        }
-      ]
-    },
-    {
-      "role": "tool",
-      "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "tool_call_id": "call_315ab855ff8b40cb99eaeb0f"
-    },
-    {
-      "content": "让我尝试将 `time` 作为字符串传递：",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": [
-        {
-          "id": "call_133b48dbe9be4d2abb35fcf6",
-          "function": {
-            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownie\", \"time\": \"30\"}",
-            "name": "find_recipe"
-          },
-          "type": "function",
-          "index": 0
-        }
-      ]
-    },
-    {
-      "role": "tool",
-      "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "tool_call_id": "call_133b48dbe9be4d2abb35fcf6"
-    },
-    {
-      "content": "抱歉连续遇到问题。根据函数定义，`time` 应为整数类型但之前用 `string=\"false\"` 也未成功。让我再尝试用英文参数值并以正确的 JSON 格式传递整数：",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": [
-        {
-          "id": "call_476232f596244736bc94961c",
-          "function": {
-            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownie\", \"time\": 25}",
             "name": "find_recipe"
           },
           "type": "function",

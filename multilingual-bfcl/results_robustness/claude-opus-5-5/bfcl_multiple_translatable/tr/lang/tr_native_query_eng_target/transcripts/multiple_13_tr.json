@@ -6,23 +6,23 @@
   "benchmark": "tr_native_query_eng_target",
   "model": "claude-opus-5-5",
   "success": true,
-  "first_attempt_success": true,
+  "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 1,
-  "num_api_calls": 1,
+  "num_attempts": 2,
+  "num_api_calls": 2,
   "num_clarifications": 0,
-  "num_failed_calls": 0,
+  "num_failed_calls": 1,
   "final_error_type": null,
-  "total_input_tokens": 721,
-  "total_output_tokens": 113,
-  "total_latency_s": 1.150247573852539,
-  "estimated_cost_usd": 0.005143999999999999,
+  "total_input_tokens": 1645,
+  "total_output_tokens": 320,
+  "total_latency_s": 3.6036429405212402,
+  "estimated_cost_usd": 0.01298,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+        "content": "Fiyatı aynı tutarak Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Acme Corporation",
+          "Acme"
         ],
         "product": [
-          "A",
-          "Product A"
+          "Anvil",
+          "Acme Anvil",
+          "Anvils",
+          "Acme Anvils"
         ],
         "sales_units_increase_percentage": [
           10
@@ -50,18 +53,80 @@
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri",
             "sales_units_increase_percentage": 10
           },
-          "id": "toolu_01Po1cyTjRErkA1nGwQkSZwK"
+          "id": "toolu_01BBuZHu3QZrSAwaiK6QKsLw"
         }
       ],
       "decoded": [
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "input_tokens": 732,
+      "output_tokens": 128,
+      "latency_s": 1.7225449085235596,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Ekmi Şirketi",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "product",
+            "value": "Ekmi Örsleri",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Acme Corporation",
+            "product": "Acme Anvils",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "toolu_01367Y6J2DKmroYKRXqTkHxa"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Acme Corporation",
+            "product": "Acme Anvils",
             "sales_units_increase_percentage": 10
           }
         }
@@ -70,9 +135,9 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 721,
-      "output_tokens": 113,
-      "latency_s": 1.150247573852539,
+      "input_tokens": 913,
+      "output_tokens": 192,
+      "latency_s": 1.8810980319976807,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -85,7 +150,7 @@
       "content": [
         {
           "type": "text",
-          "text": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+          "text": "Fiyatı aynı tutarak Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
         }
       ]
     },
@@ -93,13 +158,46 @@
       "role": "assistant",
       "content": [
         {
-          "id": "toolu_01Po1cyTjRErkA1nGwQkSZwK",
+          "id": "toolu_01BBuZHu3QZrSAwaiK6QKsLw",
           "caller": {
             "type": "direct"
           },
           "input": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri",
+            "sales_units_increase_percentage": 10
+          },
+          "name": "corporate_finance_revenue_forecast",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01BBuZHu3QZrSAwaiK6QKsLw"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS+QUKEAgkGAI4AUIIdGhpbmtpbmcSDB/1gdmAKkSIZ3mlYBoMwsbg27lOlVBTau7YIjCkVpMNdYQvYAREVMkcLQ+TFcs05WRqqMIGO/Eqdg3p11l0SPS/y4DYlXFnouVH1r4qlgUD9YE8F8NMbZq+elIZgLEE3CTU5dlDAcnNuleAh+Oxhj74GJ+7yr0r4ST18OsZyXfEOAB0M/I9aepPMrYx+HnfZHbgQ5vUwtNVZ5KQrq6cJ93IGoV68cAmCo90/C/vFzEvxLGqgUVf8pVLGzfwEAu5BuZJHBRQ5iGTaSfjcu/10byhPfu9/yLj1neZAZ2o3ivMDKqtreMp+7LWVKsB7yXodtN/pwxxLSaVVr5c3mJw3LqOTQIv378sbQwfWDhYni663lllwFM96hIH63QRmPrKOSZj9RKu3L29famkf+W2uHzjVrVtlgi7/LKxaax0ORI8jpW4usw26BjC8VzPwptOiEcZlqTJRbR3JJyXDmhbmx7xwOe/qCQTflK+ItbUzVfci13Jqs3Gys1ZfFUgIV2zorU0QiEUBAT/9fCK5HjRLqxQ1yfY4bqfKWktZid5C9/NwEEajL/iJCeXQLddVnUgI+EuW0nDXigkgRb02Y3hAwaL0maQTxgcbOF/e52uq+o7zm8XIslCsvkY+C1SPec28sRAGdSoKWnXQx2CtFixP9nX1xBhFC4XVtR++bfSklQJ6zARbOj+5mV+jY3gB9ds+4eKypBme2GnNi1fzGn8Q+0KjM/n0XO37pYjImrFsh4guMPdRWsvSgJUosj+v5ZeF24QTRiWYadH22pNdKQS6R7hHgAlBUiztPJaIhE4UT8s5HSHPyuAOlWIZleoC3SM3hE+FQNJFm1jJO19WOgLevVSklv4Jim9hK1WM2/C4w8GZvthf69cfj8HBPXZ2chG3Ps2wku/TYqIO2HftzuDGOphHAaYQ9+K4Tw6qHcq/uCFffZUP7rvAR23P2GZf5WRWTkpBITKItMsvoNde29BeiWmrmbbDxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01367Y6J2DKmroYKRXqTkHxa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "company": "Acme Corporation",
+            "product": "Acme Anvils",
             "sales_units_increase_percentage": 10
           },
           "name": "corporate_finance_revenue_forecast",

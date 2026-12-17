@@ -5,24 +5,24 @@
   "localization_level": "native_query_eng_target",
   "benchmark": "he_native_query_eng_target",
   "model": "DeepSeek-V4-Pro",
-  "success": true,
-  "first_attempt_success": true,
-  "success_with_extra_calls": true,
-  "num_attempts": 1,
-  "num_api_calls": 1,
-  "num_clarifications": 0,
-  "num_failed_calls": 0,
-  "final_error_type": null,
-  "total_input_tokens": 541,
-  "total_output_tokens": 209,
-  "total_latency_s": 2.0987138748168945,
-  "estimated_cost_usd": 0.0016686600000000002,
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 4952,
+  "total_output_tokens": 464,
+  "total_latency_s": 6.938798666000366,
+  "estimated_cost_usd": 0.0102312,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "כמה הכנסות תייצר חברת XYZ אם נגדיל את יחידות המכירה של מוצר A ב-10% תוך שמירה על אותו מחיר?"
+        "content": "כמה הכנסות יניב תאגיד אקמי אם נגדיל את מספר היחידות הנמכרות של סדני אקמי ב-10% תוך שמירה על אותו מחיר?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Acme Corporation",
+          "Acme"
         ],
         "product": [
-          "A",
-          "Product A"
+          "Anvil",
+          "Acme Anvil",
+          "Anvils",
+          "Acme Anvils"
         ],
         "sales_units_increase_percentage": [
           10
@@ -45,53 +48,199 @@
   "attempts": [
     {
       "attempt": 1,
-      "text": [
-        "\n\nאני אצטרך קודם כל לקבל את המחיר הנוכחי של המוצר, ולאחר מכן לחשב את תחזית ההכנסות עם העלייה של 10% ביחידות המכירה. אבצע את שתי הקריאות במקביל."
-      ],
+      "text": [],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "תאגיד אקמי",
+            "product": "סדני אקמי"
           },
-          "id": "call_47ec1cf55eff4a6f8cf2863f"
-        },
-        {
-          "name": "corporate_finance_revenue_forecast",
-          "arguments": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
-          },
-          "id": "call_e0cc6c8a96d44b75931460a0"
+          "id": "call_d749d2807eba44f8919581dd"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
-          }
-        },
-        {
-          "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
+            "company": "תאגיד אקמי",
+            "product": "סדני אקמי"
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
-      "feedback_sent": null,
-      "input_tokens": 541,
-      "output_tokens": 209,
-      "latency_s": 2.0987138748168945,
-      "num_calls": 2,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 540,
+      "output_tokens": 77,
+      "latency_s": 1.874356746673584,
+      "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": true
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Acme Corporation",
+            "product": "Acme Widgets"
+          },
+          "id": "call_3f444b7f306e49638984ddb6"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Acme Corporation",
+            "product": "Acme Widgets"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 653,
+      "output_tokens": 70,
+      "latency_s": 0.9239022731781006,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "אני מתנצל, נראה שהפונקציה לא מזהה את שמות החברה והמוצר בעברית או באנגלית. אנסה למצוא את השמות המדויקים:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Acme",
+            "product": "widgets"
+          },
+          "id": "call_86849d3ea53f42938ac72a63"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Acme",
+            "product": "widgets"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 759,
+      "output_tokens": 115,
+      "latency_s": 1.170457363128662,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "נראה שאני נתקל בקשיים עם הפרמטרים. האם תוכל בבקשה לספק את השמות המדויקים באנגלית של החברה (\"company\") והמוצר (\"product\") כפי שהם רשומים במערכת?"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 909,
+      "output_tokens": 60,
+      "latency_s": 1.1509754657745361,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Acme Corporation",
+            "product": "Acme Widget"
+          },
+          "id": "call_b12c08cc3f764a04af4e88f9"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Acme Corporation",
+            "product": "Acme Widget"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 993,
+      "output_tokens": 69,
+      "latency_s": 0.9039967060089111,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "אקמי",
+            "product": "סדני אקמי"
+          },
+          "id": "call_7e4000e4e3f84cecbaa173c0"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "אקמי",
+            "product": "סדני אקמי"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1098,
+      "output_tokens": 73,
+      "latency_s": 0.9151101112365723,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -101,10 +250,10 @@
     },
     {
       "role": "user",
-      "content": "כמה הכנסות תייצר חברת XYZ אם נגדיל את יחידות המכירה של מוצר A ב-10% תוך שמירה על אותו מחיר?"
+      "content": "כמה הכנסות יניב תאגיד אקמי אם נגדיל את מספר היחידות הנמכרות של סדני אקמי ב-10% תוך שמירה על אותו מחיר?"
     },
     {
-      "content": "\n\nאני אצטרך קודם כל לקבל את המחיר הנוכחי של המוצר, ולאחר מכן לחשב את תחזית ההכנסות עם העלייה של 10% ביחידות המכירה. אבצע את שתי הקריאות במקביל.",
+      "content": "",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -112,22 +261,122 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_47ec1cf55eff4a6f8cf2863f",
+          "id": "call_d749d2807eba44f8919581dd",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "arguments": "{\"company\": \"תאגיד אקמי\", \"product\": \"סדני אקמי\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0
-        },
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_d749d2807eba44f8919581dd"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
         {
-          "id": "call_e0cc6c8a96d44b75931460a0",
+          "id": "call_3f444b7f306e49638984ddb6",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
-            "name": "corporate_finance_revenue_forecast"
+            "arguments": "{\"company\": \"Acme Corporation\", \"product\": \"Acme Widgets\"}",
+            "name": "corporate_finance_product_price"
           },
           "type": "function",
-          "index": 1
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_3f444b7f306e49638984ddb6"
+    },
+    {
+      "content": "אני מתנצל, נראה שהפונקציה לא מזהה את שמות החברה והמוצר בעברית או באנגלית. אנסה למצוא את השמות המדויקים:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_86849d3ea53f42938ac72a63",
+          "function": {
+            "arguments": "{\"company\": \"Acme\", \"product\": \"widgets\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_86849d3ea53f42938ac72a63"
+    },
+    {
+      "content": "נראה שאני נתקל בקשיים עם הפרמטרים. האם תוכל בבקשה לספק את השמות המדויקים באנגלית של החברה (\"company\") והמוצר (\"product\") כפי שהם רשומים במערכת?",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b12c08cc3f764a04af4e88f9",
+          "function": {
+            "arguments": "{\"company\": \"Acme Corporation\", \"product\": \"Acme Widget\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_b12c08cc3f764a04af4e88f9"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_7e4000e4e3f84cecbaa173c0",
+          "function": {
+            "arguments": "{\"company\": \"אקמי\", \"product\": \"סדני אקמי\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
         }
       ]
     }

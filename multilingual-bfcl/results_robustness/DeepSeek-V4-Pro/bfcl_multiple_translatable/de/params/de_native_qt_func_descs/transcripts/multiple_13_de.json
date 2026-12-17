@@ -6,17 +6,17 @@
   "benchmark": "de_native_qt_func_descs",
   "model": "DeepSeek-V4-Pro",
   "success": true,
-  "first_attempt_success": true,
+  "first_attempt_success": false,
   "success_with_extra_calls": true,
-  "num_attempts": 1,
-  "num_api_calls": 1,
-  "num_clarifications": 0,
-  "num_failed_calls": 0,
+  "num_attempts": 3,
+  "num_api_calls": 4,
+  "num_clarifications": 1,
+  "num_failed_calls": 2,
   "final_error_type": null,
-  "total_input_tokens": 590,
-  "total_output_tokens": 186,
-  "total_latency_s": 1.9470152854919434,
-  "estimated_cost_usd": 0.00167388,
+  "total_input_tokens": 3308,
+  "total_output_tokens": 618,
+  "total_latency_s": 8.6130952835083,
+  "estimated_cost_usd": 0.00790656,
   "error": null,
   "query": [
     [
@@ -46,7 +46,7 @@
     {
       "attempt": 1,
       "text": [
-        "\n\nUm diese Frage zu beantworten, benötige ich sowohl den aktuellen Verkaufspreis von Produkt A als auch die Umsatzprognose. Ich rufe zunächst beide Informationen ab."
+        "Um diese Frage zu beantworten, benötige ich sowohl den aktuellen Preis von Produkt A als auch die Umsatzprognose mit einer 10%igen Steigerung der Absatzmenge. Zuerst rufe ich den Preis ab:"
       ],
       "tool_calls": [
         {
@@ -55,7 +55,100 @@
             "company": "XYZ",
             "product": "Produkt A"
           },
-          "id": "call_d3e8b09dd4574e09814465f6"
+          "id": "call_b24b1f22730941c1b72d922c"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "XYZ",
+            "product": "Produkt A"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 580,
+      "output_tokens": 120,
+      "latency_s": 2.342855453491211,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "Es scheint ein Problem mit den Parametern gegeben zu haben. Lassen Sie mich die Anfragen noch einmal korrekt ausführen:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "XYZ",
+            "product": "Produkt A"
+          },
+          "id": "call_b564c14f692748b8935253de"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "XYZ",
+            "product": "Produkt A"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 735,
+      "output_tokens": 95,
+      "latency_s": 1.5999484062194824,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "Es tut mir leid, aber der Abruf des Preises für **Produkt A** von Unternehmen **XYZ** ist derzeit aufgrund eines technischen Fehlers nicht möglich. \n\nUm dennoch den Umsatz mit einer 10%igen Absatzmengensteigerung zu berechnen, bräuchten wir:\n\n1. **Den aktuellen Verkaufspreis** von Produkt A (über `corporate_finance_product_price`)\n2. **Die aktuelle Absatzmenge** (aus der Umsatzprognose-Funktion `corporate_finance_revenue_forecast`)\n\nDie Berechnung wäre dann:\n- **Neue Absatzmenge** = Aktuelle Absatzmenge × 1,10\n- **Neuer Umsatz** = Neue Absatzmenge × Unveränderter Verkaufspreis\n\nMöchten Sie es mit anderen Schreibweisen für das Unternehmen oder das Produkt versuchen? Oder können Sie mir den aktuellen Preis und die Absatzmenge mitteilen, damit ich die Berechnung manuell durchführen kann?"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 866,
+      "output_tokens": 237,
+      "latency_s": 3.2508597373962402,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "Sie haben Recht, lassen Sie mich die Funktionen direkt aufrufen. Ich versuche es erneut:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "XYZ",
+            "product": "Produkt A"
+          },
+          "id": "call_702db461a51d4c04ac4a357e"
         },
         {
           "name": "corporate_finance_revenue_forecast",
@@ -64,7 +157,7 @@
             "product": "Produkt A",
             "sales_units_increase_percentage": 10
           },
-          "id": "call_a86e2544d79046998c629082"
+          "id": "call_3f108c0815dc41408cbd34db"
         }
       ],
       "decoded": [
@@ -86,12 +179,13 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 590,
-      "output_tokens": 186,
-      "latency_s": 1.9470152854919434,
+      "input_tokens": 1127,
+      "output_tokens": 166,
+      "latency_s": 1.4194316864013672,
       "num_calls": 2,
       "is_tool_call": true,
-      "relaxed": true
+      "relaxed": true,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -104,7 +198,7 @@
       "content": "Wie viel Umsatz würde das Unternehmen XYZ erzielen, wenn wir die Absatzmenge von Produkt A um 10% erhöhen und den Preis unverändert lassen?"
     },
     {
-      "content": "\n\nUm diese Frage zu beantworten, benötige ich sowohl den aktuellen Verkaufspreis von Produkt A als auch die Umsatzprognose. Ich rufe zunächst beide Informationen ab.",
+      "content": "Um diese Frage zu beantworten, benötige ich sowohl den aktuellen Preis von Produkt A als auch die Umsatzprognose mit einer 10%igen Steigerung der Absatzmenge. Zuerst rufe ich den Preis ab:",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -112,7 +206,68 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_d3e8b09dd4574e09814465f6",
+          "id": "call_b24b1f22730941c1b72d922c",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"Produkt A\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_b24b1f22730941c1b72d922c"
+    },
+    {
+      "content": "Es scheint ein Problem mit den Parametern gegeben zu haben. Lassen Sie mich die Anfragen noch einmal korrekt ausführen:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b564c14f692748b8935253de",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"Produkt A\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_b564c14f692748b8935253de"
+    },
+    {
+      "content": "Es tut mir leid, aber der Abruf des Preises für **Produkt A** von Unternehmen **XYZ** ist derzeit aufgrund eines technischen Fehlers nicht möglich. \n\nUm dennoch den Umsatz mit einer 10%igen Absatzmengensteigerung zu berechnen, bräuchten wir:\n\n1. **Den aktuellen Verkaufspreis** von Produkt A (über `corporate_finance_product_price`)\n2. **Die aktuelle Absatzmenge** (aus der Umsatzprognose-Funktion `corporate_finance_revenue_forecast`)\n\nDie Berechnung wäre dann:\n- **Neue Absatzmenge** = Aktuelle Absatzmenge × 1,10\n- **Neuer Umsatz** = Neue Absatzmenge × Unveränderter Verkaufspreis\n\nMöchten Sie es mit anderen Schreibweisen für das Unternehmen oder das Produkt versuchen? Oder können Sie mir den aktuellen Preis und die Absatzmenge mitteilen, damit ich die Berechnung manuell durchführen kann?",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "Sie haben Recht, lassen Sie mich die Funktionen direkt aufrufen. Ich versuche es erneut:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_702db461a51d4c04ac4a357e",
           "function": {
             "arguments": "{\"company\": \"XYZ\", \"product\": \"Produkt A\"}",
             "name": "corporate_finance_product_price"
@@ -121,7 +276,7 @@
           "index": 0
         },
         {
-          "id": "call_a86e2544d79046998c629082",
+          "id": "call_3f108c0815dc41408cbd34db",
           "function": {
             "arguments": "{\"company\": \"XYZ\", \"product\": \"Produkt A\", \"sales_units_increase_percentage\": 10}",
             "name": "corporate_finance_revenue_forecast"

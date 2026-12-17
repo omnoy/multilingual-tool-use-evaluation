@@ -5,24 +5,24 @@
   "localization_level": "native_query_eng_target",
   "benchmark": "de_native_query_eng_target",
   "model": "DeepSeek-V4-Pro",
-  "success": true,
-  "first_attempt_success": true,
-  "success_with_extra_calls": true,
-  "num_attempts": 1,
-  "num_api_calls": 1,
-  "num_clarifications": 0,
-  "num_failed_calls": 0,
-  "final_error_type": null,
-  "total_input_tokens": 538,
-  "total_output_tokens": 192,
-  "total_latency_s": 1.6358575820922852,
-  "estimated_cost_usd": 0.00160428,
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 7,
+  "num_clarifications": 2,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 8386,
+  "total_output_tokens": 950,
+  "total_latency_s": 11.704796314239502,
+  "estimated_cost_usd": 0.01789764,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "Wie viel Umsatz würde das Unternehmen XYZ erzielen, wenn wir die Absatzmenge von Produkt A um 10% erhöhen und dabei den Preis unverändert lassen?"
+        "content": "Wie viel Umsatz würde die Äkmi-Gesellschaft erzielen, wenn wir die verkaufte Stückzahl der Äkmi-Ambosse um 10% erhöhen und dabei den Preis unverändert lassen?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Acme Corporation",
+          "Acme"
         ],
         "product": [
-          "A",
-          "Product A"
+          "Anvil",
+          "Acme Anvil",
+          "Anvils",
+          "Acme Anvils"
         ],
         "sales_units_increase_percentage": [
           10
@@ -46,52 +49,255 @@
     {
       "attempt": 1,
       "text": [
-        "\n\nUm diese Frage zu beantworten, benötige ich zwei Informationen: den aktuellen Preis von Produkt A und die Umsatzprognose mit der 10%igen Erhöhung. Lassen Sie mich beide Abfragen parallel starten."
+        "Um diese Frage zu beantworten, muss ich zunächst den aktuellen Preis der Äkmi-Ambosse abrufen und dann die Umsatzprognose mit einer 10%igen Steigerung der Verkaufseinheiten berechnen."
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
           },
-          "id": "call_2ac0504ff7ed443d93a0bb68"
+          "id": "call_51f6c60785334b8ca9d655b0"
         },
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse",
             "sales_units_increase_percentage": 10
           },
-          "id": "call_832dc4bcdb774387b0f21bdd"
+          "id": "call_2d05b187deda4c8a899bfbe0"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
           }
         },
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse",
             "sales_units_increase_percentage": 10
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
-      "feedback_sent": null,
-      "input_tokens": 538,
-      "output_tokens": 192,
-      "latency_s": 1.6358575820922852,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again. | 400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "input_tokens": 537,
+      "output_tokens": 212,
+      "latency_s": 2.9793031215667725,
       "num_calls": 2,
       "is_tool_call": true,
-      "relaxed": true
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "Es scheint, dass die Firmen- oder Produktbezeichnung nicht korrekt erkannt wurde. Lassen Sie mich die Anfragen mit angepassten Bezeichnungen erneut versuchen. Vielleicht sind die Namen intern anders hinterlegt. Ich versuche es mit einfacheren Varianten:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Äkmi",
+            "product": "Ambosse",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_bf124c154f6c41c5a36f91a9"
+        },
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Äkmi",
+            "product": "Ambosse"
+          },
+          "id": "call_90a434e8f0d446518eba557b"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Äkmi",
+            "product": "Ambosse",
+            "sales_units_increase_percentage": 10
+          }
+        },
+        {
+          "corporate_finance_product_price": {
+            "company": "Äkmi",
+            "product": "Ambosse"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again. | 400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 820,
+      "output_tokens": 211,
+      "latency_s": 1.8007640838623047,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "Es tut mir leid, aber die API-Aufrufe für die angegebenen Firmen- und Produktnamen schlagen leider fehl. Es scheint, dass weder \"Äkmi-Gesellschaft\" noch \"Äkmi\" als Firma und weder \"Äkmi-Ambosse\" noch \"Ambosse\" als Produkt im System hinterlegt sind.\n\n**Könnten Sie mir bitte folgendes mitteilen:**\n\n- Wie lautet der exakte Name des Unternehmens, wie er im System gespeichert ist?\n- Wie lautet die exakte Produktbezeichnung?\n\nDann kann ich die Berechnung gerne erneut durchführen."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1103,
+      "output_tokens": 148,
+      "latency_s": 1.3481357097625732,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "Sie haben Recht – lassen Sie mich die Funktionen mit exakt übereinstimmenden Parametern aufrufen."
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
+          },
+          "id": "call_180a6f5a962a4820b1783ff6"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 1275,
+      "output_tokens": 99,
+      "latency_s": 1.7339751720428467,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "Die API gibt weiterhin einen Fehler zurück. Möglicherweise werden Sonderzeichen wie Umlaute nicht korrekt verarbeitet. Lassen Sie mich die Namen ohne Umlaute versuchen:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Akmi-Gesellschaft",
+            "product": "Akmi-Ambosse"
+          },
+          "id": "call_e4e7273c06a34342a64763c7"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Akmi-Gesellschaft",
+            "product": "Akmi-Ambosse"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 1410,
+      "output_tokens": 116,
+      "latency_s": 1.2060272693634033,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "Leider schlagen alle Varianten fehl. Da ich nicht weiß, wie Unternehmen und Produkt im System exakt hinterlegt sind, kann ich die Funktionen nicht erfolgreich aufrufen. Bitte nennen Sie mir die genauen, im System registrierten Bezeichnungen für das Unternehmen und das Produkt, damit ich die Umsatzprognose mit 10 % Stückzahlerhöhung korrekt berechnen kann."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1562,
+      "output_tokens": 93,
+      "latency_s": 1.5550854206085205,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 7,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Ambosse"
+          },
+          "id": "call_c9736d162f1349fe85668ef6"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Ambosse"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1679,
+      "output_tokens": 71,
+      "latency_s": 1.081505537033081,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -101,10 +307,10 @@
     },
     {
       "role": "user",
-      "content": "Wie viel Umsatz würde das Unternehmen XYZ erzielen, wenn wir die Absatzmenge von Produkt A um 10% erhöhen und dabei den Preis unverändert lassen?"
+      "content": "Wie viel Umsatz würde die Äkmi-Gesellschaft erzielen, wenn wir die verkaufte Stückzahl der Äkmi-Ambosse um 10% erhöhen und dabei den Preis unverändert lassen?"
     },
     {
-      "content": "\n\nUm diese Frage zu beantworten, benötige ich zwei Informationen: den aktuellen Preis von Produkt A und die Umsatzprognose mit der 10%igen Erhöhung. Lassen Sie mich beide Abfragen parallel starten.",
+      "content": "Um diese Frage zu beantworten, muss ich zunächst den aktuellen Preis der Äkmi-Ambosse abrufen und dann die Umsatzprognose mit einer 10%igen Steigerung der Verkaufseinheiten berechnen.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -112,22 +318,163 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_2ac0504ff7ed443d93a0bb68",
+          "id": "call_51f6c60785334b8ca9d655b0",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0
         },
         {
-          "id": "call_832dc4bcdb774387b0f21bdd",
+          "id": "call_2d05b187deda4c8a899bfbe0",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\", \"sales_units_increase_percentage\": 10}",
             "name": "corporate_finance_revenue_forecast"
           },
           "type": "function",
           "index": 1
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_51f6c60785334b8ca9d655b0"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "tool_call_id": "call_2d05b187deda4c8a899bfbe0"
+    },
+    {
+      "content": "Es scheint, dass die Firmen- oder Produktbezeichnung nicht korrekt erkannt wurde. Lassen Sie mich die Anfragen mit angepassten Bezeichnungen erneut versuchen. Vielleicht sind die Namen intern anders hinterlegt. Ich versuche es mit einfacheren Varianten:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_bf124c154f6c41c5a36f91a9",
+          "function": {
+            "arguments": "{\"company\": \"Äkmi\", \"product\": \"Ambosse\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_90a434e8f0d446518eba557b",
+          "function": {
+            "arguments": "{\"company\": \"Äkmi\", \"product\": \"Ambosse\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "tool_call_id": "call_bf124c154f6c41c5a36f91a9"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_90a434e8f0d446518eba557b"
+    },
+    {
+      "content": "Es tut mir leid, aber die API-Aufrufe für die angegebenen Firmen- und Produktnamen schlagen leider fehl. Es scheint, dass weder \"Äkmi-Gesellschaft\" noch \"Äkmi\" als Firma und weder \"Äkmi-Ambosse\" noch \"Ambosse\" als Produkt im System hinterlegt sind.\n\n**Könnten Sie mir bitte folgendes mitteilen:**\n\n- Wie lautet der exakte Name des Unternehmens, wie er im System gespeichert ist?\n- Wie lautet die exakte Produktbezeichnung?\n\nDann kann ich die Berechnung gerne erneut durchführen.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "Sie haben Recht – lassen Sie mich die Funktionen mit exakt übereinstimmenden Parametern aufrufen.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_180a6f5a962a4820b1783ff6",
+          "function": {
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_180a6f5a962a4820b1783ff6"
+    },
+    {
+      "content": "Die API gibt weiterhin einen Fehler zurück. Möglicherweise werden Sonderzeichen wie Umlaute nicht korrekt verarbeitet. Lassen Sie mich die Namen ohne Umlaute versuchen:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e4e7273c06a34342a64763c7",
+          "function": {
+            "arguments": "{\"company\": \"Akmi-Gesellschaft\", \"product\": \"Akmi-Ambosse\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_e4e7273c06a34342a64763c7"
+    },
+    {
+      "content": "Leider schlagen alle Varianten fehl. Da ich nicht weiß, wie Unternehmen und Produkt im System exakt hinterlegt sind, kann ich die Funktionen nicht erfolgreich aufrufen. Bitte nennen Sie mir die genauen, im System registrierten Bezeichnungen für das Unternehmen und das Produkt, damit ich die Umsatzprognose mit 10 % Stückzahlerhöhung korrekt berechnen kann.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_c9736d162f1349fe85668ef6",
+          "function": {
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Ambosse\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
         }
       ]
     }

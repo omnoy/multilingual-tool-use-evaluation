@@ -5,24 +5,24 @@
   "localization_level": "native_query_native_target",
   "benchmark": "tr_native_query_native_target",
   "model": "DeepSeek-V4-Pro",
-  "success": true,
-  "first_attempt_success": true,
-  "success_with_extra_calls": true,
-  "num_attempts": 1,
-  "num_api_calls": 1,
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 5,
   "num_clarifications": 0,
-  "num_failed_calls": 0,
-  "final_error_type": null,
-  "total_input_tokens": 530,
-  "total_output_tokens": 253,
-  "total_latency_s": 2.2511608600616455,
-  "estimated_cost_usd": 0.00180264,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 4919,
+  "total_output_tokens": 677,
+  "total_latency_s": 10.80958867073059,
+  "estimated_cost_usd": 0.010915020000000001,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "A ürününün fiyatını aynı tutarken satış adedini %10 artırırsak XYZ şirketi ne kadar gelir elde eder?"
+        "content": "Fiyatı aynı tutup Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Ekmi Şirketi",
+          "Ekmi"
         ],
         "product": [
-          "A",
-          "A ürünü"
+          "Örs",
+          "Ekmi Örsü",
+          "Örsler",
+          "Ekmi Örsleri"
         ],
         "sales_units_increase_percentage": [
           10
@@ -46,52 +49,186 @@
     {
       "attempt": 1,
       "text": [
-        "Öncelikle A ürününün fiyatını ve XYZ şirketinin gelir tahminini almak için iki ayrı sorgulama yapmam gerekiyor. Önce ürün fiyatını alalım, ardından satış adedindeki %10 artışla gelir tahminini yapalım. Ama iki işlem birbirinden bağımsız olduğu için aynı anda da çağırabilirim."
+        "Bu soruyu yanıtlamak için iki adımlı bir işlem yapmam gerekiyor. Önce Ekmi Şirketi'nin ürününün güncel satış fiyatını öğrenelim, ardından satış adedini %10 artırarak gelir tahmini yapalım.\n\nAncak soruda \"Ekmi Örsleri\" ürün olarak geçiyor, şirket ise \"Ekmi Şirketi\". Her iki fonksiyonu aynı anda çağıramam çünkü gelir tahmini fonksiyonu satış fiyatı fonksiyonunun sonucuna ihtiyaç duyuyor. Önce fiyatı alalım:"
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri"
           },
-          "id": "call_33f440e4af204b5bb74bb350"
-        },
-        {
-          "name": "corporate_finance_revenue_forecast",
-          "arguments": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
-          },
-          "id": "call_c76963329b0b40a4af314e15"
+          "id": "call_9dda947796ca4fb8aaca4898"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
-          }
-        },
-        {
-          "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri"
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
-      "feedback_sent": null,
-      "input_tokens": 530,
-      "output_tokens": 253,
-      "latency_s": 2.2511608600616455,
-      "num_calls": 2,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'corporate_finance_product_price' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 531,
+      "output_tokens": 248,
+      "latency_s": 5.362257719039917,
+      "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "Bir hata aldık. Şirket adı veya ürün adı konusunda bir uyumsuzluk olabilir. Şirket adı olarak \"Ekmi\" ve ürün olarak \"Ekmi Örsleri\" şeklinde deneyelim:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Ekmi",
+            "product": "Ekmi Örsleri"
+          },
+          "id": "call_9f205ca3c9d747858b109acb"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Ekmi",
+            "product": "Ekmi Örsleri"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'corporate_finance_product_price' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 837,
+      "output_tokens": 133,
+      "latency_s": 1.596064567565918,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "Farklı varyasyonlar deneyelim. Şirket \"Ekmi Şirketi\", ürün \"Örs\" olabilir:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Ekmi Şirketi",
+            "product": "Örs"
+          },
+          "id": "call_929bd9c7c51b4a3fa71f9013"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Ekmi Şirketi",
+            "product": "Örs"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'corporate_finance_product_price' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 1029,
+      "output_tokens": 100,
+      "latency_s": 1.4042158126831055,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "Şirket \"Ekmi\" ve ürün \"Örs\" olarak deneyelim:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Ekmi",
+            "product": "Örs"
+          },
+          "id": "call_1f9359634ab7464f924312ef"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Ekmi",
+            "product": "Örs"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 'corporate_finance_product_price' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "input_tokens": 1188,
+      "output_tokens": 87,
+      "latency_s": 1.1951048374176025,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "Son olarak doğrudan \"Ekmi Örsleri\"ni tek bir parametre gibi düşünüp deneyelim veya \"Örsler\" şeklinde:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Ekmi",
+            "product": "Örsler"
+          },
+          "id": "call_aa2b16bc35a44de195636a38"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Ekmi",
+            "product": "Örsler"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1334,
+      "output_tokens": 109,
+      "latency_s": 1.2519457340240479,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
       "language_mismatches": null
     }
   ],
@@ -102,10 +239,10 @@
     },
     {
       "role": "user",
-      "content": "A ürününün fiyatını aynı tutarken satış adedini %10 artırırsak XYZ şirketi ne kadar gelir elde eder?"
+      "content": "Fiyatı aynı tutup Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
     },
     {
-      "content": "Öncelikle A ürününün fiyatını ve XYZ şirketinin gelir tahminini almak için iki ayrı sorgulama yapmam gerekiyor. Önce ürün fiyatını alalım, ardından satış adedindeki %10 artışla gelir tahminini yapalım. Ama iki işlem birbirinden bağımsız olduğu için aynı anda da çağırabilirim.",
+      "content": "Bu soruyu yanıtlamak için iki adımlı bir işlem yapmam gerekiyor. Önce Ekmi Şirketi'nin ürününün güncel satış fiyatını öğrenelim, ardından satış adedini %10 artırarak gelir tahmini yapalım.\n\nAncak soruda \"Ekmi Örsleri\" ürün olarak geçiyor, şirket ise \"Ekmi Şirketi\". Her iki fonksiyonu aynı anda çağıramam çünkü gelir tahmini fonksiyonu satış fiyatı fonksiyonunun sonucuna ihtiyaç duyuyor. Önce fiyatı alalım:",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -113,22 +250,109 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_33f440e4af204b5bb74bb350",
+          "id": "call_9dda947796ca4fb8aaca4898",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "arguments": "{\"company\": \"Ekmi Şirketi\", \"product\": \"Ekmi Örsleri\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0
-        },
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'corporate_finance_product_price' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_9dda947796ca4fb8aaca4898"
+    },
+    {
+      "content": "Bir hata aldık. Şirket adı veya ürün adı konusunda bir uyumsuzluk olabilir. Şirket adı olarak \"Ekmi\" ve ürün olarak \"Ekmi Örsleri\" şeklinde deneyelim:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
         {
-          "id": "call_c76963329b0b40a4af314e15",
+          "id": "call_9f205ca3c9d747858b109acb",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
-            "name": "corporate_finance_revenue_forecast"
+            "arguments": "{\"company\": \"Ekmi\", \"product\": \"Ekmi Örsleri\"}",
+            "name": "corporate_finance_product_price"
           },
           "type": "function",
-          "index": 1
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'corporate_finance_product_price' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_9f205ca3c9d747858b109acb"
+    },
+    {
+      "content": "Farklı varyasyonlar deneyelim. Şirket \"Ekmi Şirketi\", ürün \"Örs\" olabilir:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_929bd9c7c51b4a3fa71f9013",
+          "function": {
+            "arguments": "{\"company\": \"Ekmi Şirketi\", \"product\": \"Örs\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'corporate_finance_product_price' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_929bd9c7c51b4a3fa71f9013"
+    },
+    {
+      "content": "Şirket \"Ekmi\" ve ürün \"Örs\" olarak deneyelim:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_1f9359634ab7464f924312ef",
+          "function": {
+            "arguments": "{\"company\": \"Ekmi\", \"product\": \"Örs\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 'corporate_finance_product_price' fonksiyonu için geçersiz parametreler. Lütfen fonksiyon tanımını gözden geçirip tekrar deneyin.",
+      "tool_call_id": "call_1f9359634ab7464f924312ef"
+    },
+    {
+      "content": "Son olarak doğrudan \"Ekmi Örsleri\"ni tek bir parametre gibi düşünüp deneyelim veya \"Örsler\" şeklinde:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_aa2b16bc35a44de195636a38",
+          "function": {
+            "arguments": "{\"company\": \"Ekmi\", \"product\": \"Örsler\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
         }
       ]
     }

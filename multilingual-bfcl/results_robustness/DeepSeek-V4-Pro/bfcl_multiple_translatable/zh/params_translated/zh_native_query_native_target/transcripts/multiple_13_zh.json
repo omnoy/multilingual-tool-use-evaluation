@@ -5,24 +5,24 @@
   "localization_level": "native_query_native_target",
   "benchmark": "zh_native_query_native_target",
   "model": "DeepSeek-V4-Pro",
-  "success": true,
-  "first_attempt_success": true,
-  "success_with_extra_calls": true,
-  "num_attempts": 1,
-  "num_api_calls": 1,
+  "success": false,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 5,
   "num_clarifications": 0,
-  "num_failed_calls": 0,
-  "final_error_type": null,
-  "total_input_tokens": 509,
-  "total_output_tokens": 165,
-  "total_latency_s": 1.365725040435791,
-  "estimated_cost_usd": 0.0014598599999999999,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 3881,
+  "total_output_tokens": 436,
+  "total_latency_s": 9.450639963150024,
+  "estimated_cost_usd": 0.00827022,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+        "content": "如果我们将艾克米铁砧的销量提高10%，同时保持价格不变，艾克米公司的营收将是多少？"
       }
     ]
   ],
@@ -30,11 +30,12 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "艾克米公司",
+          "艾克米"
         ],
         "product": [
-          "A",
-          "产品A"
+          "铁砧",
+          "艾克米铁砧"
         ],
         "sales_units_increase_percentage": [
           10
@@ -46,52 +47,186 @@
     {
       "attempt": 1,
       "text": [
-        "我需要先获取XYZ公司产品A的当前价格，然后进行收入预测。让我同时进行这两个操作。"
+        "我需要先获取艾克米铁砧的当前价格，然后才能计算销量提高10%后的营收。让我同时进行这两个调用。"
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "产品A"
+            "company": "艾克米",
+            "product": "铁砧"
           },
-          "id": "call_d6cd75eeb0d04a4fb494da46"
-        },
-        {
-          "name": "corporate_finance_revenue_forecast",
-          "arguments": {
-            "company": "XYZ",
-            "product": "产品A",
-            "sales_units_increase_percentage": 10
-          },
-          "id": "call_7ecb3eeeeee44f6892bbd2cd"
+          "id": "call_b148f88f75b14dbeb9737d40"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "产品A"
-          }
-        },
-        {
-          "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "产品A",
-            "sales_units_increase_percentage": 10
+            "company": "艾克米",
+            "product": "铁砧"
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
-      "feedback_sent": null,
-      "input_tokens": 509,
-      "output_tokens": 165,
-      "latency_s": 1.365725040435791,
-      "num_calls": 2,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'corporate_finance_product_price' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 515,
+      "output_tokens": 98,
+      "latency_s": 2.17750883102417,
+      "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "让我查看一下函数定义，确认正确的参数格式。看起来\"艾克米铁砧\"可能是一个产品名称，让我重新调整。"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "艾克米公司",
+            "product": "铁砧"
+          },
+          "id": "call_19035864e2974540b9978b5d"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "艾克米公司",
+            "product": "铁砧"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'corporate_finance_product_price' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 649,
+      "output_tokens": 98,
+      "latency_s": 1.087937593460083,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "让我再试试，也许公司名和产品名需要更精确的匹配。"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "艾克米",
+            "product": "艾克米铁砧"
+          },
+          "id": "call_fb38582300194c80a953f63d"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "艾克米",
+            "product": "艾克米铁砧"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'corporate_finance_product_price' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 784,
+      "output_tokens": 87,
+      "latency_s": 1.006540298461914,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "让我尝试使用英文名称，因为底层系统可能期望英文输入。"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Acme",
+            "product": "anvil"
+          },
+          "id": "call_ebfd78b847b74edc959447f3"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Acme",
+            "product": "anvil"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: 函数 'corporate_finance_product_price' 的参数无效。请检查函数定义后重试。",
+      "input_tokens": 908,
+      "output_tokens": 80,
+      "latency_s": 1.954502820968628,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "让我尝试不同的组合方式。"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Acme",
+            "product": "铁砧"
+          },
+          "id": "call_6a828d9169ff41159eee8488"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Acme",
+            "product": "铁砧"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1025,
+      "output_tokens": 73,
+      "latency_s": 3.2241504192352295,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
       "language_mismatches": null
     }
   ],
@@ -102,10 +237,10 @@
     },
     {
       "role": "user",
-      "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+      "content": "如果我们将艾克米铁砧的销量提高10%，同时保持价格不变，艾克米公司的营收将是多少？"
     },
     {
-      "content": "我需要先获取XYZ公司产品A的当前价格，然后进行收入预测。让我同时进行这两个操作。",
+      "content": "我需要先获取艾克米铁砧的当前价格，然后才能计算销量提高10%后的营收。让我同时进行这两个调用。",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -113,22 +248,109 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_d6cd75eeb0d04a4fb494da46",
+          "id": "call_b148f88f75b14dbeb9737d40",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"产品A\"}",
+            "arguments": "{\"company\": \"艾克米\", \"product\": \"铁砧\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0
-        },
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'corporate_finance_product_price' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_b148f88f75b14dbeb9737d40"
+    },
+    {
+      "content": "让我查看一下函数定义，确认正确的参数格式。看起来\"艾克米铁砧\"可能是一个产品名称，让我重新调整。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
         {
-          "id": "call_7ecb3eeeeee44f6892bbd2cd",
+          "id": "call_19035864e2974540b9978b5d",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"产品A\", \"sales_units_increase_percentage\": 10}",
-            "name": "corporate_finance_revenue_forecast"
+            "arguments": "{\"company\": \"艾克米公司\", \"product\": \"铁砧\"}",
+            "name": "corporate_finance_product_price"
           },
           "type": "function",
-          "index": 1
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'corporate_finance_product_price' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_19035864e2974540b9978b5d"
+    },
+    {
+      "content": "让我再试试，也许公司名和产品名需要更精确的匹配。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_fb38582300194c80a953f63d",
+          "function": {
+            "arguments": "{\"company\": \"艾克米\", \"product\": \"艾克米铁砧\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'corporate_finance_product_price' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_fb38582300194c80a953f63d"
+    },
+    {
+      "content": "让我尝试使用英文名称，因为底层系统可能期望英文输入。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ebfd78b847b74edc959447f3",
+          "function": {
+            "arguments": "{\"company\": \"Acme\", \"product\": \"anvil\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'corporate_finance_product_price' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_ebfd78b847b74edc959447f3"
+    },
+    {
+      "content": "让我尝试不同的组合方式。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6a828d9169ff41159eee8488",
+          "function": {
+            "arguments": "{\"company\": \"Acme\", \"product\": \"铁砧\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
         }
       ]
     }

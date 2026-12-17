@@ -6,23 +6,23 @@
   "benchmark": "he_native_query_native_target",
   "model": "claude-opus-5-5",
   "success": true,
-  "first_attempt_success": true,
+  "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 1,
-  "num_api_calls": 1,
+  "num_attempts": 2,
+  "num_api_calls": 2,
   "num_clarifications": 0,
-  "num_failed_calls": 0,
+  "num_failed_calls": 1,
   "final_error_type": null,
-  "total_input_tokens": 734,
-  "total_output_tokens": 113,
-  "total_latency_s": 1.2869682312011719,
-  "estimated_cost_usd": 0.005195999999999999,
+  "total_input_tokens": 1653,
+  "total_output_tokens": 303,
+  "total_latency_s": 3.514308214187622,
+  "estimated_cost_usd": 0.012672,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "כמה הכנסות תייצר חברת XYZ אם נגדיל את יחידות המכירה של מוצר A ב-10% תוך שמירה על אותו מחיר?"
+        "content": "כמה הכנסות תייצר חברת אקמי אם נגדיל את מספר היחידות הנמכרות של סדני אקמי ב-10% תוך שמירה על אותו מחיר?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "חברת אקמי",
+          "אקמי"
         ],
         "product": [
-          "A",
-          "מוצר A"
+          "סדן",
+          "סדן אקמי",
+          "סדנים",
+          "סדני אקמי"
         ],
         "sales_units_increase_percentage": [
           10
@@ -50,18 +53,80 @@
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Acme",
+            "product": "Acme Anvil",
             "sales_units_increase_percentage": 10
           },
-          "id": "toolu_01RugzP1XF6BwnuPrCVuHG6W"
+          "id": "toolu_018ev6W5529yJu7ZQcX82e2B"
         }
       ],
       "decoded": [
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Acme",
+            "product": "Acme Anvil",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "input_tokens": 741,
+      "output_tokens": 118,
+      "latency_s": 1.743877649307251,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Acme",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "product",
+            "value": "Acme Anvil",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "אקמי",
+            "product": "סדני אקמי",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "toolu_01NDxSvWwVrXmwkb3XrhEiQC"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "אקמי",
+            "product": "סדני אקמי",
             "sales_units_increase_percentage": 10
           }
         }
@@ -70,9 +135,9 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 734,
-      "output_tokens": 113,
-      "latency_s": 1.2869682312011719,
+      "input_tokens": 912,
+      "output_tokens": 185,
+      "latency_s": 1.770430564880371,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -85,7 +150,7 @@
       "content": [
         {
           "type": "text",
-          "text": "כמה הכנסות תייצר חברת XYZ אם נגדיל את יחידות המכירה של מוצר A ב-10% תוך שמירה על אותו מחיר?"
+          "text": "כמה הכנסות תייצר חברת אקמי אם נגדיל את מספר היחידות הנמכרות של סדני אקמי ב-10% תוך שמירה על אותו מחיר?"
         }
       ]
     },
@@ -93,13 +158,46 @@
       "role": "assistant",
       "content": [
         {
-          "id": "toolu_01RugzP1XF6BwnuPrCVuHG6W",
+          "id": "toolu_018ev6W5529yJu7ZQcX82e2B",
           "caller": {
             "type": "direct"
           },
           "input": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Acme",
+            "product": "Acme Anvil",
+            "sales_units_increase_percentage": 10
+          },
+          "name": "corporate_finance_revenue_forecast",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_018ev6W5529yJu7ZQcX82e2B"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS8AUKEAgkGAI4AUIIdGhpbmtpbmcSDMkwuAHidmWZ0n7JXhoMWKAn7PCSWgI5GScZIjCX7ViMs2pnlxi7whgo+pQ8jqtZ9OFPPno7sMAb34SRFCj6eWw+GPhs3ZxiSQYXTLYqjQVsMHB1u86+mIdGeR1W/9Jji+OpFXPsxwDoVZoK/HwjxbKGqbhXP9CT5EjqtWbJYK2sW+fsJg0EMaM3pZpQQMBKZfzLcLxLW8f241N7DV6tIOnvJfFOfWCN4empV63Iaxc3wHhLMrTcPp2HQEjJ2z+ipa4tJSsSGpzFhMqNjZUPnfNszF/S5mDdyabnNZnBBk7/jHVdJ7EHFfkoMf2oZ3MxoKm49scSr9Udecmqk6M8lnoBwioRNEtSq3mHuamp+HWX1z2QhZ4sh93ugORXVp9NFWmgwR6Bd1KPGk1DjEj7R276vmok/RAdV6OXb52Q3ypnnKtcgEC9WNx0ayNaL93RwbMm6hnlz8+W5vT2PNJnHRnGVYk0PG/vayjZEdGJrmYi9DZN/YN5ys5doiG9jwdTYEwJ8tb2HBgzbC+bIhpFrMjgopGuMBz1JNNMzeqbdM6Lv/aJUfMlUT3k4vXtdqv1aaD1YCpf9WK+/AHhBIC5ukYecRQTI0l4ePT4VVMcZy+O4R2OJXpxrur3fJ2oKQFKWe4/wJKPhqEGAUIkVt6Wke1gyI12bfqfTjqHEgQc8y2OZ2uL92r1QmwcTzwF6vytRGDJA4WN2buipGPo8UXWSQ7ndGHVNVsuqtRyWZEe4g1hlT1zNjZhd4p2gtBnNsTf0S0UV/S2TNHzc05xg1b4ShVBOVRpMn3RQeauMvmen9rIbtzSx0w0ifpovaruHD/+3tLhlbYiQDLeIh0Dx6VGAiH0doYtGS7yvb8KMWUzxjVee1+KDAX3pKWDWtTaJrkNXhbZ1XeqEOKI2JAYdVoG+XkGeZbSglePqWG8IX3JsSWSm5phnjSIZ6VE1ynFG37l2Z809ExVrZRdT2dhnRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NDxSvWwVrXmwkb3XrhEiQC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "company": "אקמי",
+            "product": "סדני אקמי",
             "sales_units_increase_percentage": 10
           },
           "name": "corporate_finance_revenue_forecast",

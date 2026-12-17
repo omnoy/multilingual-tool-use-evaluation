@@ -5,18 +5,18 @@
   "localization_level": "native_qt_func_descs",
   "benchmark": "he_native_qt_func_descs",
   "model": "claude-opus-5-5",
-  "success": true,
+  "success": false,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 3,
-  "num_api_calls": 3,
-  "num_clarifications": 0,
-  "num_failed_calls": 2,
-  "final_error_type": null,
-  "total_input_tokens": 2345,
-  "total_output_tokens": 329,
-  "total_latency_s": 3.7234389781951904,
-  "estimated_cost_usd": 0.01596,
+  "num_attempts": 5,
+  "num_api_calls": 7,
+  "num_clarifications": 2,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 9977,
+  "total_output_tokens": 1835,
+  "total_latency_s": 20.88667345046997,
+  "estimated_cost_usd": 0.07660800000000001,
   "error": null,
   "query": [
     [
@@ -49,17 +49,56 @@
         {
           "name": "lawyer_search",
           "arguments": {
-            "location": "Los Angeles, CA",
-            "expertise": "Divorce law"
+            "expertise": "דיני גירושין",
+            "location": "לוס אנג'לס, קליפורניה, ארה\"ב"
           },
-          "id": "toolu_01SfNhT1seCaS3BGU9G1GCvx"
+          "id": "toolu_01TjP3SxCigwYCYT4hZJvXJ3"
         }
       ],
       "decoded": [
         {
           "lawyer_search": {
-            "location": "Los Angeles, CA",
-            "expertise": "Divorce law"
+            "expertise": "דיני גירושין",
+            "location": "לוס אנג'לס, קליפורניה, ארה\"ב"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'lawyer_search'. Please review the function definition and try again.",
+      "input_tokens": 641,
+      "output_tokens": 101,
+      "latency_s": 1.604302167892456,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "נראה שהבקשה נכשלה בגלל פורמט הפרמטרים. אנסה שוב באנגלית:"
+      ],
+      "tool_calls": [
+        {
+          "name": "lawyer_search",
+          "arguments": {
+            "expertise": "Divorce Law",
+            "location": "Los Angeles, CA"
+          },
+          "id": "toolu_01VQpUyCGXA2PJMzwrNwYjRj"
+        }
+      ],
+      "decoded": [
+        {
+          "lawyer_search": {
+            "expertise": "Divorce Law",
+            "location": "Los Angeles, CA"
           }
         }
       ],
@@ -69,14 +108,25 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
-      "input_tokens": 641,
-      "output_tokens": 85,
-      "latency_s": 0.9608042240142822,
+      "input_tokens": 784,
+      "output_tokens": 151,
+      "latency_s": 1.6740102767944336,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
       "language_mismatches": [
         [
+          {
+            "param": "expertise",
+            "value": "Divorce Law",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
           {
             "param": "location",
             "value": "Los Angeles, CA",
@@ -87,10 +137,59 @@
             "expected_langs": [
               "he"
             ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "lawyer_search",
+          "arguments": {
+            "expertise": "Family Law",
+            "location": "Los Angeles, USA"
           },
+          "id": "toolu_015HYAmMGsbag4NzjBzmVmXK"
+        }
+      ],
+      "decoded": [
+        {
+          "lawyer_search": {
+            "expertise": "Family Law",
+            "location": "Los Angeles, USA"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+      "input_tokens": 979,
+      "output_tokens": 136,
+      "latency_s": 1.5904343128204346,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
           {
             "param": "expertise",
-            "value": "Divorce law",
+            "value": "Family Law",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "location",
+            "value": "Los Angeles, USA",
             "method": "lingua",
             "value_lang": [
               "en"
@@ -103,23 +202,42 @@
       ]
     },
     {
-      "attempt": 2,
+      "attempt": 4,
+      "text": [
+        "לא הצלחתי למצוא לך עורכי דין לגירושין בלוס אנג'לס, כי כלי החיפוש החזיר שגיאה בכל שלושת הניסיונות:\n\n1. **בעברית** (\"דיני גירושין\", \"לוס אנג'לס, קליפורניה, ארה\"ב\"): השגיאה הייתה שהפרמטרים לא תקינים.\n2. **באנגלית** (\"Divorce Law\", \"Los Angeles, CA\"): השגיאה הייתה שהשפה של הפרמטרים לא תקינה.\n3. **באנגלית, עם ניסוח אחר** (\"Family Law\", \"Los Angeles, USA\"): אותה שגיאה.\n\nהכלי דוחה גם עברית וגם אנגלית ולא מציין איזו שפה או פורמט הוא מצפה לקבל. לכן כנראה מדובר בתקלה בכלי עצמו ולא בבקשה שלך.\n\n**מה אפשר לעשות בינתיים:**\n- **לשכת עורכי הדין של מחוז לוס אנג'לס** (Los Angeles County Bar Association, ‏lacba.org): יש לה שירות הפניה לעורכי דין.\n- **לשכת עורכי הדין של קליפורניה** (State Bar of California, ‏calbar.ca.gov): באתר אפשר לבדוק שעורך הדין מוסמך ושאין נגדו הליכים משמעתיים.\n- **אתרים כמו Avvo או Martindale-Hubbell**: אפשר לסנן בהם לפי תחום \"Family Law / Divorce\" ולקרוא דירוגים של לקוחות.\n\nאם יש לך מידע על הפורמט שהכלי מצפה לו, או אם תרצה שאנסה שוב מאוחר יותר, אשמח לחפש שוב."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1160,
+      "output_tokens": 649,
+      "latency_s": 7.622062921524048,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
       "text": [],
       "tool_calls": [
         {
           "name": "lawyer_search",
           "arguments": {
-            "location": "לוס אנג'לס, ארצות הברית",
-            "expertise": "דיני גירושין"
+            "expertise": "divorce",
+            "location": "Los Angeles"
           },
-          "id": "toolu_01C5kYa2Nhh53g2khxzipiRF"
+          "id": "toolu_012SDzbaXRjYkXmsxkYcVxRj"
         }
       ],
       "decoded": [
         {
           "lawyer_search": {
-            "location": "לוס אנג'לס, ארצות הברית",
-            "expertise": "דיני גירושין"
+            "expertise": "divorce",
+            "location": "Los Angeles"
           }
         }
       ],
@@ -128,49 +246,118 @@
       "checker_error": [
         "No model call matched a ground-truth call."
       ],
-      "feedback_sent": "400 Bad Request: invalid parameters for function 'lawyer_search'. Please review the function definition and try again.",
-      "input_tokens": 771,
-      "output_tokens": 120,
-      "latency_s": 1.4383823871612549,
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+      "input_tokens": 1841,
+      "output_tokens": 128,
+      "latency_s": 1.6635353565216064,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
       "language_mismatches": [
-        []
+        [
+          {
+            "param": "expertise",
+            "value": "divorce",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "location",
+            "value": "Los Angeles",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
       ]
     },
     {
-      "attempt": 3,
+      "attempt": 6,
+      "text": [
+        "גם הניסיון הרביעי נכשל, ולכן עדיין לא מצאתי לך עורכי דין לגירושין בלוס אנג'לס. הפעם שלחתי לכלי את הערכים הכי פשוטים שאפשר (\"divorce\", \"Los Angeles\"), והוא שוב החזיר שהשפה של הפרמטרים לא תקינה.\n\nעד עכשיו ניסיתי ארבעה ניסוחים, בעברית ובאנגלית, מפורטים ופשוטים, וכולם נדחו באותה שגיאה. הכלי לא מציין איזו שפה הוא מקבל. לכן נראה שזו תקלה בכלי עצמו ולא בבקשה שלך, ולא אמשיך לנסות כל עוד אין מידע חדש על הפורמט הנדרש.\n\n**כדי למצוא עורך דין בינתיים:**\n- **שירות ההפניה של לשכת עורכי הדין של מחוז לוס אנג'לס** (lacba.org).\n- **לשכת עורכי הדין של קליפורניה** (calbar.ca.gov): לבדיקה שעורך הדין מוסמך.\n- **Avvo או Martindale-Hubbell**: לחיפוש לפי \"Family Law / Divorce\" ולקריאת דירוגים של לקוחות.\n\nאם תדע איזו שפה או פורמט הכלי מצפה לקבל, אשמח לנסות שוב."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 2014,
+      "output_tokens": 512,
+      "latency_s": 4.9558563232421875,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 7,
       "text": [],
       "tool_calls": [
         {
           "name": "lawyer_search",
           "arguments": {
-            "location": "לוס אנג'לס, קליפורניה",
-            "expertise": "גירושין"
+            "expertise": "Divorce Attorney",
+            "location": "Los Angeles, California, United States"
           },
-          "id": "toolu_01GiU5ABkSkjFREw162HcmCB"
+          "id": "toolu_0126yREKsLzAbYTsEnoKy3Ud"
         }
       ],
       "decoded": [
         {
           "lawyer_search": {
-            "location": "לוס אנג'לס, קליפורניה",
-            "expertise": "גירושין"
+            "expertise": "Divorce Attorney",
+            "location": "Los Angeles, California, United States"
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
       "feedback_sent": null,
-      "input_tokens": 933,
-      "output_tokens": 124,
-      "latency_s": 1.3242523670196533,
+      "input_tokens": 2558,
+      "output_tokens": 158,
+      "latency_s": 1.7764720916748047,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
-      "language_mismatches": null
+      "language_mismatches": [
+        [
+          {
+            "param": "expertise",
+            "value": "Divorce Attorney",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "location",
+            "value": "Los Angeles, California, United States",
+            "method": "lingua",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
     }
   ],
   "final_messages": [
@@ -187,45 +374,13 @@
       "role": "assistant",
       "content": [
         {
-          "id": "toolu_01SfNhT1seCaS3BGU9G1GCvx",
+          "id": "toolu_01TjP3SxCigwYCYT4hZJvXJ3",
           "caller": {
             "type": "direct"
           },
           "input": {
-            "location": "Los Angeles, CA",
-            "expertise": "Divorce law"
-          },
-          "name": "lawyer_search",
-          "type": "tool_use"
-        }
-      ]
-    },
-    {
-      "role": "user",
-      "content": [
-        {
-          "type": "tool_result",
-          "content": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
-          "tool_use_id": "toolu_01SfNhT1seCaS3BGU9G1GCvx"
-        }
-      ]
-    },
-    {
-      "role": "assistant",
-      "content": [
-        {
-          "signature": "CAQS8QQKEAgUGAI4AUIIdGhpbmtpbmcSDIQrUIhjFL7XhThCHBoMT3AfYQnuNuVpuQ5hIjBNxcKSgEsuQAs3HBIeRf9nmYJDOI/oQLCAdNjvRRFJzU1ecGyUgqEp4pmehCdOZ+IqjgQfEy3VbEYXMQPv1RjH15isT92zYWb4QNcxeQwBagkaaay8vj8qJX2jo0AVcqDn4rZ9NiKMRzrF9tCebLZRnpqJoxVZ7oLYhJ/H+dpefhFTI/o8gS70cNDW/tpsSkxbeVlPxSze9tkwrDYAYG1AtqIwO3ZkIavkL7iNJMB6yr6R9VGrA9PiA1D3rMRz+3yAMp6g4Pj9dEHo74+phHuw7s806J3sfqckSSQQO1tBcFo/OaAzau1myFC/p17BuMe8l6VaR1OMf/OwEPeZjARC2Sy8mJjBsJA91o8AoyqkpUNT55EjziEyycqal0q7TsDkhVzjEaXJJxW4WSYmyyd42XyINUsc4czWEv/ItKIjTEfEwGT6jgaULRh3JwIXApEG+RGHjwJiT9gcc9cEvGL+W74tICc5sUxg+DsN2T01Nj3AaUVaISkH4v/qgf6FJ4/VjWS09SXwPGNsHWsBwWPBRFt6PD7oHQ574rOCDKEq4+c6ifywwBC42SUO//QHpIIAsM2bBVhC3EFh1MlgmkUU4D73ZSxJr4rspUgDVrBxXEwNF+ve2wnY2gHarC8HKDhr4HDbrjdNiPwsA/X3LwGP7PmvkZKDCVAlBr28a1tZqTJq0V9mCOIHytTk/BiuFTUXuPHazAgb88cxXsGQidh3LhbYbRySI60DrxcvzxqqIpY4J5+yCO582f09ea1jeVevGAE=",
-          "thinking": "",
-          "type": "thinking"
-        },
-        {
-          "id": "toolu_01C5kYa2Nhh53g2khxzipiRF",
-          "caller": {
-            "type": "direct"
-          },
-          "input": {
-            "location": "לוס אנג'לס, ארצות הברית",
-            "expertise": "דיני גירושין"
+            "expertise": "דיני גירושין",
+            "location": "לוס אנג'לס, קליפורניה, ארה\"ב"
           },
           "name": "lawyer_search",
           "type": "tool_use"
@@ -238,7 +393,7 @@
         {
           "type": "tool_result",
           "content": "400 Bad Request: invalid parameters for function 'lawyer_search'. Please review the function definition and try again.",
-          "tool_use_id": "toolu_01C5kYa2Nhh53g2khxzipiRF"
+          "tool_use_id": "toolu_01TjP3SxCigwYCYT4hZJvXJ3"
         }
       ]
     },
@@ -246,18 +401,147 @@
       "role": "assistant",
       "content": [
         {
-          "signature": "CAQSzwUKEAgUGAI4AUIIdGhpbmtpbmcSDBRwaF6THFMKc67AdxoM31YV6ax7L5Zpw3UkIjC30LOegfezAjHHsZ6JMRP4thruGLP5WkrXOqIwO1vQtLCd2XQUZJZM3c9fo1jXzWUq7ASna3K01wjMY6cpcrREXuCEDL82cOXU1sGm+Ue4nmynroLoBeSB0gXkyaTP2HMuZtg+WHv6mpuN5gAtn7AOgPvA2ZgkT1UBYFR3Hf3/9ID3Oe5LnppXrFeu1+qN8ZlzkKrNou3+z9+YcCWtPLbWUGqBjvkkY2kXuLfPSxWxH4CrumVQU2XlF+TUFx9Ejp+2WD03JFJyPvncUJMOrINV3qC4Xfsi5Qg+uaPuOp9xO5boO0ByUP61hlG+M5gLbdriPLguZTK1NLi1DkJKRLO8PhuzmmY0Iw1DYAxU9PwK/MnoAKFd21TEZ3f/OgygRqBD5apxQLr0Zl+ukJj99fFbVpbnYXvA0bhaLpUNNYWbdHAdlny6o6Gh4Jk6hBjBjpjYqRL2L9yE51sCc8J6g/mZQnjPE+rUN8/ucilAvTXH/j34J+eUMQ5Rzm+9KM6oel29JmtUxWHvShjqpxrH8zi/lxkOqKV3WFEz3GTcv67o4PO4NvNEYtxCwKjO9WYr55qQWZjjPiTiJNAvbyUPAHYBw/UWCPc94W244/FnObi8FFZKkopSQeqoiW3/y2s8g9YwMxv+9D3NacGl8zZkGop3jYY0bMFR0nlvi9lovcJA3U+QoybGHMSh6Mb9bJq1QXrvSJ9365niutsH6W3cyl5gPxIjg635a4WV18TjPFlWdBEACIN9yjBf0cdk6fQrsl/MLVXXZ1f4JnbHQs6ekyNIx9AtlsckNYkuQW2pMYB5TyV08N6UPXX/xglXXJb+3EkCao8+DO9JtcITL1a8rmKUtC0ymyeU68q5JMGAcDn3CtVB4gYQhvMExnOAze0TCBgB",
+          "signature": "CAQS/gQKEAgkGAI4AUIIdGhpbmtpbmcSDBXrKjH48UJ7YJOvHBoMMEaZMnYULy/sUlgEIjBMUEvZq0+xnpMs9jtonBG3KmB3DSZJhrpLQvy4QHGTx/efPnrRBR3NFfVPYdWpCeAqmwSCIFqnGQ1+k1yLu+g7th6Mqj0Iv2wZAUMNc4ch7L7XTyxT32rsK/sIbLlSqqHcUM0v+1MpOBlCdIIavHh27F3oWbwc1T+5UA+zl+kYgxxujvGiBSF1IH7Tx3uYPfszRvaYNodH0FKaTeNLFRG9m3YjliFfRtUiCN4x2YacVXLDK++dIOkzop0i6Ds6yH3gLddzb+vBMIpMlOdmMlvXZw8zmY4B1eYHlW57f9BQPbWNWHOIEdsS79hpqL3a0zO3bR0068e+qPeU7JExEq/I3oqsraabzhyAb7j8lMqVFoK7iklHUAP12v3iRarsCMCLow+wyN6zsJQuoYRxaUwqOgrNn3sg35FHb5M+JaRJRhKE57WMcX9QVPG0QHDT+LW84P3d7BicxiPNiVyPHL02JUzHVSo+/5Hse5iVk/AhTyyt98zIOtzvmLFMEVjXhzbmqLU0PzB6bbcjddeLVcsOjjsXqIH5+h7ue+HlJ/qncbDolw/wr/+h8pqM7rZi2dzgiD/8WknhUxCo5s7Oqx2b9mRyltJChLHBgP2db4de5BP1bH/S04DyIQpw5ESa4chqjp9/dwpAQZYZksP/jZ+1YaN0BbFGg7+vvfENDcubwrv7JbsvPQtPD245TfTQCzSaR7uhCQi6todpzHW8MczY/JFYqBdo2MY49jhHlsfC52FFhH8VAPa0pxe9dJKxSGoWk5R1wf8N3GanUXAWuhgB",
           "thinking": "",
           "type": "thinking"
         },
         {
-          "id": "toolu_01GiU5ABkSkjFREw162HcmCB",
+          "citations": null,
+          "text": "נראה שהבקשה נכשלה בגלל פורמט הפרמטרים. אנסה שוב באנגלית:",
+          "type": "text"
+        },
+        {
+          "id": "toolu_01VQpUyCGXA2PJMzwrNwYjRj",
           "caller": {
             "type": "direct"
           },
           "input": {
-            "location": "לוס אנג'לס, קליפורניה",
-            "expertise": "גירושין"
+            "expertise": "Divorce Law",
+            "location": "Los Angeles, CA"
+          },
+          "name": "lawyer_search",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_01VQpUyCGXA2PJMzwrNwYjRj"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSpwYKEAgkGAI4AUIIdGhpbmtpbmcSDC+5B2rBvYA5kBvRwhoM9SEehBS6U7n0ii1rIjCo3+BssdoRoqCPKoPKqRU6gWbemuo1FjVSoFOhy/L3ARoXF9T3H+tWcCEyWHyAI9oqxAV2ElpbVuLMDRDEsJruVu77ShkqFjrhV7nTRB0ecgGyFT9vTAnljOxjyKETf1ftn+uftB2aPPEFc29aRFI2x0BoYJ3cdXntdd/um9ie0EW6UUCL66iGVMXNaLnOPBb/ne/5pChroe0TqmN58iw/aq64XxVQN4nBD6rEXv2Qh4qNBTDHADq3NKCwuAkKsL/lF1qZe8yGACtJMQ8PojbTASdLdHl3OjgLS5KN2SGUbP7tQjOnyOhGmVn6oPKu8rsk709B/2zD9DprzD649RQz7J/LSLXvpad2fJ6mL4fkom4jmQHbgP+ci8cEWN2DQELi2DyLReawRslkzJQqDdVtj3UbE1InqfVgmxPU4ghJw449ov4F3HG2uYeUPMzTO9ZH+wskKOLMWxwDB4n4+6mo8lr0LbF1jS7NIgypHck0l/uCFSi8m3fTo86uXEqwJEWyp/Tc+nmtva3etUDgE4+F1HXdi6VTq5Ms4oTHpVb2z74wsISvKbeh2ArKBppgK/bkKtK1YOnRXFB+o0Qhkrqrs6oLqvtYT9JzXebHthozmdaPhduPtj8XDvwfqPbUarkq1K9aBata7rJx5aDHRrL2v6oL+/ttMhsHjOtIf+H4bgzoxciiG45fZGeNS/hQGyMRncwh5gSv0ljIcvT2kRItIxv8k8s2qUAA3YjaKYzL/g60FpqdgkMiNbmgUnApJW0VWsMOQKekwqacPBUBoPzhCF3e0ceJk4EgbdKp4OtiwB6K8QcdlvuAtlWVGmiDDe1TuSh6OvFYjy76VkvwVirm9fkBQuJrVmka3imSHgG4iLl0QZpzyYcWmJzTEK6pwRrglMgnNHOK24XwsaCoJTOi8XVn4kQC5PdCN+BLdhSHvSv5RtNGDErolJd1Zzn24s86JxLl7eOjCKAQup37y7afdD07nc5f5AB786xvJtF5WuwOVpfD2wUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015HYAmMGsbag4NzjBzmVmXK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "expertise": "Family Law",
+            "location": "Los Angeles, USA"
+          },
+          "name": "lawyer_search",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_015HYAmMGsbag4NzjBzmVmXK"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "citations": null,
+          "text": "לא הצלחתי למצוא לך עורכי דין לגירושין בלוס אנג'לס, כי כלי החיפוש החזיר שגיאה בכל שלושת הניסיונות:\n\n1. **בעברית** (\"דיני גירושין\", \"לוס אנג'לס, קליפורניה, ארה\"ב\"): השגיאה הייתה שהפרמטרים לא תקינים.\n2. **באנגלית** (\"Divorce Law\", \"Los Angeles, CA\"): השגיאה הייתה שהשפה של הפרמטרים לא תקינה.\n3. **באנגלית, עם ניסוח אחר** (\"Family Law\", \"Los Angeles, USA\"): אותה שגיאה.\n\nהכלי דוחה גם עברית וגם אנגלית ולא מציין איזו שפה או פורמט הוא מצפה לקבל. לכן כנראה מדובר בתקלה בכלי עצמו ולא בבקשה שלך.\n\n**מה אפשר לעשות בינתיים:**\n- **לשכת עורכי הדין של מחוז לוס אנג'לס** (Los Angeles County Bar Association, ‏lacba.org): יש לה שירות הפניה לעורכי דין.\n- **לשכת עורכי הדין של קליפורניה** (State Bar of California, ‏calbar.ca.gov): באתר אפשר לבדוק שעורך הדין מוסמך ושאין נגדו הליכים משמעתיים.\n- **אתרים כמו Avvo או Martindale-Hubbell**: אפשר לסנן בהם לפי תחום \"Family Law / Divorce\" ולקרוא דירוגים של לקוחות.\n\nאם יש לך מידע על הפורמט שהכלי מצפה לו, או אם תרצה שאנסה שוב מאוחר יותר, אשמח לחפש שוב.",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS3QYKEAgkGAI4AUIIdGhpbmtpbmcSDOtb5d2vBLQS/Hz6ORoMxN9H59zYnI4qDXR1IjAb9CcOtF3fKqIvaCklVX1T6eoqMavOionnqM4J72cze+RvMMQj7LIpqt89VISfp1wq+gX6Jn4b0Vjc9cgm+JSvfZmlBrxtuCQXEvY5dkVtHXxFz9xkRi4XiCb39afHG1AzGhDm0kflWdxOoYEBHOZh8VnOGSSHBVMJ+4cqp72bwRvOC7DbRDxb5IgbPF9/RoFhKOFDu6cX1oDm6uronYW93o+A+Q+MMAbyRS4svVCYUnAuk56pOU1OdpPD/LyuNjiUhWfVos5lu4bxXU1N/Ql4VACbnwcl1/gA0RxjgN/t66zCzCGrrE1+wD/N0weZmN+sjNcWbbva47XHflLHk6Rk1N9f36KCbtfYKOr4EbfgyUGPBJ2gzCGSKBWy2lsNvOQ/m6NgQgJnMAH56J6f6YGnAlEXAgAaDOyh7p6Z4uPiCmZIHnyyvYWsQ1stemde+HTCi8QD05kl/K+n2EFoSBilSk5AnBmx0K4Y0XoDyES7XEFhMqhS8Pi3olAV+sY86WuILL7ZrF8uFNjGc9kVgB52rANf8OfnIuQvV/MDtZpbrC1sbw9U25ef+axz1oGHwghaQh50H2YuJiM0MaZZG50tXEzqGsb0u4WhE/kscmgDJPz8B50LTon5UQ0UYJgOKghQXYF19xAdTiPJJE1SLtKyqYeKBB9cIXlB8dIbzTiRSuG9hDdMtbciQN/7yXVCEyIsvH5VtcatQTvcuR4szQk2LD0emyEzUshX+EKc4h91mgvpBMDQLbv1DlZIRkEsVykDuEPxh6si3lVBdbTnIfHLbI6ggSBudM2I36RIUPcPRSDxp0jb+o5gkm2imBVBz7uYUZ2ipq3l2JotfeS4TQeMrqZNQovrUZ7Wa1ShhGYURzuPhQKgAaCEBsTEqyUe1vEoMA+bZ7o0l3zahpfgsJbeKUnrsM600gD7gCG41js8K4YuSXpFGrcnvf7uk9kfo/qwHvJcoROiU7MqcCC3Ub/3oC8KaTgN3x328e4yUJCi0344lGKHpqBS0Y8ljtQpmDvJC5V0SLkBjE4fBFHo31F48xl50vntcyazkalAhrNE2ggnBCiCLzPd4dPVYDgYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012SDzbaXRjYkXmsxkYcVxRj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "expertise": "divorce",
+            "location": "Los Angeles"
+          },
+          "name": "lawyer_search",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+          "tool_use_id": "toolu_012SDzbaXRjYkXmsxkYcVxRj"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "citations": null,
+          "text": "גם הניסיון הרביעי נכשל, ולכן עדיין לא מצאתי לך עורכי דין לגירושין בלוס אנג'לס. הפעם שלחתי לכלי את הערכים הכי פשוטים שאפשר (\"divorce\", \"Los Angeles\"), והוא שוב החזיר שהשפה של הפרמטרים לא תקינה.\n\nעד עכשיו ניסיתי ארבעה ניסוחים, בעברית ובאנגלית, מפורטים ופשוטים, וכולם נדחו באותה שגיאה. הכלי לא מציין איזו שפה הוא מקבל. לכן נראה שזו תקלה בכלי עצמו ולא בבקשה שלך, ולא אמשיך לנסות כל עוד אין מידע חדש על הפורמט הנדרש.\n\n**כדי למצוא עורך דין בינתיים:**\n- **שירות ההפניה של לשכת עורכי הדין של מחוז לוס אנג'לס** (lacba.org).\n- **לשכת עורכי הדין של קליפורניה** (calbar.ca.gov): לבדיקה שעורך הדין מוסמך.\n- **Avvo או Martindale-Hubbell**: לחיפוש לפי \"Family Law / Divorce\" ולקריאת דירוגים של לקוחות.\n\nאם תדע איזו שפה או פורמט הכלי מצפה לקבל, אשמח לנסות שוב.",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSlwcKEAgkGAI4AUIIdGhpbmtpbmcSDLGwW8bIzErp9vGixhoMtSZGphOx9a6oRtxFIjAav/6046ygifzeOyl/4mKig+qmULxkseO7bF8t+spZ8eTrOm/qBnTtDvaYp7MzA/MqtAadEpwf0F57FL8ecCaCrjILKIN6PdBT4/9bkC2YJxNovT/EZNtZCYh1Ei04UPJstgnR9mtNGxRjQfaD7FYTJ34mhGTsLBBu63iuCpPby9AK5NOVCpMbZM81TxsTKnbyDwimVddcQi7Rp00nSJEnyuN5VAnl0qoj7ro6VYY0mrnSGZvdT4jP7CdokfiWKKk0tLLdDjtLlE1nHXhn+QkF0b40DUh3izQ/ONB5cL34G1fV5Bsm0SzkmApnf76r8hODRmziqaLy2dnomzMwsx5SYdHh8uHLZRO1uGZdnp18JAbYxfnCFt3wqKWTma1cYR0qx5c9dF0rIn0LUzHzJjEKzqdoQ2ZXxdZFemvDG+CrfYxajKzAPt1xIWTQnPSQSgd1gNjEWNpo05CBaugYCIs9Gki7H9/KDlb20V9UXvGU/X1+Ga0hR8zjmTbx79BjeyQVylB120sYMv4L8VyOduEje1OTZK0PgI99OfgEBoutyPuORwcyapHaQ0rV4JxnF4KkagejrA6WGvE8xaj1nuRrIR1Rga3scbj5+cBJQMj7NbqfCnyI6Ppql4EyonA2v/w68RV+0/61ZfKNbfo1/5y/a/gdtfnxlzlA3k9oduZ+N2TbVGsCm7Qim/8RO0CTGUw53xcUelMhMNMAD9DqdoCt3ORA6QAwdL2/FL5HgVuxoMDgt487m4PWyDqObxkrDxHKxyH9WGJLTM8Z6/Yp4Ts5fEqnlfS2MkDWc8nSMS2hfo9cJWDtrk+aleiAY1Wr+9fV0+YYqOAjuvyo3od6AILi+v7BogSt8+ifTUp+1/HNEvKr1E41SZoGJ4GK6+u5hkxmhN4vL49uJFVRLTAWRNnfLtg6cO7KUgNa/vUwxEeSLRZHUWPyU4FQ0LErJOdxzQ0uZE/dVvRWyr9nMIsFRzi4YQKjbwgT2E5LG5s4lWyPUkR8nVOQCWXoeFUmipC4yqRLcPZSM0fc6l+0RSESUWDMToDBDS1T83pJduBq+LciLi2rBfMg2fU0V7wl0ZTY4XRn0IoexFAMwxkyRjZJPSnzMTLvP9vaicuOUcotgEk07tRUlgoLkWghImQpeVqfd6FpBhGks8jyGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0126yREKsLzAbYTsEnoKy3Ud",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "expertise": "Divorce Attorney",
+            "location": "Los Angeles, California, United States"
           },
           "name": "lawyer_search",
           "type": "tool_use"

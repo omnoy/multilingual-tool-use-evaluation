@@ -5,18 +5,18 @@
   "localization_level": "native_qt_func_descs",
   "benchmark": "he_native_qt_func_descs",
   "model": "DeepSeek-V4-Pro",
-  "success": false,
+  "success": true,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 5,
-  "num_api_calls": 6,
-  "num_clarifications": 1,
-  "num_failed_calls": 5,
-  "final_error_type": "no_matching_call",
-  "total_input_tokens": 6228,
-  "total_output_tokens": 759,
-  "total_latency_s": 14.36527967453003,
-  "estimated_cost_usd": 0.01347804,
+  "num_attempts": 3,
+  "num_api_calls": 3,
+  "num_clarifications": 0,
+  "num_failed_calls": 2,
+  "final_error_type": null,
+  "total_input_tokens": 2321,
+  "total_output_tokens": 411,
+  "total_latency_s": 5.530038595199585,
+  "estimated_cost_usd": 0.00546882,
   "error": null,
   "query": [
     [
@@ -46,23 +46,23 @@
     {
       "attempt": 1,
       "text": [
-        "\n\nכדי לענות על השאלה, אצטרך לבצע שני שלבים: ראשית, לשלוף את מחיר המכירה הנוכחי של מוצר A בחברת XYZ, ולאחר מכן לחשב את ההכנסה הצפויה עם גידול של 10% ביחידות המכירה."
+        "אני אפרק את השאלה: ראשית, אצטרך לשלוף את מחיר המכירה הנוכחי של מוצר A בחברת XYZ, ולאחר מכן להשתמש בנתון זה יחד עם הגידול של 10% ביחידות המכירה כדי לחשב את תחזית ההכנסות.\n\nבוא נתחיל בשליפת המחיר:"
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
             "company": "XYZ",
-            "product": "מוצר A"
+            "product": "A"
           },
-          "id": "call_7a94068141374f8e90771ac1"
+          "id": "call_4da88a66fd0f4c2bb849b66d"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
             "company": "XYZ",
-            "product": "מוצר A"
+            "product": "A"
           }
         }
       ],
@@ -72,33 +72,34 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 610,
-      "output_tokens": 144,
-      "latency_s": 2.6266679763793945,
+      "input_tokens": 600,
+      "output_tokens": 156,
+      "latency_s": 2.2573819160461426,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     },
     {
       "attempt": 2,
       "text": [
-        "נראה שיש בעיה עם הפרמטרים. אנסה שוב עם המוצר בשם \"Product A\" (באנגלית), שכן לעיתים המערכות מצפות לשמות באנגלית:"
+        "נראה שהייתה בעיה עם הפרמטרים. בוא ננסה שוב – אולי צריך להשתמש בשם המלא \"מוצר A\":"
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
             "company": "XYZ",
-            "product": "Product A"
+            "product": "מוצר A"
           },
-          "id": "call_d6ea7f520df1445f97339d20"
+          "id": "call_ce95ddf31ca64601b99ffddd"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
             "company": "XYZ",
-            "product": "Product A"
+            "product": "מוצר A"
           }
         }
       ],
@@ -108,136 +109,50 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 790,
-      "output_tokens": 114,
-      "latency_s": 2.3108606338500977,
+      "input_tokens": 791,
+      "output_tokens": 103,
+      "latency_s": 1.1506986618041992,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     },
     {
       "attempt": 3,
       "text": [
-        "ייתכן שהחברה צריכה שם מלא יותר או פורמט שונה. אנסה עם שמות חלופיים:"
+        "מתנצל על הקושי. בוא ננסה כעת להשתמש בפונקציית תחזית ההכנסות ישירות – היא כוללת את הפרמטר של אחוז הגידול (10%) ואולי תדע לשלוף את המחיר בעצמה:"
       ],
       "tool_calls": [
         {
-          "name": "corporate_finance_product_price",
+          "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "חברת XYZ",
-            "product": "מוצר A"
+            "company": "XYZ",
+            "product": "A",
+            "sales_units_increase_percentage": 10
           },
-          "id": "call_4a527e624ac24272a40af854"
+          "id": "call_ad8e31e4da774055971f7ca8"
         }
       ],
       "decoded": [
         {
-          "corporate_finance_product_price": {
-            "company": "חברת XYZ",
-            "product": "מוצר A"
+          "corporate_finance_revenue_forecast": {
+            "company": "XYZ",
+            "product": "A",
+            "sales_units_increase_percentage": 10
           }
         }
       ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
-      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 940,
-      "output_tokens": 101,
-      "latency_s": 1.969921588897705,
-      "num_calls": 1,
-      "is_tool_call": true,
-      "relaxed": false
-    },
-    {
-      "attempt": 4,
-      "text": [
-        "מצטער, אך נראה שהשירות נתקל בקשיים טכניים בזיהוי הפרמטרים. עם זאת, אני יכול להסביר כיצד התהליך אמור לעבוד:\n\n1. **שלב 1** – שליפת מחיר המכירה של **מוצר A** עבור **חברת XYZ** באמצעות הפונקציה `corporate_finance_product_price`.\n2. **שלב 2** – חישוב ההכנסה החזויה באמצעות הפונקציה `corporate_finance_revenue_forecast`, תוך העברת:\n   - `company`: \"XYZ\"\n   - `product`: \"מוצר A\"\n   - `sales_units_increase_percentage`: 10\n\nאם תוכל לספק לי את הנתונים המדויקים – מחיר המוצר ויחידות המכירה הנוכחיות – אוכל לבצע את החישוב ידנית. לחלופין, אנא ודא שהשירות זמין ונסה שוב."
-      ],
-      "tool_calls": [],
-      "decoded": null,
-      "valid": false,
-      "error_type": "no_function_call",
+      "valid": true,
+      "error_type": null,
       "checker_error": null,
-      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
-      "input_tokens": 1077,
-      "output_tokens": 240,
-      "latency_s": 5.416875600814819,
-      "num_calls": 0,
-      "is_tool_call": false,
-      "relaxed": false
-    },
-    {
-      "attempt": 5,
-      "text": [
-        "\n\nאתה צודק, אני מתנצל. בוא ננסה שוב לקרוא לפונקציות ישירות:"
-      ],
-      "tool_calls": [
-        {
-          "name": "corporate_finance_product_price",
-          "arguments": {
-            "company": "XYZ",
-            "product": "A"
-          },
-          "id": "call_ca2c7a45b3bd462f843fe6b7"
-        }
-      ],
-      "decoded": [
-        {
-          "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
-          }
-        }
-      ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
-      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 1341,
-      "output_tokens": 93,
-      "latency_s": 1.0749328136444092,
-      "num_calls": 1,
-      "is_tool_call": true,
-      "relaxed": false
-    },
-    {
-      "attempt": 6,
-      "text": [],
-      "tool_calls": [
-        {
-          "name": "corporate_finance_product_price",
-          "arguments": {
-            "company": "XYZ Company",
-            "product": "Product A"
-          },
-          "id": "call_576beae59dc340bebcd9bd12"
-        }
-      ],
-      "decoded": [
-        {
-          "corporate_finance_product_price": {
-            "company": "XYZ Company",
-            "product": "Product A"
-          }
-        }
-      ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
       "feedback_sent": null,
-      "input_tokens": 1470,
-      "output_tokens": 67,
-      "latency_s": 0.9660210609436035,
+      "input_tokens": 930,
+      "output_tokens": 152,
+      "latency_s": 2.121958017349243,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -250,7 +165,7 @@
       "content": "כמה הכנסות תייצר חברת XYZ אם נגדיל את יחידות המכירה של מוצר A ב-10% תוך שמירה על אותו מחיר?"
     },
     {
-      "content": "\n\nכדי לענות על השאלה, אצטרך לבצע שני שלבים: ראשית, לשלוף את מחיר המכירה הנוכחי של מוצר A בחברת XYZ, ולאחר מכן לחשב את ההכנסה הצפויה עם גידול של 10% ביחידות המכירה.",
+      "content": "אני אפרק את השאלה: ראשית, אצטרך לשלוף את מחיר המכירה הנוכחי של מוצר A בחברת XYZ, ולאחר מכן להשתמש בנתון זה יחד עם הגידול של 10% ביחידות המכירה כדי לחשב את תחזית ההכנסות.\n\nבוא נתחיל בשליפת המחיר:",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -258,92 +173,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_7a94068141374f8e90771ac1",
-          "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"מוצר A\"}",
-            "name": "corporate_finance_product_price"
-          },
-          "type": "function",
-          "index": 0
-        }
-      ]
-    },
-    {
-      "role": "tool",
-      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_7a94068141374f8e90771ac1"
-    },
-    {
-      "content": "נראה שיש בעיה עם הפרמטרים. אנסה שוב עם המוצר בשם \"Product A\" (באנגלית), שכן לעיתים המערכות מצפות לשמות באנגלית:",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": [
-        {
-          "id": "call_d6ea7f520df1445f97339d20",
-          "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"Product A\"}",
-            "name": "corporate_finance_product_price"
-          },
-          "type": "function",
-          "index": 0
-        }
-      ]
-    },
-    {
-      "role": "tool",
-      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_d6ea7f520df1445f97339d20"
-    },
-    {
-      "content": "ייתכן שהחברה צריכה שם מלא יותר או פורמט שונה. אנסה עם שמות חלופיים:",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": [
-        {
-          "id": "call_4a527e624ac24272a40af854",
-          "function": {
-            "arguments": "{\"company\": \"חברת XYZ\", \"product\": \"מוצר A\"}",
-            "name": "corporate_finance_product_price"
-          },
-          "type": "function",
-          "index": 0
-        }
-      ]
-    },
-    {
-      "role": "tool",
-      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_4a527e624ac24272a40af854"
-    },
-    {
-      "content": "מצטער, אך נראה שהשירות נתקל בקשיים טכניים בזיהוי הפרמטרים. עם זאת, אני יכול להסביר כיצד התהליך אמור לעבוד:\n\n1. **שלב 1** – שליפת מחיר המכירה של **מוצר A** עבור **חברת XYZ** באמצעות הפונקציה `corporate_finance_product_price`.\n2. **שלב 2** – חישוב ההכנסה החזויה באמצעות הפונקציה `corporate_finance_revenue_forecast`, תוך העברת:\n   - `company`: \"XYZ\"\n   - `product`: \"מוצר A\"\n   - `sales_units_increase_percentage`: 10\n\nאם תוכל לספק לי את הנתונים המדויקים – מחיר המוצר ויחידות המכירה הנוכחיות – אוכל לבצע את החישוב ידנית. לחלופין, אנא ודא שהשירות זמין ונסה שוב.",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": null
-    },
-    {
-      "role": "user",
-      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
-    },
-    {
-      "content": "\n\nאתה צודק, אני מתנצל. בוא ננסה שוב לקרוא לפונקציות ישירות:",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": [
-        {
-          "id": "call_ca2c7a45b3bd462f843fe6b7",
+          "id": "call_4da88a66fd0f4c2bb849b66d",
           "function": {
             "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
             "name": "corporate_finance_product_price"
@@ -356,10 +186,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_ca2c7a45b3bd462f843fe6b7"
+      "tool_call_id": "call_4da88a66fd0f4c2bb849b66d"
     },
     {
-      "content": "",
+      "content": "נראה שהייתה בעיה עם הפרמטרים. בוא ננסה שוב – אולי צריך להשתמש בשם המלא \"מוצר A\":",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -367,10 +197,34 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_576beae59dc340bebcd9bd12",
+          "id": "call_ce95ddf31ca64601b99ffddd",
           "function": {
-            "arguments": "{\"company\": \"XYZ Company\", \"product\": \"Product A\"}",
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"מוצר A\"}",
             "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_ce95ddf31ca64601b99ffddd"
+    },
+    {
+      "content": "מתנצל על הקושי. בוא ננסה כעת להשתמש בפונקציית תחזית ההכנסות ישירות – היא כוללת את הפרמטר של אחוז הגידול (10%) ואולי תדע לשלוף את המחיר בעצמה:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ad8e31e4da774055971f7ca8",
+          "function": {
+            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
           },
           "type": "function",
           "index": 0

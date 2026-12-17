@@ -8,15 +8,15 @@
   "success": true,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 5,
-  "num_api_calls": 6,
-  "num_clarifications": 1,
-  "num_failed_calls": 4,
+  "num_attempts": 4,
+  "num_api_calls": 4,
+  "num_clarifications": 0,
+  "num_failed_calls": 3,
   "final_error_type": null,
-  "total_input_tokens": 6175,
-  "total_output_tokens": 1004,
-  "total_latency_s": 9.939074993133545,
-  "estimated_cost_usd": 0.01423842,
+  "total_input_tokens": 3243,
+  "total_output_tokens": 591,
+  "total_latency_s": 6.454006910324097,
+  "estimated_cost_usd": 0.0076995,
   "error": null,
   "query": [
     [
@@ -46,7 +46,7 @@
     {
       "attempt": 1,
       "text": [
-        "Öncelikle A ürününün fiyatını öğrenelim ve ardından satış adedindeki %10 artışla gelir tahminini hesaplayalım."
+        "Bu soruyu yanıtlamak için önce A ürününün güncel fiyatını öğrenmem, ardından satış adedindeki %10 artışla gelir tahminini hesaplamam gerekiyor. İlk olarak ürün fiyatını alalım."
       ],
       "tool_calls": [
         {
@@ -55,7 +55,7 @@
             "company": "XYZ",
             "product": "A"
           },
-          "id": "call_b8ff879d9d074ca5a575aeaa"
+          "id": "call_1d05331c48b244019401e20a"
         }
       ],
       "decoded": [
@@ -73,8 +73,8 @@
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
       "input_tokens": 546,
-      "output_tokens": 110,
-      "latency_s": 1.1620304584503174,
+      "output_tokens": 138,
+      "latency_s": 2.357513189315796,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -85,7 +85,7 @@
     {
       "attempt": 2,
       "text": [
-        "Bir hata aldık, parametreleri gözden geçirip tekrar deneyelim. Şirket adı ve ürün adı için Türkçe karşılıkları girmem gerekebilir. XYZ şirketi ve A ürünü doğrudan kullanılabilir. Ancak hata \"invalid parameters\" döndü. Parametreleri tam olarak doğru formatta göndermeye çalışayım."
+        "Bir hata aldık. \"A\" ürünü ve \"XYZ\" şirketi daha uzun isimler olabilir. Şirket adı \"XYZ\" ve ürün adı \"A\" şeklinde tekrar deneyelim. Aynı parametrelerle tekrar deniyorum, belki geçici bir hatadır."
       ],
       "tool_calls": [
         {
@@ -94,7 +94,7 @@
             "company": "XYZ",
             "product": "A"
           },
-          "id": "call_95e884470a2347408ad83c06"
+          "id": "call_05d0d5c2cda94047b02fb833"
         }
       ],
       "decoded": [
@@ -111,9 +111,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 691,
-      "output_tokens": 171,
-      "latency_s": 2.324479579925537,
+      "input_tokens": 719,
+      "output_tokens": 145,
+      "latency_s": 1.3794488906860352,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -124,23 +124,23 @@
     {
       "attempt": 3,
       "text": [
-        "Beklenmedik bir hata oluştu. Parametreleri API'nin beklediği şekilde doğru verdiğimden emin olayım. İki parametre de string tipinde ve Türkçe tanımlanmış. Hatanın nedenini anlamak zor, ancak doğru parametrelerle tekrar çağırmayı deneyeyim."
+        "\"XYZ\" ve \"A\" parametreleriyle iki kez hata aldım. Belki de şirket adı \"XYZ Şirketi\" veya ürün adı \"A Ürünü\" gibi daha açıklayıcı olmalıdır. Bunları deneyelim:"
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "XYZ Şirketi",
+            "product": "A Ürünü"
           },
-          "id": "call_0bf1006cabb74436a96608e3"
+          "id": "call_43569e19906146079eb964ae"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "XYZ Şirketi",
+            "product": "A Ürünü"
           }
         }
       ],
@@ -150,9 +150,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 898,
-      "output_tokens": 158,
-      "latency_s": 1.7825407981872559,
+      "input_tokens": 900,
+      "output_tokens": 142,
+      "latency_s": 1.3008008003234863,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -163,65 +163,7 @@
     {
       "attempt": 4,
       "text": [
-        "Üzgünüm, şu anda `corporate_finance_product_price` fonksiyonu \"XYZ\" şirketi ve \"A\" ürünü için geçerli bir yanıt döndürmüyor. Bu, sistem tarafında geçici bir sorun olabilir veya belirtilen şirket/ürün kombinasyonu veritabanında bulunmuyor olabilir.\n\nAncak size mantığı açıklayayım:\n\n1. `corporate_finance_product_price` ile A ürününün güncel satış fiyatı alınır.\n2. `corporate_finance_revenue_forecast` fonksiyonu, `sales_units_increase_percentage` parametresine **10** verilerek çağrılır.\n3. Bu fonksiyon, mevcut satış adedini %10 artırarak ve ürün fiyatıyla çarparak yeni geliri hesaplar.\n\nEğer dilerseniz şirket veya ürün adını farklı yazmayı deneyebiliriz. XYZ şirketi için farklı bir ürün adı veya yazım şekli olabilir mi?"
-      ],
-      "tool_calls": [],
-      "decoded": null,
-      "valid": false,
-      "error_type": "no_function_call",
-      "checker_error": null,
-      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
-      "input_tokens": 1092,
-      "output_tokens": 285,
-      "latency_s": 2.0700061321258545,
-      "num_calls": 0,
-      "is_tool_call": false,
-      "relaxed": false,
-      "language_mismatches": null
-    },
-    {
-      "attempt": 5,
-      "text": [
-        "Anladım, doğrudan fonksiyon çağrısı yapmam gerekiyor. Hemen her iki fonksiyonu da uygun şekilde çağırayım."
-      ],
-      "tool_calls": [
-        {
-          "name": "corporate_finance_product_price",
-          "arguments": {
-            "company": "XYZ",
-            "product": "A"
-          },
-          "id": "call_1a2b091737234c95968b2a8e"
-        }
-      ],
-      "decoded": [
-        {
-          "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
-          }
-        }
-      ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
-      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 1401,
-      "output_tokens": 110,
-      "latency_s": 1.126633644104004,
-      "num_calls": 1,
-      "is_tool_call": true,
-      "relaxed": false,
-      "language_mismatches": [
-        []
-      ]
-    },
-    {
-      "attempt": 6,
-      "text": [
-        "Hata devam ediyor. Belki de şirket veya ürün adı için farklı bir format gerekiyordur. Ancak parametreleri tam olarak şema tanımına uygun gönderiyorum. Bir kez daha, bu sefer revenue forecast'i doğrudan çağırmayı deneyeyim:"
+        "Hâlâ hata alıyorum. Bu sefer \"XYZ\" ve \"A\" değerlerini olduğu gibi kullanarak gelir tahmini fonksiyonunu doğrudan çağırmayı deneyelim. Bu fonksiyon zaten fiyatı da hesaba katıyordur."
       ],
       "tool_calls": [
         {
@@ -231,7 +173,7 @@
             "product": "A",
             "sales_units_increase_percentage": 10
           },
-          "id": "call_bc89aa6bd3ad4d5587afd567"
+          "id": "call_3fe6e74fdb544dd8b202225e"
         }
       ],
       "decoded": [
@@ -247,9 +189,9 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 1547,
-      "output_tokens": 170,
-      "latency_s": 1.4733843803405762,
+      "input_tokens": 1078,
+      "output_tokens": 166,
+      "latency_s": 1.4162440299987793,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -266,7 +208,7 @@
       "content": "A ürününün fiyatını aynı tutarken satış adedini %10 artırırsak XYZ şirketi ne kadar gelir elde eder?"
     },
     {
-      "content": "Öncelikle A ürününün fiyatını öğrenelim ve ardından satış adedindeki %10 artışla gelir tahminini hesaplayalım.",
+      "content": "Bu soruyu yanıtlamak için önce A ürününün güncel fiyatını öğrenmem, ardından satış adedindeki %10 artışla gelir tahminini hesaplamam gerekiyor. İlk olarak ürün fiyatını alalım.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -274,7 +216,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_b8ff879d9d074ca5a575aeaa",
+          "id": "call_1d05331c48b244019401e20a",
           "function": {
             "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
             "name": "corporate_finance_product_price"
@@ -287,10 +229,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_b8ff879d9d074ca5a575aeaa"
+      "tool_call_id": "call_1d05331c48b244019401e20a"
     },
     {
-      "content": "Bir hata aldık, parametreleri gözden geçirip tekrar deneyelim. Şirket adı ve ürün adı için Türkçe karşılıkları girmem gerekebilir. XYZ şirketi ve A ürünü doğrudan kullanılabilir. Ancak hata \"invalid parameters\" döndü. Parametreleri tam olarak doğru formatta göndermeye çalışayım.",
+      "content": "Bir hata aldık. \"A\" ürünü ve \"XYZ\" şirketi daha uzun isimler olabilir. Şirket adı \"XYZ\" ve ürün adı \"A\" şeklinde tekrar deneyelim. Aynı parametrelerle tekrar deniyorum, belki geçici bir hatadır.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -298,7 +240,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_95e884470a2347408ad83c06",
+          "id": "call_05d0d5c2cda94047b02fb833",
           "function": {
             "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
             "name": "corporate_finance_product_price"
@@ -311,10 +253,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_95e884470a2347408ad83c06"
+      "tool_call_id": "call_05d0d5c2cda94047b02fb833"
     },
     {
-      "content": "Beklenmedik bir hata oluştu. Parametreleri API'nin beklediği şekilde doğru verdiğimden emin olayım. İki parametre de string tipinde ve Türkçe tanımlanmış. Hatanın nedenini anlamak zor, ancak doğru parametrelerle tekrar çağırmayı deneyeyim.",
+      "content": "\"XYZ\" ve \"A\" parametreleriyle iki kez hata aldım. Belki de şirket adı \"XYZ Şirketi\" veya ürün adı \"A Ürünü\" gibi daha açıklayıcı olmalıdır. Bunları deneyelim:",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -322,9 +264,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_0bf1006cabb74436a96608e3",
+          "id": "call_43569e19906146079eb964ae",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "arguments": "{\"company\": \"XYZ Şirketi\", \"product\": \"A Ürünü\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
@@ -335,23 +277,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_0bf1006cabb74436a96608e3"
+      "tool_call_id": "call_43569e19906146079eb964ae"
     },
     {
-      "content": "Üzgünüm, şu anda `corporate_finance_product_price` fonksiyonu \"XYZ\" şirketi ve \"A\" ürünü için geçerli bir yanıt döndürmüyor. Bu, sistem tarafında geçici bir sorun olabilir veya belirtilen şirket/ürün kombinasyonu veritabanında bulunmuyor olabilir.\n\nAncak size mantığı açıklayayım:\n\n1. `corporate_finance_product_price` ile A ürününün güncel satış fiyatı alınır.\n2. `corporate_finance_revenue_forecast` fonksiyonu, `sales_units_increase_percentage` parametresine **10** verilerek çağrılır.\n3. Bu fonksiyon, mevcut satış adedini %10 artırarak ve ürün fiyatıyla çarparak yeni geliri hesaplar.\n\nEğer dilerseniz şirket veya ürün adını farklı yazmayı deneyebiliriz. XYZ şirketi için farklı bir ürün adı veya yazım şekli olabilir mi?",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": null
-    },
-    {
-      "role": "user",
-      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
-    },
-    {
-      "content": "Anladım, doğrudan fonksiyon çağrısı yapmam gerekiyor. Hemen her iki fonksiyonu da uygun şekilde çağırayım.",
+      "content": "Hâlâ hata alıyorum. Bu sefer \"XYZ\" ve \"A\" değerlerini olduğu gibi kullanarak gelir tahmini fonksiyonunu doğrudan çağırmayı deneyelim. Bu fonksiyon zaten fiyatı da hesaba katıyordur.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -359,31 +288,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_1a2b091737234c95968b2a8e",
-          "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
-            "name": "corporate_finance_product_price"
-          },
-          "type": "function",
-          "index": 0
-        }
-      ]
-    },
-    {
-      "role": "tool",
-      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_1a2b091737234c95968b2a8e"
-    },
-    {
-      "content": "Hata devam ediyor. Belki de şirket veya ürün adı için farklı bir format gerekiyordur. Ancak parametreleri tam olarak şema tanımına uygun gönderiyorum. Bir kez daha, bu sefer revenue forecast'i doğrudan çağırmayı deneyeyim:",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": [
-        {
-          "id": "call_bc89aa6bd3ad4d5587afd567",
+          "id": "call_3fe6e74fdb544dd8b202225e",
           "function": {
             "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
             "name": "corporate_finance_revenue_forecast"

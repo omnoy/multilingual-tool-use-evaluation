@@ -13,10 +13,10 @@
   "num_clarifications": 1,
   "num_failed_calls": 5,
   "final_error_type": "no_matching_call",
-  "total_input_tokens": 5046,
-  "total_output_tokens": 627,
-  "total_latency_s": 8.829705476760864,
-  "estimated_cost_usd": 0.010962,
+  "total_input_tokens": 5215,
+  "total_output_tokens": 712,
+  "total_latency_s": 9.346458196640015,
+  "estimated_cost_usd": 0.01155186,
   "error": null,
   "query": [
     [
@@ -53,7 +53,7 @@
             "recipe_type": "布朗尼",
             "time": 30
           },
-          "id": "call_cce9c58c9f5548e8b66e42be"
+          "id": "call_057717867c9448d785679745"
         }
       ],
       "decoded": [
@@ -73,7 +73,7 @@
       "feedback_sent": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
       "input_tokens": 502,
       "output_tokens": 85,
-      "latency_s": 1.3570983409881592,
+      "latency_s": 2.3534748554229736,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -82,7 +82,7 @@
     {
       "attempt": 2,
       "text": [
-        "看起来参数有些问题。让我检查一下函数定义，`time` 参数需要是整数类型，并且是必填项。让我修正后重新调用："
+        "抱歉，让我重新调整参数后再试一次。注意到 `time` 参数需要是整数类型，但可能之前的传参方式有问题。让我严格按照函数定义再试一次："
       ],
       "tool_calls": [
         {
@@ -92,7 +92,7 @@
             "recipe_type": "布朗尼",
             "time": 30
           },
-          "id": "call_a731f1cac45f4f29b285f630"
+          "id": "call_7ddccb40e5d244da8433656c"
         }
       ],
       "decoded": [
@@ -111,8 +111,8 @@
       ],
       "feedback_sent": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
       "input_tokens": 620,
-      "output_tokens": 117,
-      "latency_s": 1.7151315212249756,
+      "output_tokens": 121,
+      "latency_s": 1.1642580032348633,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -121,7 +121,7 @@
     {
       "attempt": 3,
       "text": [
-        "我注意到 `time` 参数的类型应该保持为整数而非字符串。让我以正确的 JSON 格式重新发送："
+        "抱歉，调用时遇到了参数错误。让我检查一下函数定义，`time` 参数应该是整数类型且是必填项。但可能 `time` 的值需要小于30（即\"少于30分钟\"应该传 29 或更小的值）。让我再试一次："
       ],
       "tool_calls": [
         {
@@ -129,9 +129,9 @@
           "arguments": {
             "dietary_restrictions": "纯素",
             "recipe_type": "布朗尼",
-            "time": 30
+            "time": 29
           },
-          "id": "call_f23d09b1549546278482187e"
+          "id": "call_9165fa227638496f8c4c78b6"
         }
       ],
       "decoded": [
@@ -139,7 +139,7 @@
           "find_recipe": {
             "dietary_restrictions": "纯素",
             "recipe_type": "布朗尼",
-            "time": 30
+            "time": 29
           }
         }
       ],
@@ -149,9 +149,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
-      "input_tokens": 770,
-      "output_tokens": 108,
-      "latency_s": 1.51011061668396,
+      "input_tokens": 774,
+      "output_tokens": 144,
+      "latency_s": 1.3748066425323486,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -160,25 +160,44 @@
     {
       "attempt": 4,
       "text": [
-        "让我尝试将时间参数改为小于30的值（29分钟），因为要求是\"少于30分钟\"："
+        "很抱歉，目前函数 `find_recipe` 一直返回参数错误。可能的原因包括：\n\n1. **`dietary_restrictions`** 的值\"纯素\"可能不在该参数支持的选项范围内（可能支持的值为\"素食\"、\"无麸质\"、\"无坚果\"等）。\n2. **`recipe_type`** 的值\"布朗尼\"可能不在支持的食谱类型列表中。\n3. **`time`** 参数的值可能需要符合特定的范围或格式。\n\n建议您可以确认一下该工具支持的饮食限制和食谱类型具体有哪些选项，我可以帮您用正确的参数重新查询。"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 951,
+      "output_tokens": 128,
+      "latency_s": 1.3492660522460938,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "您说得对，我需要再次尝试调用函数。让我调整参数——可能\"纯素\"对应的值是\"vegan\"或其他格式，或者 `recipe_type` 需要不同的表达方式。让我尝试用不同的参数组合："
       ],
       "tool_calls": [
         {
           "name": "find_recipe",
           "arguments": {
-            "dietary_restrictions": "纯素",
-            "recipe_type": "布朗尼",
-            "time": 29
+            "dietary_restrictions": "素食",
+            "recipe_type": "甜点",
+            "time": 25
           },
-          "id": "call_5a6ad0482d0641a3b5623b8a"
+          "id": "call_d9a3556e7fbd4121bd5e1936"
         }
       ],
       "decoded": [
         {
           "find_recipe": {
-            "dietary_restrictions": "纯素",
-            "recipe_type": "布朗尼",
-            "time": 29
+            "dietary_restrictions": "素食",
+            "recipe_type": "甜点",
+            "time": 25
           }
         }
       ],
@@ -188,55 +207,36 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
-      "input_tokens": 911,
-      "output_tokens": 106,
-      "latency_s": 1.1505458354949951,
+      "input_tokens": 1103,
+      "output_tokens": 129,
+      "latency_s": 1.9140312671661377,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
       "language_mismatches": null
     },
     {
-      "attempt": 5,
-      "text": [
-        "抱歉，目前该函数似乎遇到了技术问题，暂时无法返回结果。让我总结一下您的需求：\n\n- **饮食限制**：纯素（Vegan）\n- **食谱类型**：布朗尼\n- **时间限制**：少于30分钟\n\n建议您可以：\n1. 稍后重试，看看服务是否恢复。\n2. 在常见的素食食谱网站上搜索\"快手纯素布朗尼\"，通常使用可可粉、面粉、植物奶、椰子油等简单食材，准备时间往往在15-25分钟左右。\n\n需要我帮您做其他尝试吗？"
-      ],
-      "tool_calls": [],
-      "decoded": null,
-      "valid": false,
-      "error_type": "no_function_call",
-      "checker_error": null,
-      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
-      "input_tokens": 1050,
-      "output_tokens": 119,
-      "latency_s": 1.6113650798797607,
-      "num_calls": 0,
-      "is_tool_call": false,
-      "relaxed": false,
-      "language_mismatches": null
-    },
-    {
       "attempt": 6,
       "text": [
-        "抱歉，让我再尝试一次调用："
+        "仍然出现参数错误。让我尝试最简化的参数，看看是否是某些必填参数的值不被接受："
       ],
       "tool_calls": [
         {
           "name": "find_recipe",
           "arguments": {
-            "dietary_restrictions": "纯素",
+            "dietary_restrictions": "无",
             "recipe_type": "布朗尼",
-            "time": 25
+            "time": 20
           },
-          "id": "call_3bdabb29096440fcbff15934"
+          "id": "call_f1b7102c56854fac93e91adb"
         }
       ],
       "decoded": [
         {
           "find_recipe": {
-            "dietary_restrictions": "纯素",
+            "dietary_restrictions": "无",
             "recipe_type": "布朗尼",
-            "time": 25
+            "time": 20
           }
         }
       ],
@@ -246,9 +246,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": null,
-      "input_tokens": 1193,
-      "output_tokens": 92,
-      "latency_s": 1.4854540824890137,
+      "input_tokens": 1265,
+      "output_tokens": 105,
+      "latency_s": 1.1906213760375977,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -273,7 +273,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_cce9c58c9f5548e8b66e42be",
+          "id": "call_057717867c9448d785679745",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"纯素\", \"recipe_type\": \"布朗尼\", \"time\": 30}",
             "name": "find_recipe"
@@ -286,10 +286,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
-      "tool_call_id": "call_cce9c58c9f5548e8b66e42be"
+      "tool_call_id": "call_057717867c9448d785679745"
     },
     {
-      "content": "看起来参数有些问题。让我检查一下函数定义，`time` 参数需要是整数类型，并且是必填项。让我修正后重新调用：",
+      "content": "抱歉，让我重新调整参数后再试一次。注意到 `time` 参数需要是整数类型，但可能之前的传参方式有问题。让我严格按照函数定义再试一次：",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -297,7 +297,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_a731f1cac45f4f29b285f630",
+          "id": "call_7ddccb40e5d244da8433656c",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"纯素\", \"recipe_type\": \"布朗尼\", \"time\": 30}",
             "name": "find_recipe"
@@ -310,10 +310,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
-      "tool_call_id": "call_a731f1cac45f4f29b285f630"
+      "tool_call_id": "call_7ddccb40e5d244da8433656c"
     },
     {
-      "content": "我注意到 `time` 参数的类型应该保持为整数而非字符串。让我以正确的 JSON 格式重新发送：",
+      "content": "抱歉，调用时遇到了参数错误。让我检查一下函数定义，`time` 参数应该是整数类型且是必填项。但可能 `time` 的值需要小于30（即\"少于30分钟\"应该传 29 或更小的值）。让我再试一次：",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -321,31 +321,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_f23d09b1549546278482187e",
-          "function": {
-            "arguments": "{\"dietary_restrictions\": \"纯素\", \"recipe_type\": \"布朗尼\", \"time\": 30}",
-            "name": "find_recipe"
-          },
-          "type": "function",
-          "index": 0
-        }
-      ]
-    },
-    {
-      "role": "tool",
-      "content": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
-      "tool_call_id": "call_f23d09b1549546278482187e"
-    },
-    {
-      "content": "让我尝试将时间参数改为小于30的值（29分钟），因为要求是\"少于30分钟\"：",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": [
-        {
-          "id": "call_5a6ad0482d0641a3b5623b8a",
+          "id": "call_9165fa227638496f8c4c78b6",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"纯素\", \"recipe_type\": \"布朗尼\", \"time\": 29}",
             "name": "find_recipe"
@@ -358,10 +334,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
-      "tool_call_id": "call_5a6ad0482d0641a3b5623b8a"
+      "tool_call_id": "call_9165fa227638496f8c4c78b6"
     },
     {
-      "content": "抱歉，目前该函数似乎遇到了技术问题，暂时无法返回结果。让我总结一下您的需求：\n\n- **饮食限制**：纯素（Vegan）\n- **食谱类型**：布朗尼\n- **时间限制**：少于30分钟\n\n建议您可以：\n1. 稍后重试，看看服务是否恢复。\n2. 在常见的素食食谱网站上搜索\"快手纯素布朗尼\"，通常使用可可粉、面粉、植物奶、椰子油等简单食材，准备时间往往在15-25分钟左右。\n\n需要我帮您做其他尝试吗？",
+      "content": "很抱歉，目前函数 `find_recipe` 一直返回参数错误。可能的原因包括：\n\n1. **`dietary_restrictions`** 的值\"纯素\"可能不在该参数支持的选项范围内（可能支持的值为\"素食\"、\"无麸质\"、\"无坚果\"等）。\n2. **`recipe_type`** 的值\"布朗尼\"可能不在支持的食谱类型列表中。\n3. **`time`** 参数的值可能需要符合特定的范围或格式。\n\n建议您可以确认一下该工具支持的饮食限制和食谱类型具体有哪些选项，我可以帮您用正确的参数重新查询。",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -374,7 +350,7 @@
       "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
     },
     {
-      "content": "抱歉，让我再尝试一次调用：",
+      "content": "您说得对，我需要再次尝试调用函数。让我调整参数——可能\"纯素\"对应的值是\"vegan\"或其他格式，或者 `recipe_type` 需要不同的表达方式。让我尝试用不同的参数组合：",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -382,9 +358,33 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_3bdabb29096440fcbff15934",
+          "id": "call_d9a3556e7fbd4121bd5e1936",
           "function": {
-            "arguments": "{\"dietary_restrictions\": \"纯素\", \"recipe_type\": \"布朗尼\", \"time\": 25}",
+            "arguments": "{\"dietary_restrictions\": \"素食\", \"recipe_type\": \"甜点\", \"time\": 25}",
+            "name": "find_recipe"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: 函数 'find_recipe' 的参数无效。请检查函数定义后重试。",
+      "tool_call_id": "call_d9a3556e7fbd4121bd5e1936"
+    },
+    {
+      "content": "仍然出现参数错误。让我尝试最简化的参数，看看是否是某些必填参数的值不被接受：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f1b7102c56854fac93e91adb",
+          "function": {
+            "arguments": "{\"dietary_restrictions\": \"无\", \"recipe_type\": \"布朗尼\", \"time\": 20}",
             "name": "find_recipe"
           },
           "type": "function",

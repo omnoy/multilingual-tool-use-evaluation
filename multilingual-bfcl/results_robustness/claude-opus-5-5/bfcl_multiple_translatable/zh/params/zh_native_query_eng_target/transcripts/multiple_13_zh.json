@@ -6,23 +6,23 @@
   "benchmark": "zh_native_query_eng_target",
   "model": "claude-opus-5-5",
   "success": true,
-  "first_attempt_success": true,
+  "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 1,
-  "num_api_calls": 1,
+  "num_attempts": 2,
+  "num_api_calls": 2,
   "num_clarifications": 0,
-  "num_failed_calls": 0,
+  "num_failed_calls": 1,
   "final_error_type": null,
-  "total_input_tokens": 714,
-  "total_output_tokens": 113,
-  "total_latency_s": 1.2453453540802002,
-  "estimated_cost_usd": 0.005116,
+  "total_input_tokens": 1600,
+  "total_output_tokens": 276,
+  "total_latency_s": 3.2268364429473877,
+  "estimated_cost_usd": 0.01192,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "如果我们将产品 A 的销售量增加 10%，同时保持价格不变，XYZ 公司将产生多少营收？"
+        "content": "如果我们将艾克米铁砧的销量提高10%，同时保持价格不变，艾克米公司将获得多少收入？"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Acme Corporation",
+          "Acme"
         ],
         "product": [
-          "A",
-          "Product A"
+          "Anvil",
+          "Acme Anvil",
+          "Anvils",
+          "Acme Anvils"
         ],
         "sales_units_increase_percentage": [
           10
@@ -50,18 +53,55 @@
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "艾克米公司",
+            "product": "艾克米铁砧",
             "sales_units_increase_percentage": 10
           },
-          "id": "toolu_018BAkhmDMDmaTR6KWXu9Dq2"
+          "id": "toolu_01U3SrdE9BZDv4wBsHDcY7YP"
         }
       ],
       "decoded": [
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "艾克米公司",
+            "product": "艾克米铁砧",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "input_tokens": 714,
+      "output_tokens": 122,
+      "latency_s": 1.6554832458496094,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Acme",
+            "product": "Anvil",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "toolu_01FqXfpPYGA4ok7JZw2DpPat"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Acme",
+            "product": "Anvil",
             "sales_units_increase_percentage": 10
           }
         }
@@ -70,12 +110,13 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 714,
-      "output_tokens": 113,
-      "latency_s": 1.2453453540802002,
+      "input_tokens": 886,
+      "output_tokens": 154,
+      "latency_s": 1.5713531970977783,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -84,7 +125,7 @@
       "content": [
         {
           "type": "text",
-          "text": "如果我们将产品 A 的销售量增加 10%，同时保持价格不变，XYZ 公司将产生多少营收？"
+          "text": "如果我们将艾克米铁砧的销量提高10%，同时保持价格不变，艾克米公司将获得多少收入？"
         }
       ]
     },
@@ -92,18 +133,50 @@
       "role": "assistant",
       "content": [
         {
-          "id": "toolu_018BAkhmDMDmaTR6KWXu9Dq2",
+          "id": "toolu_01U3SrdE9BZDv4wBsHDcY7YP",
           "caller": {
             "type": "direct"
           },
           "input": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "艾克米公司",
+            "product": "艾克米铁砧",
             "sales_units_increase_percentage": 10
           },
           "name": "corporate_finance_revenue_forecast",
-          "type": "tool_use",
-          "toolset_name": null
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+          "tool_use_id": "toolu_01U3SrdE9BZDv4wBsHDcY7YP"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSuwUKEAgkGAI4AUIIdGhpbmtpbmcSDPYAsoryTRG8osCtTRoMU3cztBQ/KczkWjaJIjASg0NVQhNbI33LSSvEXWoJJEhvpLyv59BwQ+bvc+NU4nTExzjj66CW4D8UHeQ7DB0q2ASMJGDvURhdki4Z26Dyuwd/DqQVn/V4ipXn4F9oa5KLUke3zeYdqqaCJY3wnKb4HHSitnqmyJUqG5cVYcpVbQpDxJSINmW3Tdq6cLcaD+bzW6lR6BAbAt8KR81KGn4Uw5tE90h/v/a3qZFKaLY3lJa4O9d0aIY+P4pjOr8yzcexCBhFIUXSJ5QofRAc2+nMGnz34faBsmZPh2c/6XD9WWqpNhdD/uKJ5GGuq72kSZRr6QKeDKC84hTas92f/V/2iu9HLZjE6O5k8sRqdzFqI/57HvJMxqBnCry/O3nj8Q8OsManLixcaF89My8a1+5xknhEfAjKTB6/kryBp5YIelcilMsrFCBVoKdirWxryhSVd88xkYPjV4hCSG2LOBzoJeX+X9qP8iDkHYs68B+gZ2bkqaOVRX1L6XUOLfzpxeza8KSGG/ydEh1AIOj6Eg2SbSAOcwA4tMybtN0pcYQ0Y7f0H+txwGTgYdQFOi3v1DeVbaJeUEFZEubB0PvqwBZU3IY/H759LqZPrvQqAjOop16OZseHPhV+2u7S3RB/qeD3hGoXie/HCs+0Rdh2jp3St/tZRs+rNbnPCOb3E3zHnXY6A2YiY9CORlxbxpPJ+mRRv0oXEPtDan1zNoNG9QMTFrAyVLrzL0oxbkrisyY+gNKDr9eVFaDH/0xewEawYfDKclSfDEq1hdIMoxkhbo2JlpkcrO0VyXbLfN8uRnUA/ZyVuHzFl6apjn2lszkt+8lBWtpW4UytdCQ16WRjOM/6X066i1N2s2sKiCIOmYB3qciIhSeRS1EZ5T8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FqXfpPYGA4ok7JZw2DpPat",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "company": "Acme",
+            "product": "Anvil",
+            "sales_units_increase_percentage": 10
+          },
+          "name": "corporate_finance_revenue_forecast",
+          "type": "tool_use"
         }
       ]
     }

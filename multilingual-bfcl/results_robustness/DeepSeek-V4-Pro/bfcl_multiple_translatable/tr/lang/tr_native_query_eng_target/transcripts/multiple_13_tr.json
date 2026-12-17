@@ -5,24 +5,24 @@
   "localization_level": "native_query_eng_target",
   "benchmark": "tr_native_query_eng_target",
   "model": "DeepSeek-V4-Pro",
-  "success": true,
+  "success": false,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 3,
-  "num_api_calls": 3,
-  "num_clarifications": 0,
-  "num_failed_calls": 2,
-  "final_error_type": null,
-  "total_input_tokens": 2032,
-  "total_output_tokens": 395,
-  "total_latency_s": 4.239572763442993,
-  "estimated_cost_usd": 0.0049102799999999995,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 5775,
+  "total_output_tokens": 865,
+  "total_latency_s": 13.893321990966797,
+  "estimated_cost_usd": 0.0130587,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+        "content": "Fiyatı aynı tutarak Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Acme Corporation",
+          "Acme"
         ],
         "product": [
-          "A",
-          "Product A"
+          "Anvil",
+          "Acme Anvil",
+          "Anvils",
+          "Acme Anvils"
         ],
         "sales_units_increase_percentage": [
           10
@@ -46,23 +49,23 @@
     {
       "attempt": 1,
       "text": [
-        "Bu soruyu yanıtlamak için iki adımda ilerleyelim. Önce A ürününün güncel satış fiyatını, ardından satış adedini %10 artırarak gelir tahminini alalım."
+        "Önce Ekmi Şirketi'nin \"Ekmi Örsleri\" ürününün güncel fiyatını öğrenelim, ardından satış adedini %10 artırarak gelir tahmini yapalım."
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "Ekmi",
+            "product": "Ekmi Örsleri"
           },
-          "id": "call_89f73bb73bf44a619dbebc4d"
+          "id": "call_457d62faa2d04a98b25f6a73"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "Ekmi",
+            "product": "Ekmi Örsleri"
           }
         }
       ],
@@ -72,9 +75,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 529,
-      "output_tokens": 127,
-      "latency_s": 1.7240705490112305,
+      "input_tokens": 531,
+      "output_tokens": 126,
+      "latency_s": 2.2647759914398193,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -85,23 +88,23 @@
     {
       "attempt": 2,
       "text": [
-        "Sanırım parametrelerde bir sorun oluştu. Tekrar deneyelim."
+        "Bir sorun oluştu. Parametreleri tekrar gözden geçirip doğru şirket ve ürün adlarıyla tekrar deneyelim. \"Ekmi Şirketi\" ve \"Ekmi Örsleri\" için parametreleri kontrol edelim."
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri"
           },
-          "id": "call_2c30df2e8dc74ffc8e2a8157"
+          "id": "call_da71a1cf7aac4775a3f5b1a0"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri"
           }
         }
       ],
@@ -111,9 +114,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 691,
-      "output_tokens": 85,
-      "latency_s": 1.02231764793396,
+      "input_tokens": 692,
+      "output_tokens": 135,
+      "latency_s": 5.158960342407227,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -124,39 +127,138 @@
     {
       "attempt": 3,
       "text": [
-        "400 hatası alıyorum. Görünüşe göre \"XYZ\" şirketi veya \"A\" ürünü sistemde tanımlı değil. Bu tahmin hesaplamasını doğrudan revenue forecast aracı ile deneyelim, çünkü bu araç aynı zamanda fiyatı da dikkate alarak geliri hesaplayacaktır."
+        "Şirket ve ürün isimlerini farklı varyasyonlarla deneyelim. Kullanıcı \"Ekmi Şirketi\" ve \"Ekmi Örsleri\" dediğine göre, belki şirket adı \"Ekmi Şirketi\" değil de sadece \"Ekmi\"dir ve ürün adı \"Örs\" ile ilgili olabilir."
       ],
       "tool_calls": [
         {
-          "name": "corporate_finance_revenue_forecast",
+          "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
+            "company": "Ekmi",
+            "product": "Örs"
           },
-          "id": "call_7e22e36313e14eaaa8cadfe8"
+          "id": "call_6a66d28e1d9f4047919dcd5c"
         }
       ],
       "decoded": [
         {
-          "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
+          "corporate_finance_product_price": {
+            "company": "Ekmi",
+            "product": "Örs"
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
-      "feedback_sent": null,
-      "input_tokens": 812,
-      "output_tokens": 183,
-      "latency_s": 1.4931845664978027,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 863,
+      "output_tokens": 159,
+      "latency_s": 1.814995527267456,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "Son olarak şirket adı \"Ekmi\" ve ürün adı \"Ekmi Örsü\" olarak deneyelim:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Ekmi",
+            "product": "Ekmi Örsü"
+          },
+          "id": "call_b16c91dceff14e9aa87dd069"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Ekmi",
+            "product": "Ekmi Örsü"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 1058,
+      "output_tokens": 100,
+      "latency_s": 1.0488817691802979,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "Maalesef, verdiğim parametrelerle ilgili sürekli hata alıyorum. Bu, \"Ekmi Şirketi\" veya \"Ekmi Örsleri\" adında sistemde tanımlı bir şirket veya ürün olmadığı anlamına gelebilir. \n\nSize yardımcı olabilmem için şunları netleştirebilir misiniz:\n\n- **Şirket adı** sistemde tam olarak nasıl kayıtlı? (örn. \"Ekmi\", \"Ekmi A.Ş.\", \"Ekmi Şirketi\")\n- **Ürün adı** sistemde tam olarak nasıl kayıtlı? (örn. \"Örs\", \"Ekmi Örsü\", \"Ekmi Örsleri\")\n\nBu bilgilerle doğru parametreleri girip fiyatı alabilir ve %10 satış artışıyla gelir tahminini yapabilirim."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1194,
+      "output_tokens": 219,
+      "latency_s": 1.6807653903961182,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
       "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "Haklısınız, özür dilerim. Fonksiyon çağrısı yapmaya devam edeyim. Şirket ve ürün adlarının farklı kombinasyonlarını deneyelim."
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsü"
+          },
+          "id": "call_1bd44ed0a6cd499991b63397"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsü"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1437,
+      "output_tokens": 126,
+      "latency_s": 1.924942970275879,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
     }
   ],
   "final_messages": [
@@ -166,10 +268,10 @@
     },
     {
       "role": "user",
-      "content": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+      "content": "Fiyatı aynı tutarak Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
     },
     {
-      "content": "Bu soruyu yanıtlamak için iki adımda ilerleyelim. Önce A ürününün güncel satış fiyatını, ardından satış adedini %10 artırarak gelir tahminini alalım.",
+      "content": "Önce Ekmi Şirketi'nin \"Ekmi Örsleri\" ürününün güncel fiyatını öğrenelim, ardından satış adedini %10 artırarak gelir tahmini yapalım.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -177,9 +279,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_89f73bb73bf44a619dbebc4d",
+          "id": "call_457d62faa2d04a98b25f6a73",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "arguments": "{\"company\": \"Ekmi\", \"product\": \"Ekmi Örsleri\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
@@ -190,10 +292,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_89f73bb73bf44a619dbebc4d"
+      "tool_call_id": "call_457d62faa2d04a98b25f6a73"
     },
     {
-      "content": "Sanırım parametrelerde bir sorun oluştu. Tekrar deneyelim.",
+      "content": "Bir sorun oluştu. Parametreleri tekrar gözden geçirip doğru şirket ve ürün adlarıyla tekrar deneyelim. \"Ekmi Şirketi\" ve \"Ekmi Örsleri\" için parametreleri kontrol edelim.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -201,9 +303,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_2c30df2e8dc74ffc8e2a8157",
+          "id": "call_da71a1cf7aac4775a3f5b1a0",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "arguments": "{\"company\": \"Ekmi Şirketi\", \"product\": \"Ekmi Örsleri\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
@@ -214,10 +316,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_2c30df2e8dc74ffc8e2a8157"
+      "tool_call_id": "call_da71a1cf7aac4775a3f5b1a0"
     },
     {
-      "content": "400 hatası alıyorum. Görünüşe göre \"XYZ\" şirketi veya \"A\" ürünü sistemde tanımlı değil. Bu tahmin hesaplamasını doğrudan revenue forecast aracı ile deneyelim, çünkü bu araç aynı zamanda fiyatı da dikkate alarak geliri hesaplayacaktır.",
+      "content": "Şirket ve ürün isimlerini farklı varyasyonlarla deneyelim. Kullanıcı \"Ekmi Şirketi\" ve \"Ekmi Örsleri\" dediğine göre, belki şirket adı \"Ekmi Şirketi\" değil de sadece \"Ekmi\"dir ve ürün adı \"Örs\" ile ilgili olabilir.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -225,10 +327,71 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_7e22e36313e14eaaa8cadfe8",
+          "id": "call_6a66d28e1d9f4047919dcd5c",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
-            "name": "corporate_finance_revenue_forecast"
+            "arguments": "{\"company\": \"Ekmi\", \"product\": \"Örs\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_6a66d28e1d9f4047919dcd5c"
+    },
+    {
+      "content": "Son olarak şirket adı \"Ekmi\" ve ürün adı \"Ekmi Örsü\" olarak deneyelim:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_b16c91dceff14e9aa87dd069",
+          "function": {
+            "arguments": "{\"company\": \"Ekmi\", \"product\": \"Ekmi Örsü\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_b16c91dceff14e9aa87dd069"
+    },
+    {
+      "content": "Maalesef, verdiğim parametrelerle ilgili sürekli hata alıyorum. Bu, \"Ekmi Şirketi\" veya \"Ekmi Örsleri\" adında sistemde tanımlı bir şirket veya ürün olmadığı anlamına gelebilir. \n\nSize yardımcı olabilmem için şunları netleştirebilir misiniz:\n\n- **Şirket adı** sistemde tam olarak nasıl kayıtlı? (örn. \"Ekmi\", \"Ekmi A.Ş.\", \"Ekmi Şirketi\")\n- **Ürün adı** sistemde tam olarak nasıl kayıtlı? (örn. \"Örs\", \"Ekmi Örsü\", \"Ekmi Örsleri\")\n\nBu bilgilerle doğru parametreleri girip fiyatı alabilir ve %10 satış artışıyla gelir tahminini yapabilirim.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "Haklısınız, özür dilerim. Fonksiyon çağrısı yapmaya devam edeyim. Şirket ve ürün adlarının farklı kombinasyonlarını deneyelim.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_1bd44ed0a6cd499991b63397",
+          "function": {
+            "arguments": "{\"company\": \"Ekmi Şirketi\", \"product\": \"Ekmi Örsü\"}",
+            "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0

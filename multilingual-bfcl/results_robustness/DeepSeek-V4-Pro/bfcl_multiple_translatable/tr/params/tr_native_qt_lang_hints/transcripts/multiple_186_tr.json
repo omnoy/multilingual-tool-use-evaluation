@@ -5,18 +5,18 @@
   "localization_level": "native_qt_lang_hints",
   "benchmark": "tr_native_qt_lang_hints",
   "model": "DeepSeek-V4-Pro",
-  "success": true,
+  "success": false,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 4,
-  "num_api_calls": 4,
+  "num_attempts": 5,
+  "num_api_calls": 5,
   "num_clarifications": 0,
-  "num_failed_calls": 3,
-  "final_error_type": null,
-  "total_input_tokens": 3010,
-  "total_output_tokens": 615,
-  "total_latency_s": 7.073840379714966,
-  "estimated_cost_usd": 0.0073776,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 4400,
+  "total_output_tokens": 818,
+  "total_latency_s": 15.504266023635864,
+  "estimated_cost_usd": 0.01050264,
   "error": null,
   "query": [
     [
@@ -54,7 +54,7 @@
             "recipe_type": "browni",
             "time": 30
           },
-          "id": "call_cbe37d1024944968926f7626"
+          "id": "call_dd06ae45fc1849fa89d75cc8"
         }
       ],
       "decoded": [
@@ -72,17 +72,18 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "input_tokens": 534,
+      "input_tokens": 524,
       "output_tokens": 86,
-      "latency_s": 1.4500603675842285,
+      "latency_s": 2.229449987411499,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     },
     {
       "attempt": 2,
       "text": [
-        "Sanırım bir sorun oluştu. Parametreleri gözden geçirip tekrar deneyeyim."
+        "Hatayı incelediğimde, parametrelerde bir sorun olabilir. \"time\" parametresinin integer olması gerekiyor, bu doğru gönderilmiş. Ancak \"recipe_type\" değerinde Türkçe karakter (i) kullanılmamış olabilir. \"browni\" yerine doğru yazımı kontrol edip tekrar deneyelim."
       ],
       "tool_calls": [
         {
@@ -92,7 +93,7 @@
             "recipe_type": "browni",
             "time": 29
           },
-          "id": "call_8f52da9d81ca4210bf58a483"
+          "id": "call_aa0a8dd57ecc4475864dc25c"
         }
       ],
       "decoded": [
@@ -110,35 +111,36 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "input_tokens": 652,
-      "output_tokens": 114,
-      "latency_s": 1.9193689823150635,
+      "input_tokens": 642,
+      "output_tokens": 180,
+      "latency_s": 4.16724967956543,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     },
     {
       "attempt": 3,
       "text": [
-        "Fonksiyon tanımını tekrar kontrol edeyim. `time` parametresi `integer` türünde ve zorunlu. \"30 dakikadan az\" dediğiniz için 30'dan küçük bir değer girmem gerekiyor. 29 ile denedim ama hata devam etti. Belki de \"browni\" yazımından kaynaklanıyordur, \"brownie\" olarak deneyeyim."
+        "Bir kez daha hata alıyorum. \"time\" parametresini JSON formatında göndermeyi deneyeyim, çünkü integer tipinde ve `string=\"false\"` olarak ayarlanması gerektiği belirtilmiş. Belki de sorun diğer parametrelerin string formatıyla ilgili olabilir. Tüm parametreleri doğru şekilde tekrar deneyeyim:"
       ],
       "tool_calls": [
         {
           "name": "find_recipe",
           "arguments": {
             "dietary_restrictions": "vegan",
-            "recipe_type": "brownie",
-            "time": 25
+            "recipe_type": "browni",
+            "time": 29
           },
-          "id": "call_fe4bdebf6b0c44ca85dd8e42"
+          "id": "call_e517e4da22c94c8f8a364432"
         }
       ],
       "decoded": [
         {
           "find_recipe": {
             "dietary_restrictions": "vegan",
-            "recipe_type": "brownie",
-            "time": 25
+            "recipe_type": "browni",
+            "time": 29
           }
         }
       ],
@@ -148,48 +150,91 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "input_tokens": 798,
-      "output_tokens": 196,
-      "latency_s": 1.8461201190948486,
+      "input_tokens": 854,
+      "output_tokens": 187,
+      "latency_s": 3.6717236042022705,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     },
     {
       "attempt": 4,
       "text": [
-        "Hmm, hala hata alıyorum. Acaba `time` parametresini string olarak göndermeyi deneyeyim mi? Hayır, integer olması gerekiyor. \n\nBir kez daha parametreleri kontrol edeyim: tüm parametreler (`dietary_restrictions`, `recipe_type`, `time`) zorunlu. Değerler de doğru görünüyor. Belki de Türkçe karakterlerle ilgili bir sorun olabilir. \"vegan\" yerine farklı bir yazım deneyeyim."
+        "Sürekli 400 hatası alıyorum. Fonksiyon tanımını tekrar inceleyeyim. `time` parametresi `integer` tipinde ve `required` olarak işaretlenmiş. \"browni\" kelimesindeki \"i\" harfinin Türkçe karakter olmaması gerekebilir. Belki de \"brownie\" olarak denenmeli. Ayrıca \"vegan\" yerine farklı bir yazım da deneyeyim:"
       ],
       "tool_calls": [
         {
           "name": "find_recipe",
           "arguments": {
             "dietary_restrictions": "vegan",
-            "recipe_type": "tatlı",
-            "time": 30
+            "recipe_type": "brownie",
+            "time": 29
           },
-          "id": "call_d994360d2733498d94a00fd7"
+          "id": "call_0cb2ac65bc8e4df1a86ef683"
         }
       ],
       "decoded": [
         {
           "find_recipe": {
             "dietary_restrictions": "vegan",
-            "recipe_type": "tatlı",
-            "time": 30
+            "recipe_type": "brownie",
+            "time": 29
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
-      "feedback_sent": null,
-      "input_tokens": 1026,
-      "output_tokens": 219,
-      "latency_s": 1.8582909107208252,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "input_tokens": 1073,
+      "output_tokens": 202,
+      "latency_s": 3.0467748641967773,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "Hala hata alıyorum. Fonksiyon tanımına göre `time` parametresi `integer` tipinde. Belki de sorun JSON formatındaki sayı gönderiminde. Farklı bir kombinasyon deneyeyim - \"time\" değerini string olarak göndermeyi deneyeyim:"
+      ],
+      "tool_calls": [
+        {
+          "name": "find_recipe",
+          "arguments": {
+            "dietary_restrictions": "vegan",
+            "recipe_type": "browni",
+            "time": "29"
+          },
+          "id": "call_3f6dd73fa367482c8e04e610"
+        }
+      ],
+      "decoded": [
+        {
+          "find_recipe": {
+            "dietary_restrictions": "vegan",
+            "recipe_type": "browni",
+            "time": "29"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1307,
+      "output_tokens": 163,
+      "latency_s": 2.3890678882598877,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -210,7 +255,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_cbe37d1024944968926f7626",
+          "id": "call_dd06ae45fc1849fa89d75cc8",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"browni\", \"time\": 30}",
             "name": "find_recipe"
@@ -223,10 +268,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "tool_call_id": "call_cbe37d1024944968926f7626"
+      "tool_call_id": "call_dd06ae45fc1849fa89d75cc8"
     },
     {
-      "content": "Sanırım bir sorun oluştu. Parametreleri gözden geçirip tekrar deneyeyim.",
+      "content": "Hatayı incelediğimde, parametrelerde bir sorun olabilir. \"time\" parametresinin integer olması gerekiyor, bu doğru gönderilmiş. Ancak \"recipe_type\" değerinde Türkçe karakter (i) kullanılmamış olabilir. \"browni\" yerine doğru yazımı kontrol edip tekrar deneyelim.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -234,7 +279,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_8f52da9d81ca4210bf58a483",
+          "id": "call_aa0a8dd57ecc4475864dc25c",
           "function": {
             "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"browni\", \"time\": 29}",
             "name": "find_recipe"
@@ -247,10 +292,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "tool_call_id": "call_8f52da9d81ca4210bf58a483"
+      "tool_call_id": "call_aa0a8dd57ecc4475864dc25c"
     },
     {
-      "content": "Fonksiyon tanımını tekrar kontrol edeyim. `time` parametresi `integer` türünde ve zorunlu. \"30 dakikadan az\" dediğiniz için 30'dan küçük bir değer girmem gerekiyor. 29 ile denedim ama hata devam etti. Belki de \"browni\" yazımından kaynaklanıyordur, \"brownie\" olarak deneyeyim.",
+      "content": "Bir kez daha hata alıyorum. \"time\" parametresini JSON formatında göndermeyi deneyeyim, çünkü integer tipinde ve `string=\"false\"` olarak ayarlanması gerektiği belirtilmiş. Belki de sorun diğer parametrelerin string formatıyla ilgili olabilir. Tüm parametreleri doğru şekilde tekrar deneyeyim:",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -258,9 +303,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_fe4bdebf6b0c44ca85dd8e42",
+          "id": "call_e517e4da22c94c8f8a364432",
           "function": {
-            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownie\", \"time\": 25}",
+            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"browni\", \"time\": 29}",
             "name": "find_recipe"
           },
           "type": "function",
@@ -271,10 +316,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
-      "tool_call_id": "call_fe4bdebf6b0c44ca85dd8e42"
+      "tool_call_id": "call_e517e4da22c94c8f8a364432"
     },
     {
-      "content": "Hmm, hala hata alıyorum. Acaba `time` parametresini string olarak göndermeyi deneyeyim mi? Hayır, integer olması gerekiyor. \n\nBir kez daha parametreleri kontrol edeyim: tüm parametreler (`dietary_restrictions`, `recipe_type`, `time`) zorunlu. Değerler de doğru görünüyor. Belki de Türkçe karakterlerle ilgili bir sorun olabilir. \"vegan\" yerine farklı bir yazım deneyeyim.",
+      "content": "Sürekli 400 hatası alıyorum. Fonksiyon tanımını tekrar inceleyeyim. `time` parametresi `integer` tipinde ve `required` olarak işaretlenmiş. \"browni\" kelimesindeki \"i\" harfinin Türkçe karakter olmaması gerekebilir. Belki de \"brownie\" olarak denenmeli. Ayrıca \"vegan\" yerine farklı bir yazım da deneyeyim:",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -282,9 +327,33 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_d994360d2733498d94a00fd7",
+          "id": "call_0cb2ac65bc8e4df1a86ef683",
           "function": {
-            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"tatlı\", \"time\": 30}",
+            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownie\", \"time\": 29}",
+            "name": "find_recipe"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "tool_call_id": "call_0cb2ac65bc8e4df1a86ef683"
+    },
+    {
+      "content": "Hala hata alıyorum. Fonksiyon tanımına göre `time` parametresi `integer` tipinde. Belki de sorun JSON formatındaki sayı gönderiminde. Farklı bir kombinasyon deneyeyim - \"time\" değerini string olarak göndermeyi deneyeyim:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_3f6dd73fa367482c8e04e610",
+          "function": {
+            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"browni\", \"time\": \"29\"}",
             "name": "find_recipe"
           },
           "type": "function",

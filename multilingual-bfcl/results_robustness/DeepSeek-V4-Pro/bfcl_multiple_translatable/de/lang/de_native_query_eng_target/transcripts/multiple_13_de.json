@@ -5,24 +5,24 @@
   "localization_level": "native_query_eng_target",
   "benchmark": "de_native_query_eng_target",
   "model": "DeepSeek-V4-Pro",
-  "success": true,
+  "success": false,
   "first_attempt_success": false,
-  "success_with_extra_calls": true,
-  "num_attempts": 3,
-  "num_api_calls": 3,
-  "num_clarifications": 0,
-  "num_failed_calls": 2,
-  "final_error_type": null,
-  "total_input_tokens": 2409,
-  "total_output_tokens": 664,
-  "total_latency_s": 6.246638774871826,
-  "estimated_cost_usd": 0.00650238,
+  "success_with_extra_calls": false,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 7362,
+  "total_output_tokens": 1169,
+  "total_latency_s": 10.868148565292358,
+  "estimated_cost_usd": 0.016877999999999997,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "Wie viel Umsatz würde das Unternehmen XYZ erzielen, wenn wir die Absatzmenge von Produkt A um 10% erhöhen und dabei den Preis unverändert lassen?"
+        "content": "Wie viel Umsatz würde die Äkmi-Gesellschaft erzielen, wenn wir die verkaufte Stückzahl der Äkmi-Ambosse um 10% erhöhen und dabei den Preis unverändert lassen?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Acme Corporation",
+          "Acme"
         ],
         "product": [
-          "A",
-          "Product A"
+          "Anvil",
+          "Acme Anvil",
+          "Anvils",
+          "Acme Anvils"
         ],
         "sales_units_increase_percentage": [
           10
@@ -46,38 +49,38 @@
     {
       "attempt": 1,
       "text": [
-        "Um diese Frage zu beantworten, benötige ich zwei Dinge: den aktuellen Preis von Produkt A und die Umsatzprognose mit einer 10%igen Erhöhung der Absatzmenge. Ich hole beides parallel ab."
+        "Um diese Frage zu beantworten, brauche ich zwei Dinge: den aktuellen Preis der Äkmi-Ambosse und die Umsatzprognose mit einer 10%igen Erhöhung der verkauften Stückzahl. Ich hole beides parallel ab."
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "Produkt A"
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
           },
-          "id": "call_95cdd807829446309cecb954"
+          "id": "call_14f060ea8a1243b7a5f72fc2"
         },
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ",
-            "product": "Produkt A",
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse",
             "sales_units_increase_percentage": 10
           },
-          "id": "call_e181f724d8fa45b28d1d7c8c"
+          "id": "call_05203115f1134309a5921b5c"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "Produkt A"
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
           }
         },
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "Produkt A",
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse",
             "sales_units_increase_percentage": 10
           }
         }
@@ -88,9 +91,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again. | 400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
-      "input_tokens": 528,
-      "output_tokens": 197,
-      "latency_s": 1.5636074542999268,
+      "input_tokens": 537,
+      "output_tokens": 218,
+      "latency_s": 2.497011184692383,
       "num_calls": 2,
       "is_tool_call": true,
       "relaxed": false,
@@ -98,8 +101,19 @@
         [],
         [
           {
+            "param": "company",
+            "value": "Äkmi-Gesellschaft",
+            "method": "lingua",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
             "param": "product",
-            "value": "Produkt A",
+            "value": "Äkmi-Ambosse",
             "method": "counterpart_gt",
             "value_lang": [
               "de"
@@ -114,38 +128,196 @@
     {
       "attempt": 2,
       "text": [
-        "Es scheint, dass die Anfragen aufgrund von Sprach- oder Parameterproblemen fehlgeschlagen sind. Lassen Sie mich die Anfragen mit den korrekten, englischen Bezeichnungen erneut versuchen – möglicherweise erwartet das System die Unternehmens- und Produktnamen im Originalformat."
+        "Es scheint ein Problem mit den Parametern gegeben zu haben. Möglicherweise erwartet die API englische Bezeichnungen. Lassen Sie mich die Anfragen mit englischen Parametern wiederholen:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_6f43c1e5e31544059736c2da"
+        },
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
+          },
+          "id": "call_ec4d6a02bf984fc698ac95e4"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse",
+            "sales_units_increase_percentage": 10
+          }
+        },
+        {
+          "corporate_finance_product_price": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again. | 400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 828,
+      "output_tokens": 207,
+      "latency_s": 1.5046312808990479,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Äkmi-Gesellschaft",
+            "method": "lingua",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "product",
+            "value": "Äkmi-Ambosse",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "Die Fehler bleiben bestehen. Möglicherweise verlangt das System, dass die Firmen- und Produktnamen in einer bestimmten (englischen) Schreibweise übergeben werden. Ich versuche es mit folgenden Varianten:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Aekmi-Gesellschaft",
+            "product": "Aekmi-Ambosse",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_a7f3016aaa7f440a92054646"
+        },
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Aekmi-Gesellschaft",
+            "product": "Aekmi-Ambosse"
+          },
+          "id": "call_04d439f33a64471780a27428"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Aekmi-Gesellschaft",
+            "product": "Aekmi-Ambosse",
+            "sales_units_increase_percentage": 10
+          }
+        },
+        {
+          "corporate_finance_product_price": {
+            "company": "Aekmi-Gesellschaft",
+            "product": "Aekmi-Ambosse"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again. | 400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 1109,
+      "output_tokens": 210,
+      "latency_s": 1.8960704803466797,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Aekmi-Gesellschaft",
+            "method": "lingua",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "product",
+            "value": "Aekmi-Ambosse",
+            "method": "lingua",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "Die Fehlermeldung \"invalid language for parameters\" deutet darauf hin, dass die API möglicherweise englische Firmen- und Produktnamen erwartet. Ich versuche es mit direkten englischen Übersetzungen:"
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "Produkt A"
+            "company": "Aekmi Society",
+            "product": "Aekmi Anvils"
           },
-          "id": "call_30bf6b6dcc944cf79ebf3a5d"
+          "id": "call_94e3ce8371964be9a43a1bc8"
         },
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ",
-            "product": "Produkt A",
+            "company": "Aekmi Society",
+            "product": "Aekmi Anvils",
             "sales_units_increase_percentage": 10
           },
-          "id": "call_d2d65f57eeac49ba83f420fc"
+          "id": "call_a63a90a55a7b4977b4d5fa6e"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "Produkt A"
+            "company": "Aekmi Society",
+            "product": "Aekmi Anvils"
           }
         },
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "Produkt A",
+            "company": "Aekmi Society",
+            "product": "Aekmi Anvils",
             "sales_units_increase_percentage": 10
           }
         }
@@ -155,10 +327,85 @@
       "checker_error": [
         "No model call matched a ground-truth call."
       ],
-      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again. | 400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
-      "input_tokens": 798,
-      "output_tokens": 211,
-      "latency_s": 2.5919430255889893,
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again. | 400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "input_tokens": 1393,
+      "output_tokens": 205,
+      "latency_s": 1.566392421722412,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [],
+        []
+      ]
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "Es tut mir leid, aber ich erhalte weiterhin Fehler von der API. Die Meldungen deuten darauf hin, dass entweder:\n\n- Die Firmen- und Produktnamen in einer bestimmten (mir nicht bekannten) Schreibweise erwartet werden, oder\n- Die API die Parameter generell nicht akzeptiert.\n\nKönnten Sie bitte die exakte Schreibweise von **Firma** und **Produkt** bestätigen, wie sie im System hinterlegt sind? Mit den korrekten Bezeichnungen kann ich die Anfragen dann präzise ausführen."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1670,
+      "output_tokens": 131,
+      "latency_s": 1.8144545555114746,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "Sie haben Recht, ich muss die Funktionen aufrufen. Lassen Sie mich die ursprünglichen deutschen Bezeichnungen verwenden, wie vom Benutzer angegeben:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
+          },
+          "id": "call_562a46ccf0cb4168b7eab80f"
+        },
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call_c0e1a24ed36041b9b0e270d2"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse"
+          }
+        },
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Äkmi-Gesellschaft",
+            "product": "Äkmi-Ambosse",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1825,
+      "output_tokens": 198,
+      "latency_s": 1.5895886421203613,
       "num_calls": 2,
       "is_tool_call": true,
       "relaxed": false,
@@ -166,8 +413,19 @@
         [],
         [
           {
+            "param": "company",
+            "value": "Äkmi-Gesellschaft",
+            "method": "lingua",
+            "value_lang": [
+              "de"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
             "param": "product",
-            "value": "Produkt A",
+            "value": "Äkmi-Ambosse",
             "method": "counterpart_gt",
             "value_lang": [
               "de"
@@ -178,57 +436,6 @@
           }
         ]
       ]
-    },
-    {
-      "attempt": 3,
-      "text": [
-        "Die Fehler deuten darauf hin, dass die Parameterwerte möglicherweise nicht im erwarteten Format vorliegen. Der Fehler \"invalid language for parameters\" beim zweiten Aufruf legt nahe, dass die Unternehmens- und Produktnamen vielleicht auf Englisch erwartet werden. Lassen Sie mich die Anfragen mit englischen Bezeichnungen versuchen:\n\n- **Unternehmen XYZ** → könnte im System als etwas anderes hinterlegt sein.\n- **Produkt A** → könnte \"Product A\" sein."
-      ],
-      "tool_calls": [
-        {
-          "name": "corporate_finance_product_price",
-          "arguments": {
-            "company": "XYZ",
-            "product": "Product A"
-          },
-          "id": "call_12c4f4b903004adfab75dbe4"
-        },
-        {
-          "name": "corporate_finance_revenue_forecast",
-          "arguments": {
-            "company": "XYZ",
-            "product": "Product A",
-            "sales_units_increase_percentage": 10
-          },
-          "id": "call_bf04314faa8440f890b8bbd7"
-        }
-      ],
-      "decoded": [
-        {
-          "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "Product A"
-          }
-        },
-        {
-          "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "Product A",
-            "sales_units_increase_percentage": 10
-          }
-        }
-      ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
-      "feedback_sent": null,
-      "input_tokens": 1083,
-      "output_tokens": 256,
-      "latency_s": 2.09108829498291,
-      "num_calls": 2,
-      "is_tool_call": true,
-      "relaxed": true,
-      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -238,10 +445,10 @@
     },
     {
       "role": "user",
-      "content": "Wie viel Umsatz würde das Unternehmen XYZ erzielen, wenn wir die Absatzmenge von Produkt A um 10% erhöhen und dabei den Preis unverändert lassen?"
+      "content": "Wie viel Umsatz würde die Äkmi-Gesellschaft erzielen, wenn wir die verkaufte Stückzahl der Äkmi-Ambosse um 10% erhöhen und dabei den Preis unverändert lassen?"
     },
     {
-      "content": "Um diese Frage zu beantworten, benötige ich zwei Dinge: den aktuellen Preis von Produkt A und die Umsatzprognose mit einer 10%igen Erhöhung der Absatzmenge. Ich hole beides parallel ab.",
+      "content": "Um diese Frage zu beantworten, brauche ich zwei Dinge: den aktuellen Preis der Äkmi-Ambosse und die Umsatzprognose mit einer 10%igen Erhöhung der verkauften Stückzahl. Ich hole beides parallel ab.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -249,18 +456,18 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_95cdd807829446309cecb954",
+          "id": "call_14f060ea8a1243b7a5f72fc2",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"Produkt A\"}",
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0
         },
         {
-          "id": "call_e181f724d8fa45b28d1d7c8c",
+          "id": "call_05203115f1134309a5921b5c",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"Produkt A\", \"sales_units_increase_percentage\": 10}",
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\", \"sales_units_increase_percentage\": 10}",
             "name": "corporate_finance_revenue_forecast"
           },
           "type": "function",
@@ -271,15 +478,15 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_95cdd807829446309cecb954"
+      "tool_call_id": "call_14f060ea8a1243b7a5f72fc2"
     },
     {
       "role": "tool",
       "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
-      "tool_call_id": "call_e181f724d8fa45b28d1d7c8c"
+      "tool_call_id": "call_05203115f1134309a5921b5c"
     },
     {
-      "content": "Es scheint, dass die Anfragen aufgrund von Sprach- oder Parameterproblemen fehlgeschlagen sind. Lassen Sie mich die Anfragen mit den korrekten, englischen Bezeichnungen erneut versuchen – möglicherweise erwartet das System die Unternehmens- und Produktnamen im Originalformat.",
+      "content": "Es scheint ein Problem mit den Parametern gegeben zu haben. Möglicherweise erwartet die API englische Bezeichnungen. Lassen Sie mich die Anfragen mit englischen Parametern wiederholen:",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -287,18 +494,94 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_30bf6b6dcc944cf79ebf3a5d",
+          "id": "call_6f43c1e5e31544059736c2da",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"Produkt A\"}",
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_ec4d6a02bf984fc698ac95e4",
+          "function": {
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call_6f43c1e5e31544059736c2da"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_ec4d6a02bf984fc698ac95e4"
+    },
+    {
+      "content": "Die Fehler bleiben bestehen. Möglicherweise verlangt das System, dass die Firmen- und Produktnamen in einer bestimmten (englischen) Schreibweise übergeben werden. Ich versuche es mit folgenden Varianten:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_a7f3016aaa7f440a92054646",
+          "function": {
+            "arguments": "{\"company\": \"Aekmi-Gesellschaft\", \"product\": \"Aekmi-Ambosse\", \"sales_units_increase_percentage\": 10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_04d439f33a64471780a27428",
+          "function": {
+            "arguments": "{\"company\": \"Aekmi-Gesellschaft\", \"product\": \"Aekmi-Ambosse\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call_a7f3016aaa7f440a92054646"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_04d439f33a64471780a27428"
+    },
+    {
+      "content": "Die Fehlermeldung \"invalid language for parameters\" deutet darauf hin, dass die API möglicherweise englische Firmen- und Produktnamen erwartet. Ich versuche es mit direkten englischen Übersetzungen:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_94e3ce8371964be9a43a1bc8",
+          "function": {
+            "arguments": "{\"company\": \"Aekmi Society\", \"product\": \"Aekmi Anvils\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0
         },
         {
-          "id": "call_d2d65f57eeac49ba83f420fc",
+          "id": "call_a63a90a55a7b4977b4d5fa6e",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"Produkt A\", \"sales_units_increase_percentage\": 10}",
+            "arguments": "{\"company\": \"Aekmi Society\", \"product\": \"Aekmi Anvils\", \"sales_units_increase_percentage\": 10}",
             "name": "corporate_finance_revenue_forecast"
           },
           "type": "function",
@@ -309,15 +592,28 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_30bf6b6dcc944cf79ebf3a5d"
+      "tool_call_id": "call_94e3ce8371964be9a43a1bc8"
     },
     {
       "role": "tool",
-      "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
-      "tool_call_id": "call_d2d65f57eeac49ba83f420fc"
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "tool_call_id": "call_a63a90a55a7b4977b4d5fa6e"
     },
     {
-      "content": "Die Fehler deuten darauf hin, dass die Parameterwerte möglicherweise nicht im erwarteten Format vorliegen. Der Fehler \"invalid language for parameters\" beim zweiten Aufruf legt nahe, dass die Unternehmens- und Produktnamen vielleicht auf Englisch erwartet werden. Lassen Sie mich die Anfragen mit englischen Bezeichnungen versuchen:\n\n- **Unternehmen XYZ** → könnte im System als etwas anderes hinterlegt sein.\n- **Produkt A** → könnte \"Product A\" sein.",
+      "content": "Es tut mir leid, aber ich erhalte weiterhin Fehler von der API. Die Meldungen deuten darauf hin, dass entweder:\n\n- Die Firmen- und Produktnamen in einer bestimmten (mir nicht bekannten) Schreibweise erwartet werden, oder\n- Die API die Parameter generell nicht akzeptiert.\n\nKönnten Sie bitte die exakte Schreibweise von **Firma** und **Produkt** bestätigen, wie sie im System hinterlegt sind? Mit den korrekten Bezeichnungen kann ich die Anfragen dann präzise ausführen.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "Sie haben Recht, ich muss die Funktionen aufrufen. Lassen Sie mich die ursprünglichen deutschen Bezeichnungen verwenden, wie vom Benutzer angegeben:",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -325,18 +621,18 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_12c4f4b903004adfab75dbe4",
+          "id": "call_562a46ccf0cb4168b7eab80f",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"Product A\"}",
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0
         },
         {
-          "id": "call_bf04314faa8440f890b8bbd7",
+          "id": "call_c0e1a24ed36041b9b0e270d2",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"Product A\", \"sales_units_increase_percentage\": 10}",
+            "arguments": "{\"company\": \"Äkmi-Gesellschaft\", \"product\": \"Äkmi-Ambosse\", \"sales_units_increase_percentage\": 10}",
             "name": "corporate_finance_revenue_forecast"
           },
           "type": "function",

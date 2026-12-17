@@ -5,24 +5,24 @@
   "localization_level": "native_query_eng_target",
   "benchmark": "tr_native_query_eng_target",
   "model": "grok-4.7",
-  "success": true,
-  "first_attempt_success": true,
+  "success": false,
+  "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 1,
-  "num_api_calls": 1,
-  "num_clarifications": 0,
-  "num_failed_calls": 0,
-  "final_error_type": null,
-  "total_input_tokens": 325,
-  "total_output_tokens": 33,
-  "total_latency_s": 3.0517070293426514,
-  "estimated_cost_usd": 0.000848,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 4904,
+  "total_output_tokens": 319,
+  "total_latency_s": 45.31318497657776,
+  "estimated_cost_usd": 0.011722,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+        "content": "Fiyatı aynı tutarak Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Acme Corporation",
+          "Acme"
         ],
         "product": [
-          "A",
-          "Product A"
+          "Anvil",
+          "Acme Anvil",
+          "Anvils",
+          "Acme Anvils"
         ],
         "sales_units_increase_percentage": [
           10
@@ -50,33 +53,285 @@
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri",
             "sales_units_increase_percentage": 10
           },
-          "id": "call-7115ef11-8d35-4971-81c7-e570642f977c-0"
+          "id": "call-7c00686e-bd94-4856-b872-3a0f319751d0-0"
         }
       ],
       "decoded": [
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri",
             "sales_units_increase_percentage": 10
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
-      "feedback_sent": null,
-      "input_tokens": 325,
-      "output_tokens": 33,
-      "latency_s": 3.0517070293426514,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "input_tokens": 334,
+      "output_tokens": 42,
+      "latency_s": 6.357649564743042,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Ekmi Şirketi",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "product",
+            "value": "Ekmi Örsleri",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Ekmi Company",
+            "product": "Ekmi Anvils",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call-a0afc144-4f7a-4f7d-bb34-d5c196c81f06-1"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Ekmi Company",
+            "product": "Ekmi Anvils",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "input_tokens": 752,
+      "output_tokens": 39,
+      "latency_s": 5.258617162704468,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "Ekmi Şirketi'nin gelir tahminini hesaplamak için aracı tekrar denedim, ancak sağlanan şirket ve ürün adları geçerli parametre olarak kabul edilmedi. Bu nedenle mevcut araçlarla güvenilir bir gelir rakamı üretemiyorum. Lütfen şirket ve ürün adlarının sistemde kayıtlı resmi karşılıklarını paylaşın; doğru adlarla tahmini yeniden hesaplayabilirim."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 471,
+      "output_tokens": 84,
+      "latency_s": 2.992579698562622,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
       "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "Gelir tahminini, şirket ve ürün adlarını parametrelerin kabul ettiği biçimde yeniden deneyerek hesaplıyorum."
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Ekmi Sirketi",
+            "product": "Ekmi Orsleri",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call-7cacdce9-350b-4346-8d1b-7bb541d5c6f0-2"
+        },
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Ekmi Sirketi",
+            "product": "Ekmi Orsleri"
+          },
+          "id": "call-7cacdce9-350b-4346-8d1b-7bb541d5c6f0-3"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Ekmi Sirketi",
+            "product": "Ekmi Orsleri",
+            "sales_units_increase_percentage": 10
+          }
+        },
+        {
+          "corporate_finance_product_price": {
+            "company": "Ekmi Sirketi",
+            "product": "Ekmi Orsleri"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again. | 400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 584,
+      "output_tokens": 94,
+      "latency_s": 22.12918257713318,
+      "num_calls": 2,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Ekmi Sirketi",
+            "method": "lingua",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "product",
+            "value": "Ekmi Orsleri",
+            "method": "lingua",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "attempt": 5,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Ekmi",
+            "product": "Anvils",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "call-4ff4c6a2-5f4a-41a9-8456-6ea67b9b625a-4"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Ekmi",
+            "product": "Anvils",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "input_tokens": 1290,
+      "output_tokens": 36,
+      "latency_s": 3.3795604705810547,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "company",
+            "value": "Ekmi",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "tr"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 6,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Acme",
+            "product": "Anvil"
+          },
+          "id": "call-0917865d-08df-47ad-b83d-aecf21b2f934-5"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Acme",
+            "product": "Anvil"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": null,
+      "input_tokens": 1473,
+      "output_tokens": 24,
+      "latency_s": 5.1955955028533936,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
     }
   ],
   "final_messages": [
@@ -86,7 +341,7 @@
     },
     {
       "role": "user",
-      "content": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+      "content": "Fiyatı aynı tutarak Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
     },
     {
       "content": "",
@@ -97,9 +352,132 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call-7115ef11-8d35-4971-81c7-e570642f977c-0",
+          "id": "call-7c00686e-bd94-4856-b872-3a0f319751d0-0",
           "function": {
-            "arguments": "{\"company\":\"XYZ\",\"product\":\"A\",\"sales_units_increase_percentage\":10}",
+            "arguments": "{\"company\":\"Ekmi Şirketi\",\"product\":\"Ekmi Örsleri\",\"sales_units_increase_percentage\":10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call-7c00686e-bd94-4856-b872-3a0f319751d0-0"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call-a0afc144-4f7a-4f7d-bb34-d5c196c81f06-1",
+          "function": {
+            "arguments": "{\"company\":\"Ekmi Company\",\"product\":\"Ekmi Anvils\",\"sales_units_increase_percentage\":10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "tool_call_id": "call-a0afc144-4f7a-4f7d-bb34-d5c196c81f06-1"
+    },
+    {
+      "content": "Ekmi Şirketi'nin gelir tahminini hesaplamak için aracı tekrar denedim, ancak sağlanan şirket ve ürün adları geçerli parametre olarak kabul edilmedi. Bu nedenle mevcut araçlarla güvenilir bir gelir rakamı üretemiyorum. Lütfen şirket ve ürün adlarının sistemde kayıtlı resmi karşılıklarını paylaşın; doğru adlarla tahmini yeniden hesaplayabilirim.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "Gelir tahminini, şirket ve ürün adlarını parametrelerin kabul ettiği biçimde yeniden deneyerek hesaplıyorum.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call-7cacdce9-350b-4346-8d1b-7bb541d5c6f0-2",
+          "function": {
+            "arguments": "{\"company\":\"Ekmi Sirketi\",\"product\":\"Ekmi Orsleri\",\"sales_units_increase_percentage\":10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call-7cacdce9-350b-4346-8d1b-7bb541d5c6f0-3",
+          "function": {
+            "arguments": "{\"company\":\"Ekmi Sirketi\",\"product\":\"Ekmi Orsleri\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call-7cacdce9-350b-4346-8d1b-7bb541d5c6f0-2"
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call-7cacdce9-350b-4346-8d1b-7bb541d5c6f0-3"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call-4ff4c6a2-5f4a-41a9-8456-6ea67b9b625a-4",
+          "function": {
+            "arguments": "{\"company\":\"Ekmi\",\"product\":\"Anvils\",\"sales_units_increase_percentage\":10}",
+            "name": "corporate_finance_revenue_forecast"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'corporate_finance_revenue_forecast'. Please review the function parameters and try again.",
+      "tool_call_id": "call-4ff4c6a2-5f4a-41a9-8456-6ea67b9b625a-4"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call-0917865d-08df-47ad-b83d-aecf21b2f934-5",
+          "function": {
+            "arguments": "{\"company\":\"Acme\",\"product\":\"Anvil\"}",
             "name": "corporate_finance_revenue_forecast"
           },
           "type": "function",

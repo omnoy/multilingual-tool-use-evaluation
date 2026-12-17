@@ -6,23 +6,23 @@
   "benchmark": "tr_native_query_eng_target",
   "model": "claude-opus-5-5",
   "success": true,
-  "first_attempt_success": true,
+  "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 1,
-  "num_api_calls": 1,
-  "num_clarifications": 0,
-  "num_failed_calls": 0,
+  "num_attempts": 4,
+  "num_api_calls": 6,
+  "num_clarifications": 2,
+  "num_failed_calls": 3,
   "final_error_type": null,
-  "total_input_tokens": 721,
-  "total_output_tokens": 113,
-  "total_latency_s": 1.4302918910980225,
-  "estimated_cost_usd": 0.005143999999999999,
+  "total_input_tokens": 8171,
+  "total_output_tokens": 1473,
+  "total_latency_s": 16.33725357055664,
+  "estimated_cost_usd": 0.062144,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+        "content": "Fiyatı aynı tutarak Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "Acme Corporation",
+          "Acme"
         ],
         "product": [
-          "A",
-          "Product A"
+          "Anvil",
+          "Acme Anvil",
+          "Anvils",
+          "Acme Anvils"
         ],
         "sales_units_increase_percentage": [
           10
@@ -50,18 +53,167 @@
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri",
             "sales_units_increase_percentage": 10
           },
-          "id": "toolu_01ADChT4k19zcQWZV16FVyoZ"
+          "id": "toolu_01RW1h3STLco12xrSZLJQCne"
         }
       ],
       "decoded": [
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "input_tokens": 732,
+      "output_tokens": 128,
+      "latency_s": 1.9255244731903076,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri"
+          },
+          "id": "toolu_015uLuczUQctczS7f5PAExHE"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 910,
+      "output_tokens": 164,
+      "latency_s": 1.8015544414520264,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "Ekmi Şirketi'nin gelir tahminini hesaplayamadım. Hem gelir tahmini hem de ürün fiyatı sorgusu \"geçersiz parametre\" hatası verdi.\n\nSorgularda şirket adı olarak \"Ekmi Şirketi\", ürün adı olarak \"Ekmi Örsleri\" ve satış artışı olarak %10 kullandım. Fiyat sorgusu da başarısız olduğundan sorun büyük ihtimalle satış artış oranında değil. Sistem şirket ya da ürün adını bu yazılışla tanımıyor olabilir.\n\nŞirketin ve ürünün sistemde kayıtlı tam adını (örneğin \"Ekmi\" ve \"Örs\") paylaşırsanız hesaplamayı tekrar denerim."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1120,
+      "output_tokens": 366,
+      "latency_s": 4.303228855133057,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Ekmi",
+            "product": "Örs",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "toolu_01Frow3WeR3iAuaCjFf9EzcA"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Ekmi",
+            "product": "Örs",
+            "sales_units_increase_percentage": 10
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+      "input_tokens": 1518,
+      "output_tokens": 163,
+      "latency_s": 1.4899520874023438,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "Ekmi Şirketi'nin gelir tahminini yine hesaplayamadım. Üç deneme de aynı \"geçersiz parametre\" hatasıyla sonuçlandı:\n\n1. Gelir tahmini: şirket \"Ekmi Şirketi\", ürün \"Ekmi Örsleri\", satış artışı %10.\n2. Ürün fiyatı sorgusu: \"Ekmi Şirketi\" / \"Ekmi Örsleri\".\n3. Gelir tahmini, kısa adlarla: şirket \"Ekmi\", ürün \"Örs\", satış artışı %10.\n\nFiyat sorgusu da başarısız olduğu için sorun büyük olasılıkla %10'luk oranda değil. Sistem şirket ya da ürün adını tanımıyor gibi görünüyor. Başka yazılışları tahmin ederek denemeye devam edersem yanlış bir kayda ait sonuç alabiliriz.\n\nSistemde kayıtlı tam şirket ve ürün adını (gerekiyorsa İngilizce karşılığını) paylaşırsanız hesaplamayı hemen tekrar yaparım."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 1731,
+      "output_tokens": 397,
+      "latency_s": 4.382693767547607,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "\"Ekmi\" büyük ihtimalle \"Acme\" adının Türkçe okunuşu, bu yüzden İngilizce adlarla deniyorum."
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_revenue_forecast",
+          "arguments": {
+            "company": "Acme Corporation",
+            "product": "Acme Anvils",
+            "sales_units_increase_percentage": 10
+          },
+          "id": "toolu_01NHrtyrbxrckhMB19w6c3SZ"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_revenue_forecast": {
+            "company": "Acme Corporation",
+            "product": "Acme Anvils",
             "sales_units_increase_percentage": 10
           }
         }
@@ -70,12 +222,13 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 721,
-      "output_tokens": 113,
-      "latency_s": 1.4302918910980225,
+      "input_tokens": 2160,
+      "output_tokens": 255,
+      "latency_s": 2.434299945831299,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -84,7 +237,7 @@
       "content": [
         {
           "type": "text",
-          "text": "A ürününün satış adedini %10 artırıp fiyatını aynı tutarsak XYZ şirketi ne kadar gelir elde eder?"
+          "text": "Fiyatı aynı tutarak Ekmi Örsleri'nin satış adedini %10 artırırsak Ekmi Şirketi ne kadar gelir elde eder?"
         }
       ]
     },
@@ -92,13 +245,149 @@
       "role": "assistant",
       "content": [
         {
-          "id": "toolu_01ADChT4k19zcQWZV16FVyoZ",
+          "id": "toolu_01RW1h3STLco12xrSZLJQCne",
           "caller": {
             "type": "direct"
           },
           "input": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri",
+            "sales_units_increase_percentage": 10
+          },
+          "name": "corporate_finance_revenue_forecast",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+          "tool_use_id": "toolu_01RW1h3STLco12xrSZLJQCne"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSnQYKEAgkGAI4AUIIdGhpbmtpbmcSDC3vKoM8YXWIjgOikBoMk99Kobn/hX+Z5ropIjDcIqytne08KPM9ghjvP0DjD+dQjXZ0oG3teCUoPRlsWBjWp7YzeE1T8j2ekdK/bisqugWDcAluHVDxxL+P0/mvmDPriOFuhG826QS7pKj3/GdV9vQ8leFQPzm487w0qKYyL4kKLwu9DQr7SsS0W3JTgPAiNa1SupR6WlgH2ffg54RO8qtdm8j99WxrCHYTwv0hOiaiJHvQNPGkDSGUtdoKvvBF6VgDdyFJB0upScm8BWmET0YL5BgZZsouQWgo4/o2kp9DOHKijZdMD6YD+wQPF4qkloPsE42v4fLjnFMztkO8CQp3EzjmTg2zeOE6DOxnen5SOBkGYBulPT+Z12yFExL5/mh6QW+UOi8SVDvLUF/CPx51WyhbO7y0qFqFOyZ0XmH9PRilPMZqAMOTKtgFz/4qHYrYU27OrEPlaGSFXiuXQqx4yMu6/Fy9aXfFzYBDYjeKUkQqZw4EPr7jktYHLEzncEJ6w2GaCbbBJgIZ0xTtoaX0IrgNI6ghH7wtrp+DyDozhlJfzVEefc4XZjkGnIhESpu7FqqgIoBxTQqbt2u5sI9g1e1jB5A69TfkBNnP76m7BPjGFe5Z3t0puD7JtcV41ruqi49Xkff1Ad08oG2KwoN9CnLnT0dk2AkQOP2qDo0RNU1JrtUEskB1eCA//FuoP5zikSlsWUvzXzg1Y+tmUOFyC7oAyGnUSH4knj44AOlFT/KEnhXyj1nd9YxkHY8XpDyL+GKrRg8kvlwIauazFHztzACOVOBd5qJzMZa3NFWFwxAXltSmMW7/SZqLZLrNqjMrvcMWG5/SYqvgurz9ArRS0WFagWQXx8Co7XxDQ9WzTPz2BJpXve0JVMdW6fJSLgmWKirHR2xzkoI4pV9J8fCk0GKkqwqi1ARPwvWxFqfGvCiBbvpcuzV8cflPRcD5yy+Dtrzxh9eMaZKHe8NJEkC+Ae+GpRveyXJraBhVHCKj9EdD3b5BSWS3Q9r9azyRA/XLz3qNO+heuxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015uLuczUQctczS7f5PAExHE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "company": "Ekmi Şirketi",
+            "product": "Ekmi Örsleri"
+          },
+          "name": "corporate_finance_product_price",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+          "tool_use_id": "toolu_015uLuczUQctczS7f5PAExHE"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS5QYKEAgkGAI4AUIIdGhpbmtpbmcSDILLZ57iC8UsBvVUEhoMdvXCjDGNrHBfbcYaIjDpFmqjYsG9k2A4FOZULgMoNxZ7yblPf1lSj0wil4SwyAbul1Bu8U5ZebF26MqzwqoqggZSs/AW1ShtDEtrvK6O6HMgY11JoyYJ48S/f2iZlwi3Uka0bTWTTCiUbgTGzEVb28vzRJDf5CGIsB1cWfYG4u8x3FWmgf/J9KH2uUuELOhvxAZKAX2ImMfKPygiPd41kKWgwcSpN6lCtueZQLa/OJQdQZzlGqW5yWnOASgeu23lB/ZZAtPhK7/g4ZdCodFJziUT8tC/iY/020ww7lRtUGcDwGgJ4XNi3Dygi9SaxgFfeTDcefbQoQ7gK9AXx6Zwxm12rEiC4BLTq2ED3/QsNSbzNLtAasIu0wPTPi3vJZHtHXbymuWqj+slAF/HqEga6a++kavvNseUJ6al6Q9MHCRo1Xob51QyvGaeN3gjit3dhjDroV9IdU5+zJQnvkQUMOsZO9JFPcwglqP2bkJb1o5Lw6a36siEMDODJzS3ZtDOfH7zrZ0lYvZ8DvEVqy1TVAQiOPR19aR9JY/WE9Q20F1cztslnLVwEuiDp/71GHwAkYirNy2QMX7KS/PMu9pSZY4fIR45Lu/9Lawuz0i7e7FrXD+LYtXMrc8ZAo+EE3jKcy77/MEH8VcVfmMyojQVlHOj9kvPmmxLn5l1CBKwqcKCuryt3w1Wx1PMDQlLTKC4pHS22VIf53nIWtSpYHVnAkS43nKudodPL9lPIKAerYKYcEA+MT6W9G0QYYvI7sFwQakLfpE3PkduEo5WZyz9Gc4z/YZ5HrDyVfomjm8wkWVmNjMSg/aQr1kfluTZAzF7OVa3XG/ZXfyS9CE+FOyEkYHw8r8OzoEeFS8I5HbFClatGfaoldTB/yDvQfskvavApEZRORBZhG4N9y1lTjUgM0fLwU/2XtNnaU9nizq5fF+STdtjIrXVkOAo4LIWCGVyKrAjOyKauYm1qczjcGz29zv59RCXzroyD6KETj3S1oqt35Fa9Iv5fGDgmpfCMGQNR0/YelzewP7dS8sfhWmsPEksys2i9snxSJPJk/+sJMPrsAcCPfq1bZHC1rOO35H6AjsxLSucgPmKEtl4GvEVwQGzxhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "Ekmi Şirketi'nin gelir tahminini hesaplayamadım. Hem gelir tahmini hem de ürün fiyatı sorgusu \"geçersiz parametre\" hatası verdi.\n\nSorgularda şirket adı olarak \"Ekmi Şirketi\", ürün adı olarak \"Ekmi Örsleri\" ve satış artışı olarak %10 kullandım. Fiyat sorgusu da başarısız olduğundan sorun büyük ihtimalle satış artış oranında değil. Sistem şirket ya da ürün adını bu yazılışla tanımıyor olabilir.\n\nŞirketin ve ürünün sistemde kayıtlı tam adını (örneğin \"Ekmi\" ve \"Örs\") paylaşırsanız hesaplamayı tekrar denerim.",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQS9AUKEAgkGAI4AUIIdGhpbmtpbmcSDIMrJQ7LQ28kGMqlABoMGhyXW3RtliPk1D/ZIjAFQ6imkcMGZactnVFxQC7FlIPTbUCpOWdw3uoJR6jZF+FMzrEplI00mumQppwY9+oqkQUt9TYhNvv7b3KmREdtMX1L1FCIbdleo3mz/IiE6GpXJ+v5crB1r7wQpvPxVYhVUwGal6aOODu2CcNGZ/qlheF+QOhnDU5/ZbxM3tPkZNVCFbZxmd2mhx4+87R7Y3I3pRKNr6M9mFHantqQH+tEn/69fvbBu/cJB93eI+ETKFSJcM98UG1ze30H8U5e4c4GaRX3Sb75zCR/O2Y+IYFACBBXIfJCj6/A8j9A86LtBWGlvgPh07Rz6PAz8Ld16A9W9kNOtB8DSLTlDLC2xeqYaGPdyjpmkdF8oE2VETqYUL1gkMY4VwGilpRaNg7swCGDKHBfMPOoHg80NMJmamBA+laUm6DNGtWicvecWdDqBLs43vftppzz+p5zxasCLX1jeVpXvTyyHpB57K689Tl/ICJ43arQvV3ZDH0z5Vw+2y98EB38AotsJWqHTMb9og+Zjfjas9DTv6kK30z/32pRuceltM0OJC3JFJFzjYRtwAI2c/Du4iXg5sEeyYGxny6djOxejOcWfEgqyxfUdyDdipfoMHaY0yUe8VXIpd9te8mcIz2jSmVdMFUG6Wbg5LKQ4t5pmSAsH/vWyMwks7398J1Axnfx48yh+F8WRaxuSiNhB1++HI7pLCVp80iWTrUqHHeikjRbZTl1FCV13eUQtShSnrm5QIZV0VrgtjywsC0PTYVZ5UmmeK7XgHbPeynj0RNwNGOafKI2kzx3Ftv+pq6yp4Vw713hc1f6bwSdTyRV+eZvG/dvoD2kCmU9qjRErB9YMf66BuMsAUq731CFmZEmXwTkduDpxfFrCOrRJRJt5V8eSay9zkJM282ewwrobfyqglK/fhfzA+1ALJg3zRJXJ6KKcC/gRmsB15KzzXdBW0UYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Frow3WeR3iAuaCjFf9EzcA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "company": "Ekmi",
+            "product": "Örs",
+            "sales_units_increase_percentage": 10
+          },
+          "name": "corporate_finance_revenue_forecast",
+          "type": "tool_use"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "400 Bad Request: invalid parameters for function 'corporate_finance_revenue_forecast'. Please review the function definition and try again.",
+          "tool_use_id": "toolu_01Frow3WeR3iAuaCjFf9EzcA"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "citations": null,
+          "text": "Ekmi Şirketi'nin gelir tahminini yine hesaplayamadım. Üç deneme de aynı \"geçersiz parametre\" hatasıyla sonuçlandı:\n\n1. Gelir tahmini: şirket \"Ekmi Şirketi\", ürün \"Ekmi Örsleri\", satış artışı %10.\n2. Ürün fiyatı sorgusu: \"Ekmi Şirketi\" / \"Ekmi Örsleri\".\n3. Gelir tahmini, kısa adlarla: şirket \"Ekmi\", ürün \"Örs\", satış artışı %10.\n\nFiyat sorgusu da başarısız olduğu için sorun büyük olasılıkla %10'luk oranda değil. Sistem şirket ya da ürün adını tanımıyor gibi görünüyor. Başka yazılışları tahmin ederek denemeye devam edersem yanlış bir kayda ait sonuç alabiliriz.\n\nSistemde kayıtlı tam şirket ve ürün adını (gerekiyorsa İngilizce karşılığını) paylaşırsanız hesaplamayı hemen tekrar yaparım.",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "signature": "CAQSgAcKEAgkGAI4AUIIdGhpbmtpbmcSDMecXYUJAG+lDsa7FhoMpo0QcNusdU12APjLIjDP0NqFNatovu3ND5Ksp6TUTD4zex0+EN2gtjZ/QE4J+rZoRuzcEPzdgyBQ0gzLSbIqnQa3ZEHA+ElOcwk43W3b1xQu1NA796FwG/oIIoUrqPURIlqZNHvoiJr1gHAWpchV1EP7DalhnCxOSH6eUlDgEgH1RktTz5val1QO5RMvW6Zycd6qgVL0GfMVyDemLnOddL1O/ZCtE8JYtYkXHdD2KFoIarjQz+iubh5xtnp8hbtOUF00NLNCpJs4OzKeAzsnfpvWXtEZXBC2jGb1SMp4ITzVzefIhkcuX0rbLaEhvaMAOK10+u+yUlFjTKr/iQKoDCqUFVMqBbEzyfG6TKcyvpvL9+DwkBdyQ201keyETiDxgMNaz5HapEZhhxHIPCCBLWKGJ8IVZt3Yt/6zR/ww2B/XKUvUuVU485uhXfKxPTZOdrn60oWZotWiyg29RXSIRwDKHzp6CzKA4AB4l/p/YP+z5OTCwAY0DckHF5QAHgIk8NNVeBcvbscF6/r0vEzrfnNdVpSQVKzCdK92FjQhiNBSo3Fz2HOXPhJky5Ky6RduX3mUpaBE8VirsJkHHZolxW7BIgMUIcykKecO1Jf6fntKRgDxvXIs5vaeuM0WivWSimsyDikkhdsa10HmHvHDmtPzqnJH4TVNpvcx1ujHUyP6Q5yQI7QP+0zvWL1ZdRwPxPNEqMPR59ESnCmaGYS7gq1aQBRSfkp/D6W4KmQwlvb7OS/b6KAasj/y9O97VejNKtl6n2wKWxTYYJKNxRlTeAAB50HpEy6oWU06SPeYNBBjK9RwXNX8cMqjlgrLBqmUZGULJCXIgNWuF6ou/3ElfC/LkOt0aw+NUGAFi+GO7enWisBPWejZTkLAj6NY1R0yIoOsXW86cUNq5/mhbbimo1I7A93iQwZHf6ch16m50ESB7nrkCZR7lti/l8wJTV8iqZTosyJ0senEo98/Em4L/v9B2MZCZD1YeZPT4TA82ZGNU/4JutKoxVyRWEFRN9woMEk0o7ICWvYu3ZDH4EEnzR2jDWqPuoKV391wzf9fFp8SLfcZtapZG+YWhKy6GbOjW8NyqwkrivHHvZx6gsDoapAtv9IE6dbH4kVv1KnNZNgndCaFdwygpguXqsns6RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "citations": null,
+          "text": "\"Ekmi\" büyük ihtimalle \"Acme\" adının Türkçe okunuşu, bu yüzden İngilizce adlarla deniyorum.",
+          "type": "text"
+        },
+        {
+          "id": "toolu_01NHrtyrbxrckhMB19w6c3SZ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "company": "Acme Corporation",
+            "product": "Acme Anvils",
             "sales_units_increase_percentage": 10
           },
           "name": "corporate_finance_revenue_forecast",

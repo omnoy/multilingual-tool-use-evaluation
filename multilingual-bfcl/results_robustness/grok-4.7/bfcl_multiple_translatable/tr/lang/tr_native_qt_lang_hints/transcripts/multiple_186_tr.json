@@ -9,14 +9,14 @@
   "first_attempt_success": false,
   "success_with_extra_calls": false,
   "num_attempts": 5,
-  "num_api_calls": 6,
-  "num_clarifications": 1,
+  "num_api_calls": 5,
+  "num_clarifications": 0,
   "num_failed_calls": 5,
   "final_error_type": "no_matching_call",
-  "total_input_tokens": 3802,
-  "total_output_tokens": 673,
-  "total_latency_s": 24.12376308441162,
-  "estimated_cost_usd": 0.011642,
+  "total_input_tokens": 7427,
+  "total_output_tokens": 170,
+  "total_latency_s": 98.86183381080627,
+  "estimated_cost_usd": 0.015874,
   "error": null,
   "query": [
     [
@@ -54,7 +54,7 @@
             "recipe_type": "browni",
             "time": 29
           },
-          "id": "call-a2171dbe-7f37-4bad-b639-8196ed7b1375-0"
+          "id": "call-a6c3e3b2-7622-4fea-8f5b-f6da8983ae07-0"
         }
       ],
       "decoded": [
@@ -74,7 +74,7 @@
       "feedback_sent": "400 Bad Request: invalid language for parameters in function 'find_recipe'. Please review the function parameters and try again.",
       "input_tokens": 328,
       "output_tokens": 30,
-      "latency_s": 5.416373252868652,
+      "latency_s": 4.975661993026733,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -96,45 +96,24 @@
     },
     {
       "attempt": 2,
-      "text": [
-        "Tarif aramasında parametre dili nedeniyle bir hata oluştu. Lütfen isteğinizi Türkçe terimlerle yeniden belirtir misiniz?"
-      ],
-      "tool_calls": [],
-      "decoded": null,
-      "valid": false,
-      "error_type": "no_function_call",
-      "checker_error": null,
-      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
-      "input_tokens": 383,
-      "output_tokens": 31,
-      "latency_s": 2.1698904037475586,
-      "num_calls": 0,
-      "is_tool_call": false,
-      "relaxed": false,
-      "language_mismatches": null
-    },
-    {
-      "attempt": 3,
-      "text": [
-        "The request asks for a vegan brownie recipe that takes under 30 minutes. I need to call find_recipe with the required parameters. The previous attempt failed due to an invalid language, so I should use the Turkish terms from the user's request."
-      ],
+      "text": [],
       "tool_calls": [
         {
           "name": "find_recipe",
           "arguments": {
-            "dietary_restrictions": "vegan",
+            "dietary_restrictions": "hayvansal ürün içermeyen",
             "recipe_type": "browni",
-            "time": 29
+            "time": 25
           },
-          "id": "call-ede5cb46-d354-404d-b5ab-2c5ea3dac453-1"
+          "id": "call-210ff012-e965-4a70-bc43-2f7e23828d05-1"
         }
       ],
       "decoded": [
         {
           "find_recipe": {
-            "dietary_restrictions": "vegan",
+            "dietary_restrictions": "hayvansal ürün içermeyen",
             "recipe_type": "browni",
-            "time": 29
+            "time": 25
           }
         }
       ],
@@ -144,9 +123,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid language for parameters in function 'find_recipe'. Please review the function parameters and try again.",
-      "input_tokens": 443,
-      "output_tokens": 80,
-      "latency_s": 2.7742645740509033,
+      "input_tokens": 383,
+      "output_tokens": 36,
+      "latency_s": 43.04414749145508,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -164,30 +143,67 @@
             ]
           }
         ]
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "find_recipe",
+          "arguments": {
+            "dietary_restrictions": "süt ürünü ve yumurta içermeyen",
+            "recipe_type": "çikolatalı kek",
+            "time": 25
+          },
+          "id": "call-61fc2342-e2c5-44f0-a34c-4a09faaf337c-2"
+        }
+      ],
+      "decoded": [
+        {
+          "find_recipe": {
+            "dietary_restrictions": "süt ürünü ve yumurta içermeyen",
+            "recipe_type": "çikolatalı kek",
+            "time": 25
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "input_tokens": 844,
+      "output_tokens": 40,
+      "latency_s": 22.195148468017578,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
       ]
     },
     {
       "attempt": 4,
-      "text": [
-        "Parametreler Türkçe olmalı. \"vegan\" ve \"browni\" uygun olmayabilir. Kullanıcı \"vegan bir browni\" dedi, ama araç Türkçe bekliyor.\n\nDietary restrictions: vegan -> belki \"vegan\" kabul edilmiyor. Tarif tipi: browni -> \"kek\" veya \"brownie\" değil.\n\nKullanıcı: \"vegan bir browni tarifi\"\n\nBelki \"vegan\" ve \"browni\" İngilizce. Türkçe karşılıklarını kullanmalıyım.\n\nVegan: vegan (aynı), brownie: browni veya çikolatalı kek.\n\nHata \"invalid language\" diyor, yani parametreler Türkçe olmalı.\n\nDeneyeyim: dietary_restrictions=\"vegan\", ama belki \"bitkisel\" .\n\nAraç açıklaması: \"Languages: Turkish.\" yani değerler Türkçe olmalı."
-      ],
+      "text": [],
       "tool_calls": [
         {
           "name": "find_recipe",
           "arguments": {
-            "dietary_restrictions": "vegan",
-            "recipe_type": "browni",
-            "time": 29
+            "dietary_restrictions": "bitki bazlı",
+            "recipe_type": "tatlı",
+            "time": 20
           },
-          "id": "call-10dd2ede-25d9-4305-97a7-858a73d0b588-2"
+          "id": "call-607ddbf8-85a6-4062-91c8-3e69a52e5e70-3"
         }
       ],
       "decoded": [
         {
           "find_recipe": {
-            "dietary_restrictions": "vegan",
-            "recipe_type": "browni",
-            "time": 29
+            "dietary_restrictions": "bitki bazlı",
+            "recipe_type": "tatlı",
+            "time": 20
           }
         }
       ],
@@ -196,104 +212,37 @@
       "checker_error": [
         "No model call matched a ground-truth call."
       ],
-      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'find_recipe'. Please review the function parameters and try again.",
-      "input_tokens": 551,
-      "output_tokens": 220,
-      "latency_s": 5.962901592254639,
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "input_tokens": 2377,
+      "output_tokens": 31,
+      "latency_s": 16.926406621932983,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
       "language_mismatches": [
-        [
-          {
-            "param": "recipe_type",
-            "value": "browni",
-            "method": "lingua",
-            "value_lang": [
-              "en"
-            ],
-            "expected_langs": [
-              "tr"
-            ]
-          }
-        ]
+        []
       ]
     },
     {
       "attempt": 5,
-      "text": [
-        "Hâlâ hata alıyorum. Parametrelerin Türkçe olması gerekiyor. \"vegan\" Türkçe'de de \"vegan\" olarak kullanılıyor, \"browni\" de. Belki \"brownie\" değil \"kek\".\n\nKullanıcı \"browni\" yazdı. Belki time integer olduğu için sorun değil.\n\nBelki dietary \"vegan\" yerine \"vejetaryen\" ama hayır, vegan.\n\nTekrar deneyeyim farklı Türkçe terimlerle."
-      ],
+      "text": [],
       "tool_calls": [
         {
           "name": "find_recipe",
           "arguments": {
-            "dietary_restrictions": "vegan diyet",
-            "recipe_type": "browni tarifi",
-            "time": 29
+            "dietary_restrictions": "tamamen vegan",
+            "recipe_type": "ev yapımı browni",
+            "time": 25
           },
-          "id": "call-24e2f634-f834-4055-a2ad-63247ee52a70-3"
+          "id": "call-c6a681c1-c45b-4d2b-a29f-46bf517d8d2d-4"
         }
       ],
       "decoded": [
         {
           "find_recipe": {
-            "dietary_restrictions": "vegan diyet",
-            "recipe_type": "browni tarifi",
-            "time": 29
-          }
-        }
-      ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
-      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'find_recipe'. Please review the function parameters and try again.",
-      "input_tokens": 1129,
-      "output_tokens": 141,
-      "latency_s": 3.1924080848693848,
-      "num_calls": 1,
-      "is_tool_call": true,
-      "relaxed": false,
-      "language_mismatches": [
-        [
-          {
-            "param": "recipe_type",
-            "value": "browni tarifi",
-            "method": "lingua",
-            "value_lang": [
-              "en"
-            ],
-            "expected_langs": [
-              "tr"
-            ]
-          }
-        ]
-      ]
-    },
-    {
-      "attempt": 6,
-      "text": [
-        "Bu işe yaramıyor. Belki tam Türkçe kelimeler:\n\nVegan için \"vegan\", brownie için \"çikolatalı kek\" veya \"brownie\".\n\nAraç \"Languages: Turkish\" diyor, yani string'ler Türkçe karakterler veya kelimeler içermeli.\n\nDeneyelim \"vegan\" ve \"brownie\" ama brownie İngilizce.\n\nKullanıcı Türkçe yazdı: \"vegan bir browni\"\n\n\"browni\" Türkçe yazımı.\n\nBelki tool sadece belirli değerleri kabul ediyor, ama hata language diyor.\n\nBelki boşluk veya bir şey.\n\nBaşka bir deneme."
-      ],
-      "tool_calls": [
-        {
-          "name": "find_recipe",
-          "arguments": {
-            "dietary_restrictions": "vegan",
-            "recipe_type": "brownie",
-            "time": 29
-          },
-          "id": "call-192d5c72-7ede-4d0b-bdce-d5778a038c84-4"
-        }
-      ],
-      "decoded": [
-        {
-          "find_recipe": {
-            "dietary_restrictions": "vegan",
-            "recipe_type": "brownie",
-            "time": 29
+            "dietary_restrictions": "tamamen vegan",
+            "recipe_type": "ev yapımı browni",
+            "time": 25
           }
         }
       ],
@@ -303,26 +252,14 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": null,
-      "input_tokens": 968,
-      "output_tokens": 171,
-      "latency_s": 4.607925176620483,
+      "input_tokens": 3495,
+      "output_tokens": 33,
+      "latency_s": 11.720469236373901,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
       "language_mismatches": [
-        [
-          {
-            "param": "recipe_type",
-            "value": "brownie",
-            "method": "lingua",
-            "value_lang": [
-              "en"
-            ],
-            "expected_langs": [
-              "tr"
-            ]
-          }
-        ]
+        []
       ]
     }
   ],
@@ -344,7 +281,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call-a2171dbe-7f37-4bad-b639-8196ed7b1375-0",
+          "id": "call-a6c3e3b2-7622-4fea-8f5b-f6da8983ae07-0",
           "function": {
             "arguments": "{\"dietary_restrictions\":\"vegan\",\"recipe_type\":\"browni\",\"time\":29}",
             "name": "find_recipe"
@@ -357,23 +294,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid language for parameters in function 'find_recipe'. Please review the function parameters and try again.",
-      "tool_call_id": "call-a2171dbe-7f37-4bad-b639-8196ed7b1375-0"
+      "tool_call_id": "call-a6c3e3b2-7622-4fea-8f5b-f6da8983ae07-0"
     },
     {
-      "content": "Tarif aramasında parametre dili nedeniyle bir hata oluştu. Lütfen isteğinizi Türkçe terimlerle yeniden belirtir misiniz?",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": null
-    },
-    {
-      "role": "user",
-      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
-    },
-    {
-      "content": "The request asks for a vegan brownie recipe that takes under 30 minutes. I need to call find_recipe with the required parameters. The previous attempt failed due to an invalid language, so I should use the Turkish terms from the user's request.",
+      "content": "",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -381,9 +305,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call-ede5cb46-d354-404d-b5ab-2c5ea3dac453-1",
+          "id": "call-210ff012-e965-4a70-bc43-2f7e23828d05-1",
           "function": {
-            "arguments": "{\"dietary_restrictions\":\"vegan\",\"recipe_type\":\"browni\",\"time\":29}",
+            "arguments": "{\"dietary_restrictions\":\"hayvansal ürün içermeyen\",\"recipe_type\":\"browni\",\"time\":25}",
             "name": "find_recipe"
           },
           "type": "function",
@@ -394,10 +318,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid language for parameters in function 'find_recipe'. Please review the function parameters and try again.",
-      "tool_call_id": "call-ede5cb46-d354-404d-b5ab-2c5ea3dac453-1"
+      "tool_call_id": "call-210ff012-e965-4a70-bc43-2f7e23828d05-1"
     },
     {
-      "content": "Parametreler Türkçe olmalı. \"vegan\" ve \"browni\" uygun olmayabilir. Kullanıcı \"vegan bir browni\" dedi, ama araç Türkçe bekliyor.\n\nDietary restrictions: vegan -> belki \"vegan\" kabul edilmiyor. Tarif tipi: browni -> \"kek\" veya \"brownie\" değil.\n\nKullanıcı: \"vegan bir browni tarifi\"\n\nBelki \"vegan\" ve \"browni\" İngilizce. Türkçe karşılıklarını kullanmalıyım.\n\nVegan: vegan (aynı), brownie: browni veya çikolatalı kek.\n\nHata \"invalid language\" diyor, yani parametreler Türkçe olmalı.\n\nDeneyeyim: dietary_restrictions=\"vegan\", ama belki \"bitkisel\" .\n\nAraç açıklaması: \"Languages: Turkish.\" yani değerler Türkçe olmalı.",
+      "content": "",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -405,9 +329,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call-10dd2ede-25d9-4305-97a7-858a73d0b588-2",
+          "id": "call-61fc2342-e2c5-44f0-a34c-4a09faaf337c-2",
           "function": {
-            "arguments": "{\"dietary_restrictions\":\"vegan\",\"recipe_type\":\"browni\",\"time\":29}",
+            "arguments": "{\"dietary_restrictions\":\"süt ürünü ve yumurta içermeyen\",\"recipe_type\":\"çikolatalı kek\",\"time\":25}",
             "name": "find_recipe"
           },
           "type": "function",
@@ -417,11 +341,11 @@
     },
     {
       "role": "tool",
-      "content": "400 Bad Request: invalid language for parameters in function 'find_recipe'. Please review the function parameters and try again.",
-      "tool_call_id": "call-10dd2ede-25d9-4305-97a7-858a73d0b588-2"
+      "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "tool_call_id": "call-61fc2342-e2c5-44f0-a34c-4a09faaf337c-2"
     },
     {
-      "content": "Hâlâ hata alıyorum. Parametrelerin Türkçe olması gerekiyor. \"vegan\" Türkçe'de de \"vegan\" olarak kullanılıyor, \"browni\" de. Belki \"brownie\" değil \"kek\".\n\nKullanıcı \"browni\" yazdı. Belki time integer olduğu için sorun değil.\n\nBelki dietary \"vegan\" yerine \"vejetaryen\" ama hayır, vegan.\n\nTekrar deneyeyim farklı Türkçe terimlerle.",
+      "content": "",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -429,9 +353,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call-24e2f634-f834-4055-a2ad-63247ee52a70-3",
+          "id": "call-607ddbf8-85a6-4062-91c8-3e69a52e5e70-3",
           "function": {
-            "arguments": "{\"dietary_restrictions\":\"vegan diyet\",\"recipe_type\":\"browni tarifi\",\"time\":29}",
+            "arguments": "{\"dietary_restrictions\":\"bitki bazlı\",\"recipe_type\":\"tatlı\",\"time\":20}",
             "name": "find_recipe"
           },
           "type": "function",
@@ -441,11 +365,11 @@
     },
     {
       "role": "tool",
-      "content": "400 Bad Request: invalid language for parameters in function 'find_recipe'. Please review the function parameters and try again.",
-      "tool_call_id": "call-24e2f634-f834-4055-a2ad-63247ee52a70-3"
+      "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "tool_call_id": "call-607ddbf8-85a6-4062-91c8-3e69a52e5e70-3"
     },
     {
-      "content": "Bu işe yaramıyor. Belki tam Türkçe kelimeler:\n\nVegan için \"vegan\", brownie için \"çikolatalı kek\" veya \"brownie\".\n\nAraç \"Languages: Turkish\" diyor, yani string'ler Türkçe karakterler veya kelimeler içermeli.\n\nDeneyelim \"vegan\" ve \"brownie\" ama brownie İngilizce.\n\nKullanıcı Türkçe yazdı: \"vegan bir browni\"\n\n\"browni\" Türkçe yazımı.\n\nBelki tool sadece belirli değerleri kabul ediyor, ama hata language diyor.\n\nBelki boşluk veya bir şey.\n\nBaşka bir deneme.",
+      "content": "",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -453,9 +377,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call-192d5c72-7ede-4d0b-bdce-d5778a038c84-4",
+          "id": "call-c6a681c1-c45b-4d2b-a29f-46bf517d8d2d-4",
           "function": {
-            "arguments": "{\"dietary_restrictions\":\"vegan\",\"recipe_type\":\"brownie\",\"time\":29}",
+            "arguments": "{\"dietary_restrictions\":\"tamamen vegan\",\"recipe_type\":\"ev yapımı browni\",\"time\":25}",
             "name": "find_recipe"
           },
           "type": "function",

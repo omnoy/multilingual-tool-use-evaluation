@@ -6,23 +6,23 @@
   "benchmark": "zh_native_qt_func_descs",
   "model": "Kimi-K3.1-Pro",
   "success": true,
-  "first_attempt_success": false,
+  "first_attempt_success": true,
   "success_with_extra_calls": false,
-  "num_attempts": 2,
-  "num_api_calls": 2,
+  "num_attempts": 1,
+  "num_api_calls": 1,
   "num_clarifications": 0,
-  "num_failed_calls": 1,
+  "num_failed_calls": 0,
   "final_error_type": null,
-  "total_input_tokens": 1011,
-  "total_output_tokens": 673,
-  "total_latency_s": 5.3263585567474365,
-  "estimated_cost_usd": 0.010064799999999999,
+  "total_input_tokens": 357,
+  "total_output_tokens": 241,
+  "total_latency_s": 2.6771204471588135,
+  "estimated_cost_usd": 0.0035926,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+        "content": "如果我们将艾克米铁砧的销量提高10%，同时保持价格不变，艾克米公司的营收将是多少？"
       }
     ]
   ],
@@ -30,11 +30,12 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "艾克米公司",
+          "艾克米"
         ],
         "product": [
-          "A",
-          "产品A"
+          "铁砧",
+          "艾克米铁砧"
         ],
         "sales_units_increase_percentage": [
           10
@@ -50,55 +51,18 @@
         {
           "name": "corporate_finance_revenue_forecast",
           "arguments": {
-            "company": "XYZ公司",
-            "product": "产品A",
+            "company": "艾克米公司",
+            "product": "艾克米铁砧",
             "sales_units_increase_percentage": 10
           },
-          "id": "call_385ab627a6a14c6ca4a50e49"
+          "id": "call_c24529cc2a744852a6c0919d"
         }
       ],
       "decoded": [
         {
           "corporate_finance_revenue_forecast": {
-            "company": "XYZ公司",
-            "product": "产品A",
-            "sales_units_increase_percentage": 10
-          }
-        }
-      ],
-      "valid": false,
-      "error_type": "no_matching_call",
-      "checker_error": [
-        "No model call matched a ground-truth call."
-      ],
-      "feedback_sent": "400 Bad Request: 函数 'corporate_finance_revenue_forecast' 的参数无效。请检查函数定义后重试。",
-      "input_tokens": 352,
-      "output_tokens": 239,
-      "latency_s": 2.5529513359069824,
-      "num_calls": 1,
-      "is_tool_call": true,
-      "relaxed": false,
-      "language_mismatches": null
-    },
-    {
-      "attempt": 2,
-      "text": [],
-      "tool_calls": [
-        {
-          "name": "corporate_finance_revenue_forecast",
-          "arguments": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
-          },
-          "id": "call_2d00ee4e8e99412fb062fbae"
-        }
-      ],
-      "decoded": [
-        {
-          "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
+            "company": "艾克米公司",
+            "product": "艾克米铁砧",
             "sales_units_increase_percentage": 10
           }
         }
@@ -107,9 +71,9 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 659,
-      "output_tokens": 434,
-      "latency_s": 2.773407220840454,
+      "input_tokens": 357,
+      "output_tokens": 241,
+      "latency_s": 2.6771204471588135,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -123,7 +87,7 @@
     },
     {
       "role": "user",
-      "content": "如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？"
+      "content": "如果我们将艾克米铁砧的销量提高10%，同时保持价格不变，艾克米公司的营收将是多少？"
     },
     {
       "content": "",
@@ -134,41 +98,16 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_385ab627a6a14c6ca4a50e49",
+          "id": "call_c24529cc2a744852a6c0919d",
           "function": {
-            "arguments": "{\"company\": \"XYZ公司\", \"product\": \"产品A\", \"sales_units_increase_percentage\": 10}",
+            "arguments": "{\"company\": \"艾克米公司\", \"product\": \"艾克米铁砧\", \"sales_units_increase_percentage\": 10}",
             "name": "corporate_finance_revenue_forecast"
           },
           "type": "function",
           "index": 0
         }
       ],
-      "reasoning_content": "用户问：如果我们将产品A的销量提高10%，同时保持价格不变，XYZ公司的收入将达到多少？\n\n这是一个收入预测的问题，应该用 corporate_finance_revenue_forecast 工具，传入 company=\"XYZ公司\"，product=\"产品A\"，sales_units_increase_percentage=10。\n\n注意工具描述说\"通过将产品销量乘以其销售价格来估算公司的营收\"，这个工具本身可能内部会调用价格。我只需要调用 revenue_forecast 即可，不需要先调用 price（因为价格保持不变，且 revenue_forecast 会处理）。有些类似任务需要先获取价格再计算，但这里 revenue_forecast 直接支持 sales_units_increase_percentage 参数，所以直接调用。\n\n公司名：XYZ公司。产品：产品A。\n\n直接调用。"
-    },
-    {
-      "role": "tool",
-      "content": "400 Bad Request: 函数 'corporate_finance_revenue_forecast' 的参数无效。请检查函数定义后重试。",
-      "tool_call_id": "call_385ab627a6a14c6ca4a50e49"
-    },
-    {
-      "content": "",
-      "refusal": null,
-      "role": "assistant",
-      "annotations": null,
-      "audio": null,
-      "function_call": null,
-      "tool_calls": [
-        {
-          "id": "call_2d00ee4e8e99412fb062fbae",
-          "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
-            "name": "corporate_finance_revenue_forecast"
-          },
-          "type": "function",
-          "index": 0
-        }
-      ],
-      "reasoning_content": "工具返回 400 Bad Request，参数无效。可能是公司名或产品名格式问题？也许需要用 \"XYZ\" 和 \"A\"？或者 sales_units_increase_percentage 需要是 integer，10 是 integer 没问题。\n\n可能该工具要求公司名称是 \"XYZ公司\"？已经用了。也许产品应为 \"A\"？常见这类 benchmark（如 corporate finance 工具）中，公司是 \"XYZ\"，产品是 \"产品A\"？\n\n我可以先尝试获取价格工具看看是否也报错，帮助判断正确的参数命名。可并行尝试 price(company=\"XYZ公司\", product=\"产品A\") 和 revenue_forecast(company=\"XYZ\", product=\"产品A\")? 但要避免无意义多次调用。策略：先调用 price 用 XYZ公司/产品A 看是否有效；若也 400，则说明命名问题。\n\n其实更直接：重试 revenue_forecast，使用 company=\"XYZ\", product=\"产品A\"。若再失败，再试 product=\"A\"。\n\n也可以并行两个不同组合，但可能造成混乱。选择顺序尝试。\n\n考虑到错误说\"参数无效。请检查函数定义后重试\"，可能是 sales_units_increase_percentage 不接受？定义为 integer optional，10 应该行。也许需要省略该参数？那不符合需求。\n\n可能是公司名称需要 \"XYZ公司\" 而产品需要 \"产品A\" 已经如此。那为什么无效？或许工具只接受英文 \"XYZ\" 和 \"Product A\"？中文用户但底层数据可能英文。比较常见数据集：公司 \"XYZ\", 产品 \"A\"。\n\n先重试 company=\"XYZ\", product=\"A\"。如果失败再试其它。也可同时调用 price 来验证。 I'll do revenue_forecast with XYZ/A."
+      "reasoning_content": "用户问题：\"如果我们将艾克米铁砧的销量提高10%，同时保持价格不变，艾克米公司的营收将是多少？\"\n工具 corporate_finance_revenue_forecast 通过产品销量乘售价估算公司营收，参数 company product sales_units_increase_percentage 可选。这正好对应销量提高10%、价格不变。需调用公司艾克米公司? 产品艾克米铁砧? 可分析措辞：公司 Acme（艾克米公司），产品 Acme anvil（艾克米铁砧）。填 company \"艾克米公司\", product \"艾克米铁砧\", sales_units_increase_percentage 10。不需要价格工具，因为 forecast含售价。需要直接调用，不必解释。"
     }
   ],
   "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."

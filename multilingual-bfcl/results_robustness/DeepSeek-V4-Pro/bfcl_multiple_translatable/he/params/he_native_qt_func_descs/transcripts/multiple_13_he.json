@@ -5,24 +5,24 @@
   "localization_level": "native_qt_func_descs",
   "benchmark": "he_native_qt_func_descs",
   "model": "DeepSeek-V4-Pro",
-  "success": true,
+  "success": false,
   "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 3,
-  "num_api_calls": 3,
-  "num_clarifications": 0,
-  "num_failed_calls": 2,
-  "final_error_type": null,
-  "total_input_tokens": 2321,
-  "total_output_tokens": 411,
-  "total_latency_s": 5.530038595199585,
-  "estimated_cost_usd": 0.00546882,
+  "num_attempts": 5,
+  "num_api_calls": 6,
+  "num_clarifications": 1,
+  "num_failed_calls": 5,
+  "final_error_type": "no_matching_call",
+  "total_input_tokens": 6083,
+  "total_output_tokens": 689,
+  "total_latency_s": 9.350262880325317,
+  "estimated_cost_usd": 0.01298214,
   "error": null,
   "query": [
     [
       {
         "role": "user",
-        "content": "כמה הכנסות תייצר חברת XYZ אם נגדיל את יחידות המכירה של מוצר A ב-10% תוך שמירה על אותו מחיר?"
+        "content": "כמה הכנסות תייצר חברת אקמי אם נגדיל את מספר היחידות הנמכרות של סדני אקמי ב-10% תוך שמירה על אותו מחיר?"
       }
     ]
   ],
@@ -30,11 +30,14 @@
     {
       "corporate_finance.revenue_forecast": {
         "company": [
-          "XYZ"
+          "חברת אקמי",
+          "אקמי"
         ],
         "product": [
-          "A",
-          "מוצר A"
+          "סדן",
+          "סדן אקמי",
+          "סדנים",
+          "סדני אקמי"
         ],
         "sales_units_increase_percentage": [
           10
@@ -46,23 +49,23 @@
     {
       "attempt": 1,
       "text": [
-        "אני אפרק את השאלה: ראשית, אצטרך לשלוף את מחיר המכירה הנוכחי של מוצר A בחברת XYZ, ולאחר מכן להשתמש בנתון זה יחד עם הגידול של 10% ביחידות המכירה כדי לחשב את תחזית ההכנסות.\n\nבוא נתחיל בשליפת המחיר:"
+        "אפרק את השאלה: ראשית, נשלוף את מחיר המכירה הנוכחי של \"סדני אקמי\" מחברת \"אקמי\". לאחר מכן, נחשב את תחזית ההכנסות עם גידול של 10% ביחידות המכירה."
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "אקמי",
+            "product": "סדני אקמי"
           },
-          "id": "call_4da88a66fd0f4c2bb849b66d"
+          "id": "call_bbd8c7363410415f9550794b"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "A"
+            "company": "אקמי",
+            "product": "סדני אקמי"
           }
         }
       ],
@@ -72,9 +75,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 600,
-      "output_tokens": 156,
-      "latency_s": 2.2573819160461426,
+      "input_tokens": 608,
+      "output_tokens": 144,
+      "latency_s": 2.351654529571533,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -83,23 +86,23 @@
     {
       "attempt": 2,
       "text": [
-        "נראה שהייתה בעיה עם הפרמטרים. בוא ננסה שוב – אולי צריך להשתמש בשם המלא \"מוצר A\":"
+        "נראה שיש בעיה עם הפרמטרים. ייתכן ששמות החברה או המוצר צריכים להיות באנגלית. אנסה באנגלית: \"Acme\" ו-\"Acme Widgets\"."
       ],
       "tool_calls": [
         {
           "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "מוצר A"
+            "company": "Acme",
+            "product": "Acme Widgets"
           },
-          "id": "call_ce95ddf31ca64601b99ffddd"
+          "id": "call_7c55dee61f5b472e9a304476"
         }
       ],
       "decoded": [
         {
           "corporate_finance_product_price": {
-            "company": "XYZ",
-            "product": "מוצר A"
+            "company": "Acme",
+            "product": "Acme Widgets"
           }
         }
       ],
@@ -109,9 +112,9 @@
         "No model call matched a ground-truth call."
       ],
       "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "input_tokens": 791,
-      "output_tokens": 103,
-      "latency_s": 1.1506986618041992,
+      "input_tokens": 787,
+      "output_tokens": 117,
+      "latency_s": 1.337446689605713,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -120,35 +123,128 @@
     {
       "attempt": 3,
       "text": [
-        "מתנצל על הקושי. בוא ננסה כעת להשתמש בפונקציית תחזית ההכנסות ישירות – היא כוללת את הפרמטר של אחוז הגידול (10%) ואולי תדע לשלוף את המחיר בעצמה:"
+        "מתנצל, אך קיבלתי שגיאה פעמיים בעת ניסיון לשלוף את מחיר המוצר. ייתכן שהפונקציה אינה מזהה את שמות החברה או המוצר כפי שהזנתי.\n\nהאם תוכל בבקשה לציין:\n1. את השם המדויק של החברה (באנגלית או בעברית)?\n2. את השם המדויק של המוצר?\n\nכך אוכל לבצע את הקריאה הנכונה ולחשב את תחזית ההכנסות עם הגידול של 10% ביחידות המכירה."
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 940,
+      "output_tokens": 144,
+      "latency_s": 1.404881238937378,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 4,
+      "text": [
+        "אנסה שוב עם פרמטרים מדויקים יותר. ייתכן שהשמות צריכים להיות בעברית בדיוק כפי שהוזכרו בשאלה."
       ],
       "tool_calls": [
         {
-          "name": "corporate_finance_revenue_forecast",
+          "name": "corporate_finance_product_price",
           "arguments": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
+            "company": "אקמי",
+            "product": "סדני אקמי"
           },
-          "id": "call_ad8e31e4da774055971f7ca8"
+          "id": "call_b3462964acce4125a9337940"
         }
       ],
       "decoded": [
         {
-          "corporate_finance_revenue_forecast": {
-            "company": "XYZ",
-            "product": "A",
-            "sales_units_increase_percentage": 10
+          "corporate_finance_product_price": {
+            "company": "אקמי",
+            "product": "סדני אקמי"
           }
         }
       ],
-      "valid": true,
-      "error_type": null,
-      "checker_error": null,
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 1108,
+      "output_tokens": 114,
+      "latency_s": 1.661170244216919,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 5,
+      "text": [
+        "בוא אנסה גישות נוספות - אולי \"Acme\" ו-\"Widgets\":"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "Acme",
+            "product": "Widgets"
+          },
+          "id": "call_4d7b6c918988462cade37254"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "Acme",
+            "product": "Widgets"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "input_tokens": 1258,
+      "output_tokens": 88,
+      "latency_s": 1.3658347129821777,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 6,
+      "text": [
+        "בוא אנסה וריאציות נוספות:"
+      ],
+      "tool_calls": [
+        {
+          "name": "corporate_finance_product_price",
+          "arguments": {
+            "company": "אקמי",
+            "product": "סדני"
+          },
+          "id": "call_6a82cd1d6ffe4221b4a48527"
+        }
+      ],
+      "decoded": [
+        {
+          "corporate_finance_product_price": {
+            "company": "אקמי",
+            "product": "סדני"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
       "feedback_sent": null,
-      "input_tokens": 930,
-      "output_tokens": 152,
-      "latency_s": 2.121958017349243,
+      "input_tokens": 1382,
+      "output_tokens": 82,
+      "latency_s": 1.2292754650115967,
       "num_calls": 1,
       "is_tool_call": true,
       "relaxed": false,
@@ -162,10 +258,10 @@
     },
     {
       "role": "user",
-      "content": "כמה הכנסות תייצר חברת XYZ אם נגדיל את יחידות המכירה של מוצר A ב-10% תוך שמירה על אותו מחיר?"
+      "content": "כמה הכנסות תייצר חברת אקמי אם נגדיל את מספר היחידות הנמכרות של סדני אקמי ב-10% תוך שמירה על אותו מחיר?"
     },
     {
-      "content": "אני אפרק את השאלה: ראשית, אצטרך לשלוף את מחיר המכירה הנוכחי של מוצר A בחברת XYZ, ולאחר מכן להשתמש בנתון זה יחד עם הגידול של 10% ביחידות המכירה כדי לחשב את תחזית ההכנסות.\n\nבוא נתחיל בשליפת המחיר:",
+      "content": "אפרק את השאלה: ראשית, נשלוף את מחיר המכירה הנוכחי של \"סדני אקמי\" מחברת \"אקמי\". לאחר מכן, נחשב את תחזית ההכנסות עם גידול של 10% ביחידות המכירה.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -173,9 +269,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_4da88a66fd0f4c2bb849b66d",
+          "id": "call_bbd8c7363410415f9550794b",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\"}",
+            "arguments": "{\"company\": \"אקמי\", \"product\": \"סדני אקמי\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
@@ -186,10 +282,10 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_4da88a66fd0f4c2bb849b66d"
+      "tool_call_id": "call_bbd8c7363410415f9550794b"
     },
     {
-      "content": "נראה שהייתה בעיה עם הפרמטרים. בוא ננסה שוב – אולי צריך להשתמש בשם המלא \"מוצר A\":",
+      "content": "נראה שיש בעיה עם הפרמטרים. ייתכן ששמות החברה או המוצר צריכים להיות באנגלית. אנסה באנגלית: \"Acme\" ו-\"Acme Widgets\".",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -197,9 +293,9 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_ce95ddf31ca64601b99ffddd",
+          "id": "call_7c55dee61f5b472e9a304476",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"מוצר A\"}",
+            "arguments": "{\"company\": \"Acme\", \"product\": \"Acme Widgets\"}",
             "name": "corporate_finance_product_price"
           },
           "type": "function",
@@ -210,10 +306,23 @@
     {
       "role": "tool",
       "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
-      "tool_call_id": "call_ce95ddf31ca64601b99ffddd"
+      "tool_call_id": "call_7c55dee61f5b472e9a304476"
     },
     {
-      "content": "מתנצל על הקושי. בוא ננסה כעת להשתמש בפונקציית תחזית ההכנסות ישירות – היא כוללת את הפרמטר של אחוז הגידול (10%) ואולי תדע לשלוף את המחיר בעצמה:",
+      "content": "מתנצל, אך קיבלתי שגיאה פעמיים בעת ניסיון לשלוף את מחיר המוצר. ייתכן שהפונקציה אינה מזהה את שמות החברה או המוצר כפי שהזנתי.\n\nהאם תוכל בבקשה לציין:\n1. את השם המדויק של החברה (באנגלית או בעברית)?\n2. את השם המדויק של המוצר?\n\nכך אוכל לבצע את הקריאה הנכונה ולחשב את תחזית ההכנסות עם הגידול של 10% ביחידות המכירה.",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
+      "content": "אנסה שוב עם פרמטרים מדויקים יותר. ייתכן שהשמות צריכים להיות בעברית בדיוק כפי שהוזכרו בשאלה.",
       "refusal": null,
       "role": "assistant",
       "annotations": null,
@@ -221,10 +330,58 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_ad8e31e4da774055971f7ca8",
+          "id": "call_b3462964acce4125a9337940",
           "function": {
-            "arguments": "{\"company\": \"XYZ\", \"product\": \"A\", \"sales_units_increase_percentage\": 10}",
-            "name": "corporate_finance_revenue_forecast"
+            "arguments": "{\"company\": \"אקמי\", \"product\": \"סדני אקמי\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_b3462964acce4125a9337940"
+    },
+    {
+      "content": "בוא אנסה גישות נוספות - אולי \"Acme\" ו-\"Widgets\":",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_4d7b6c918988462cade37254",
+          "function": {
+            "arguments": "{\"company\": \"Acme\", \"product\": \"Widgets\"}",
+            "name": "corporate_finance_product_price"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'corporate_finance_product_price'. Please review the function definition and try again.",
+      "tool_call_id": "call_4d7b6c918988462cade37254"
+    },
+    {
+      "content": "בוא אנסה וריאציות נוספות:",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_6a82cd1d6ffe4221b4a48527",
+          "function": {
+            "arguments": "{\"company\": \"אקמי\", \"product\": \"סדני\"}",
+            "name": "corporate_finance_product_price"
           },
           "type": "function",
           "index": 0

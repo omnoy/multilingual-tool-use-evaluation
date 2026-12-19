@@ -8,9 +8,26 @@ For each locale and experiment, reads
     <category>/<locale>/<locale>_<experiment>.jsonl
 Every other field, and every other line, is left byte-for-byte unchanged.
 
+With --targets, the replacements from one --source are written into other files of
+the same locale instead (e.g. derived benchmarks that differ from their base only in
+function descriptions / language cues). --source is either an experiment, whose
+<locale>_<source>_specific_entries.jsonl is used, or "en", meaning the English
+baseline (en/en_baseline.jsonl), matched by source_id, for the ids the specific-entries
+files hold.
+
 Usage:
+    # Each experiment from its own specific-entries file:
     python scripts/benchmark_construction/apply_specific_entries.py \
         --category bfcl_multiple_translatable --locales de zh tr he
+
+    # Derived native-query files from the native_query_native_target translation:
+    python scripts/benchmark_construction/apply_specific_entries.py --locales de zh tr he \
+        --source native_query_native_target \
+        --targets native_qt_lang_hints native_qt_all_cues native_qt_func_descs
+
+    # English-query derived files from the English baseline:
+    python scripts/benchmark_construction/apply_specific_entries.py --locales zh tr \
+        --source en --targets native_query_func_descs
 """
 
 from __future__ import annotations
@@ -28,13 +45,32 @@ FIELDS = ("messages", "ground_truth")
 SUFFIX = "_specific_entries"
 
 
-def apply(target: Path, specific: Path, dry_run: bool) -> int:
-    replacements = {}
-    for line in specific.read_text(encoding="utf-8").splitlines():
+def load_by_id(path: Path) -> dict[str, dict]:
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             rec = json.loads(line)
-            replacements[rec["id"]] = rec
+            out[rec["id"]] = rec
+    return out
 
+
+def english_replacements(category: str, locale: str) -> dict[str, dict]:
+    """English-baseline records keyed by <id>_<locale>, for the ids the
+    specific-entries files of this locale hold."""
+    folder = BENCHMARKS_ROOT / category / locale
+    ids: set[str] = set()
+    for spec in folder.glob(f"{locale}_*{SUFFIX}.jsonl"):
+        ids |= {rec.get("source_id", "") for rec in load_by_id(spec).values()}
+    if not ids:
+        sys.exit(f"ERROR: no {SUFFIX} files in {folder} to take entry ids from.")
+    english = load_by_id(BENCHMARKS_ROOT / category / "en" / "en_baseline.jsonl")
+    missing = ids - set(english)
+    if missing:
+        sys.exit(f"ERROR: id(s) not in the English baseline: {', '.join(sorted(missing))}")
+    return {f"{eid}_{locale}": english[eid] for eid in ids}
+
+
+def apply(target: Path, replacements: dict[str, dict], label: str, dry_run: bool) -> int:
     lines = target.read_text(encoding="utf-8").splitlines(keepends=True)
     found: set[str] = set()
     for i, line in enumerate(lines):
@@ -46,7 +82,7 @@ def apply(target: Path, specific: Path, dry_run: bool) -> int:
             continue
         for field in FIELDS:
             if field not in new:
-                sys.exit(f"ERROR: {specific.name}: {entry['id']} has no {field!r}.")
+                sys.exit(f"ERROR: {label}: {entry['id']} has no {field!r}.")
             entry[field] = new[field]
         ending = "\n" if line.endswith("\n") else ""
         lines[i] = json.dumps(entry, ensure_ascii=False) + ending
@@ -59,7 +95,7 @@ def apply(target: Path, specific: Path, dry_run: bool) -> int:
     if not dry_run:
         target.write_text("".join(lines), encoding="utf-8", newline="")
     print(f"[{'dry' if dry_run else 'ok'}] {target.relative_to(BENCHMARKS_ROOT)}: "
-          f"replaced {', '.join(sorted(found))}")
+          f"replaced {', '.join(sorted(found))} (from {label})")
     return len(found)
 
 
@@ -67,22 +103,44 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--category", default="bfcl_multiple_translatable")
     parser.add_argument("--locales", nargs="+", default=["de", "zh", "tr", "he"])
-    parser.add_argument("--experiments", nargs="+", default=list(EXPERIMENTS))
+    parser.add_argument("--experiments", nargs="+", default=list(EXPERIMENTS),
+                        help="Without --targets: experiments to patch, each from its own "
+                             "specific-entries file.")
+    parser.add_argument("--source", default=None,
+                        help="With --targets: experiment whose specific-entries file "
+                             "supplies the values, or 'en' for the English baseline.")
+    parser.add_argument("--targets", nargs="+", default=None,
+                        help="Experiments (file stems after '<locale>_') to patch from --source.")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if bool(args.source) != bool(args.targets):
+        parser.error("--source and --targets go together.")
 
     total = 0
     for locale in args.locales:
-        for exp in args.experiments:
-            folder = BENCHMARKS_ROOT / args.category / locale
-            target = folder / f"{locale}_{exp}.jsonl"
-            specific = folder / f"{locale}_{exp}{SUFFIX}.jsonl"
-            if not specific.exists():
-                print(f"[skip] {specific.relative_to(BENCHMARKS_ROOT)} not found")
-                continue
+        folder = BENCHMARKS_ROOT / args.category / locale
+        if args.targets:
+            if args.source == "en":
+                replacements, label = english_replacements(args.category, locale), "en_baseline"
+            else:
+                specific = folder / f"{locale}_{args.source}{SUFFIX}.jsonl"
+                if not specific.exists():
+                    sys.exit(f"ERROR: {specific} not found.")
+                replacements, label = load_by_id(specific), specific.name
+            pairs = [(folder / f"{locale}_{t}.jsonl", replacements, label) for t in args.targets]
+        else:
+            pairs = []
+            for exp in args.experiments:
+                specific = folder / f"{locale}_{exp}{SUFFIX}.jsonl"
+                if not specific.exists():
+                    print(f"[skip] {specific.relative_to(BENCHMARKS_ROOT)} not found")
+                    continue
+                pairs.append((folder / f"{locale}_{exp}.jsonl", load_by_id(specific), specific.name))
+        for target, replacements, label in pairs:
             if not target.exists():
-                sys.exit(f"ERROR: {target} not found.")
-            total += apply(target, specific, args.dry_run)
+                print(f"[skip] {target.relative_to(BENCHMARKS_ROOT)} not found")
+                continue
+            total += apply(target, replacements, label, args.dry_run)
     print(f"Total entries replaced: {total}")
 
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmark review</title>
-<meta name="claude:search" content="A review tool for translated tool-calling benchmark entries. A native speaker reads each translated query beside its English source, corrects the wording, ground-truth argument values and function descriptions, or marks the entry for removal, and fixes the wording of a second English-target version of the same query in a middle column, then moves on. Progress is saved per reviewer and can be exported as a CSV, like an annotation or labeling tool.">
+<meta name="claude:search" content="A review tool for translated tool-calling benchmark entries. A native speaker reads each translated query beside its English source, corrects the wording and ground-truth argument values, leaves notes on the translation, and fixes the wording of a second English-target version of the same query in a middle column, then moves on. Progress is saved per reviewer and can be exported as a CSV, like an annotation or labeling tool.">
 <style>
 :root {
   color-scheme: light dark;
@@ -197,9 +197,9 @@ nav.bottom #jump { max-width:320px; }
       <li><b>Ground truth.</b> Check every argument value. Text values in your language (names, places, phrases) should be what a native speaker would expect.
         Add other acceptable forms (spellings, synonyms) with <b>+ Add value</b>, and delete values that are wrong with ✕.
         An empty value <code>""</code> means the argument may be left out.</li>
-      <li><b>Descriptions.</b> If function or parameter descriptions are translated, fix any that read badly.</li>
+      <li><b>Translation notes.</b> You don't need to edit function or parameter descriptions. If anything about the translation (descriptions included) reads badly, write it in <b>Translation notes</b>.</li>
       <li><b>Column ②</b> appears only when that version's query differs from column ①'s (otherwise your query fixes in ① count for both). Check that query too and fix its wording. If it should read exactly like your corrected query in column ①, click <b>Copy from ①</b>.</li>
-      <li>If an entry cannot work in your language at all, click <b>Remove entry</b>. Use <b>Notes</b> for anything you are unsure about.</li>
+      <li>Use <b>Notes</b> for anything else you are unsure about.</li>
       <li>Click <b>Next →</b> (or Ctrl+Enter). Moving on marks the entry as reviewed; an entry with no edits counts as OK.</li>
     </ol>
     <p class="muted" id="saveNote">Your work saves automatically to this page as you go, so you can stop and come back later from any device signed in to the same Claude account.
@@ -208,7 +208,7 @@ nav.bottom #jump { max-width:320px; }
 
   <section class="card owner" id="ownerPanel" hidden>
     <h2>Collected reviews</h2>
-    <p class="muted">Only you, the owner, see this panel. One row per reviewer and file. Download or copy a CSV in the same format as <code>benchmark_review.html</code> writes.</p>
+    <p class="muted">Only you, the owner, see this panel. One row per reviewer and file. Download or copy a CSV in the same format as <code>benchmark_review.html</code> writes, plus a <code>translation_notes</code> column.</p>
     <div id="ownerBody" class="scroll"></div>
     <p><button id="ownerRefresh">Refresh</button></p>
   </section>
@@ -235,10 +235,10 @@ nav.bottom #jump { max-width:320px; }
           <h2>Ground truth</h2>
           <div id="gt"></div>
         </div>
-        <div class="card">
-          <h2>Function &amp; parameter descriptions</h2>
-          <div id="funcDescs"></div>
-        </div>
+      </div>
+      <div class="card notes">
+        <h2>Translation notes</h2>
+        <textarea id="tnotes" dir="auto" placeholder="Optional: problems with the translation, e.g. a function or parameter description that reads badly"></textarea>
       </div>
       <div class="card notes">
         <h2>Notes</h2>
@@ -279,7 +279,6 @@ nav.bottom #jump { max-width:320px; }
   <select id="jump" aria-label="Jump to entry"></select>
   <button id="nextBtn" class="primary">Next →</button>
   <button id="nextUntaggedBtn">Next untagged ⇥</button>
-  <button id="removeBtn" class="danger">Remove entry</button>
   <button id="resetBtn">Reset entry</button>
   <button id="untagBtn">Untag</button>
   <button id="saveBtn">Save now</button>
@@ -353,8 +352,8 @@ function lsSet(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } 
 
 // ---------- CSV (identical columns to benchmark_review.html) ----------
 const CSV_COLS = ["id", "source_id", "file", "tagged_at", "entry_removed", "has_changes", "query_changes", "function_desc_changes", "param_desc_changes", "removed_defaults", "enum_changes",
-  "removed_values", "added_values", "removed_params", "added_params", "final_ground_truth", "notes"];
-const CMP_COLS = ["entry_removed", "query_changes", "function_desc_changes", "param_desc_changes", "removed_defaults", "enum_changes", "final_ground_truth", "notes"];
+  "removed_values", "added_values", "removed_params", "added_params", "final_ground_truth", "notes", "translation_notes"];
+const CMP_COLS = ["entry_removed", "query_changes", "function_desc_changes", "param_desc_changes", "removed_defaults", "enum_changes", "final_ground_truth", "notes", "translation_notes"];
 function csvCell(v) { const s = v == null ? "" : String(v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 function toCSV(rows) { return "﻿" + [CSV_COLS.join(","), ...rows.map(r => CSV_COLS.map(c => csvCell(r[c])).join(","))].join("\r\n") + "\r\n"; }
 const rowSame = (a, b) => !!a && !!b && CMP_COLS.every(k => (a[k] || "") === (b[k] || ""));
@@ -537,7 +536,10 @@ function openEntry(i) {
   if (row) {
     work.removed = row.entry_removed === "true";
     work.notes = row.notes || "";
-    try { if (row.final_ground_truth) work.gt = JSON.parse(row.final_ground_truth); } catch {}
+    work.tnotes = row.translation_notes || "";
+    // Restore the saved ground truth only if the reviewer edited it; otherwise show the file's current values.
+    const gtEdited = row.removed_values || row.added_values || row.removed_params || row.added_params;
+    try { if (gtEdited && row.final_ground_truth) work.gt = JSON.parse(row.final_ground_truth); } catch {}
     try { for (const qc of JSON.parse(row.query_changes || "[]")) if (work.messages[qc.index]) work.messages[qc.index].content = qc.new; } catch {}
     try { for (const fc of JSON.parse(row.function_desc_changes || "[]")) if (fc.name in work.funcDescs) work.funcDescs[fc.name] = fc.new; } catch {}
     try { for (const pc of JSON.parse(row.param_desc_changes || "[]")) if (work.paramDescs[pc.function] && pc.param in work.paramDescs[pc.function]) work.paramDescs[pc.function][pc.param] = pc.new; } catch {}
@@ -567,9 +569,9 @@ function buildQRow() {
   return { id: d.qe.id, source_id: d.qe.source_id || "", file: cur.q.file.path, tagged_at: new Date().toISOString(),
     entry_removed: "false", has_changes: d.ch.length ? "true" : "false", query_changes: d.ch.length ? JSON.stringify(d.ch) : "",
     function_desc_changes: "", param_desc_changes: "", removed_defaults: "", enum_changes: "", removed_values: "", added_values: "",
-    removed_params: "", added_params: "", final_ground_truth: JSON.stringify(d.qe.ground_truth || []), notes: "" };
+    removed_params: "", added_params: "", final_ground_truth: JSON.stringify(d.qe.ground_truth || []), notes: "", translation_notes: "" };
 }
-const hasEdits = () => computeDiff().has || work.removed || !!work.notes || !!(qDiff() && qDiff().ch.length);
+const hasEdits = () => computeDiff().has || work.removed || !!work.notes || !!work.tnotes || !!(qDiff() && qDiff().ch.length);
 function renderQ() {
   const box = $("qMessages"), gtBox = $("qGt");
   box.innerHTML = ""; gtBox.innerHTML = "";
@@ -617,7 +619,7 @@ function freshWork(e) {
   const qe = qEntryFor(e);
   return {
     q: qe ? clone(userMessages(qe)) : [],
-    removed: false, notes: "", messages: clone(userMessages(e)), gt: clone(e.ground_truth || []), invalid: new Set(), removedDefaults: new Set(), enumEdits: {},
+    removed: false, notes: "", tnotes: "", messages: clone(userMessages(e)), gt: clone(e.ground_truth || []), invalid: new Set(), removedDefaults: new Set(), enumEdits: {},
     funcDescs: Object.fromEntries((e.function || []).map(f => [f.name, f.description || ""])),
     paramDescs: Object.fromEntries((e.function || []).map(f => [f.name,
       Object.fromEntries(Object.entries(paramProps(f)).map(([p, s]) => [p, (s && s.description) || ""]))])),
@@ -684,7 +686,7 @@ function buildRow() {
     entry_removed: work.removed ? "true" : "false", has_changes: d.has || work.removed ? "true" : "false",
     query_changes: j(d.query_changes), function_desc_changes: j(d.function_desc_changes), param_desc_changes: j(d.param_desc_changes), removed_defaults: j(d.removed_defaults), enum_changes: j(d.enum_changes), removed_values: j(d.removed), added_values: j(d.added),
     removed_params: j(d.removedParams), added_params: j(d.addedParams),
-    final_ground_truth: JSON.stringify(work.gt), notes: work.notes,
+    final_ground_truth: JSON.stringify(work.gt), notes: work.notes, translation_notes: work.tnotes,
   };
 }
 
@@ -724,17 +726,15 @@ function render() {
   st.className = "tag " + (!row ? "" : row.entry_removed === "true" ? "rm" : row.has_changes === "true" ? "chg" : "ok");
   st.textContent = !row ? "untagged" : row.entry_removed === "true" ? "tagged · removed" : row.has_changes === "true" ? "tagged · changed" : "tagged · OK";
   $("entryWrap").classList.toggle("is-removed", work.removed);
-  $("removeBtn").classList.toggle("on", work.removed);
-  $("removeBtn").textContent = work.removed ? "Entry removed (undo)" : "Remove entry";
   $("untagBtn").disabled = !row;
   $("prevBtn").disabled = cur.idx === 0;
   $("nextBtn").disabled = cur.idx === cur.entries.length - 1;
   $("notes").value = work.notes;
+  $("tnotes").value = work.tnotes;
   pdescEditors = new Map();
   renderMessages();
   renderQ();
   renderGT();
-  renderFuncDescs();
   renderRef();
   renderSummary();
   updateCounter();
@@ -778,20 +778,13 @@ function enParamSchema(fn, p) {
   const f = en && (en.function || []).find(x => x.name === fn);
   return paramProps(f)[p];
 }
-// Editable parameter description + schema default (with remove/restore).
-function paramDescEditor(fn, p, sp, enP, label) {
+// Read-only parameter description + schema default (with remove/restore).
+function paramDescEditor(fn, p, sp, enP) {
   const po = (sp && sp.description) || "";
   const k = pkey(fn, p);
   const wrap = el("div", { class: "msg pdesc-ed" });
-  const ta = el("textarea", { dir: "auto", rows: Math.min(4, Math.max(1, Math.ceil(po.length / 90))), placeholder: "(no description)" });
-  const porig = el("div", { class: "orig" });
   const dfl = el("div", { class: "dflt" });
-  const cur_ = () => (work.paramDescs[fn] && work.paramDescs[fn][p] !== undefined) ? work.paramDescs[fn][p] : po;
   const refresh = () => {
-    const v = cur_();
-    if (ta.value !== v) ta.value = v;
-    wrap.classList.toggle("changed", v !== po);
-    porig.textContent = v !== po ? "Original: " + po : "";
     dfl.innerHTML = "";
     if (sp && sp.default !== undefined) {
       const removed = work.removedDefaults.has(k);
@@ -804,12 +797,7 @@ function paramDescEditor(fn, p, sp, enP, label) {
         } }, removed ? "restore default" : "remove default"));
     }
   };
-  const set = v => { (work.paramDescs[fn] ||= {})[p] = v; notifyParam(k); renderSummary(); };
-  ta.addEventListener("input", () => set(ta.value));
-  const revert = el("button", { class: "icon", title: "Revert description to original", onclick: () => set(po) }, "↺");
-  if (label) wrap.append(el("div", { class: "role" }, label, revert), ta);
-  else wrap.append(el("div", { class: "pdesc-row" }, ta, revert));
-  wrap.append(porig);
+  wrap.append(el("div", { class: "fn-desc", dir: "auto", style: "margin:0" }, po || "(no description)"));
   if (enP && (enP.description || "") !== po) wrap.append(el("div", { class: "orig" }, "English: " + (enP.description || "")));
   wrap.append(dfl);
   if (!pdescEditors.has(k)) pdescEditors.set(k, new Map());
@@ -818,8 +806,8 @@ function paramDescEditor(fn, p, sp, enP, label) {
   return wrap;
 }
 
-function renderFuncDescs() {
-  const box = $("funcDescs"); box.innerHTML = "";
+function unusedRenderFuncDescs() {
+  const box = $("funcDescs"); if (!box) return; box.innerHTML = "";
   const e = cur.entries[cur.idx];
   const sid = e.source_id || e.id.replace(/_(he|de|zh|[a-z]{2})$/, "");
   const en = cur.en.get(sid);
@@ -943,7 +931,7 @@ function renderParam(ci, fn, p, schema, origVals) {
     el("span", { class: "spacer" }),
     el("button", { class: "icon danger", title: "Delete this parameter from the ground truth", onclick: () => { delete work.gt[ci][fn][p]; renderGT(); renderSummary(); } }, "delete param"));
   box.append(head);
-  if (ps) box.append(paramDescEditor(fn, p, ps, enParamSchema(fn, p), null));
+  if (ps) box.append(paramDescEditor(fn, p, ps, enParamSchema(fn, p)));
 
   const schemaEi = enumInfo(ps);
   // Effective enums after the reviewer's edits (null = enum removed).
@@ -1291,7 +1279,6 @@ $("nextUntaggedBtn").addEventListener("click", () => {
   for (let k = 1; k <= n; k++) { const i = (cur.idx + k) % n; if (!cur.rows.has(cur.entries[i].id)) return go(i); }
   tell("All entries in this file are reviewed. Thank you!");
 });
-$("removeBtn").addEventListener("click", () => { work.removed = !work.removed; $("entryWrap").classList.toggle("is-removed", work.removed); $("removeBtn").classList.toggle("on", work.removed); $("removeBtn").textContent = work.removed ? "Entry removed (undo)" : "Remove entry"; renderSummary(); });
 $("resetBtn").addEventListener("click", async () => {
   if (!(await ask("Discard all edits to this entry and restore the original query and ground truth?", { ok: "Reset" }))) return;
   work = freshWork(cur.entries[cur.idx]);
@@ -1310,6 +1297,7 @@ $("untagBtn").addEventListener("click", async () => {
 });
 $("saveBtn").addEventListener("click", async () => { clearTimeout(autoTimer); if (await commitCurrent()) refreshMeta(); });
 $("notes").addEventListener("input", ev => { work.notes = ev.target.value; });
+$("tnotes").addEventListener("input", ev => { work.tnotes = ev.target.value; });
 document.addEventListener("keydown", ev => {
   if (!cur || $("editCol").hidden || !$("dlg").hidden || !(ev.ctrlKey || ev.metaKey) || ev.key !== "Enter") return;
   ev.preventDefault();

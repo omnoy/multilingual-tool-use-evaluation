@@ -2,15 +2,16 @@
 
 An experiment name is "<lang><suffix>", where <lang> is a 2-letter code optionally with a region
 (he, de, zh-CN) and <suffix> is the level, e.g. "_native_qt_max_context". This script maps old
-suffixes to new ones, keeping the language and an optional trailing "_shuffled":
+suffixes to new ones, keeping the language and anything after the suffix ("_shuffled", "_old", ...):
 
-    he_native_qt_max_context           -> he_native_qt_all_cues
-    he_native_qt_max_context_shuffled  -> he_native_qt_all_cues_shuffled
-    native_qt_max_context              -> native_qt_all_cues   (bare experiment name, e.g. in
-                                                                experiment_names.py)
+    he_native_qt_all_cues           -> he_l2_qt_all_cues
+    he_native_qt_all_cues_shuffled  -> he_l2_qt_all_cues_shuffled
+    he_native_qt_all_cues_old       -> he_l2_qt_all_cues_old
+    native_qt_all_cues              -> l2_qt_all_cues   (bare experiment name, e.g. in
+                                                         experiment_names.py)
 
 The mapping is RENAMES below; override it on the command line with one or more
-`--map OLD_SUFFIX:NEW_SUFFIX` (e.g. --map _native_qt_max_context:_native_qt_all_cues).
+`--map OLD_SUFFIX:NEW_SUFFIX` (e.g. --map _native_qt_all_cues:_l2_qt_all_cues).
 
 Past renames done with earlier versions of this script (for reference):
     bfcl_multiple[_fixed_desc[_gt]]    -> bfcl_multiple_translatable[...]
@@ -21,12 +22,13 @@ Past renames done with earlier versions of this script (for reference):
     <lang>_translatable_full_lang_desc -> <lang>_native_qt_lang_hints
     <lang>_translatable_full_full_full -> <lang>_native_qt_max_context
     <lang>_translatable_func_desc      -> <lang>_native_query_func_descs
+    <lang>_native_qt_max_context       -> <lang>_native_qt_all_cues
 
 Applied to file CONTENTS (text files) and to file/folder NAMES, across the whole repo
 (data/, results_robustness/, old/ folders, scripts, analysis gui, ...). Skips .git, virtualenvs,
-IDE folders and caches. Names are matched as whole tokens only (no letter/digit right before the
-language code, nothing but an optional "_shuffled" after the suffix), so e.g.
-`he_native_qt_max_context_v2` is untouched. Running it twice is a no-op as long as no new suffix
+IDE folders and caches. A name must not have a letter/digit directly before or after it; "_" is
+allowed on both sides, so `_native_qt_all_cues` and `he_native_qt_all_cues_old` are renamed too.
+Running it twice is a no-op as long as no new suffix
 is also an old one (checked at startup).
 
 Code that builds names on the fly (f"{lang}_native_qt_{level}") is not fixed by this script and
@@ -59,23 +61,28 @@ TEXT_NAMES = {".gitignore", "Makefile"}
 
 # Old level suffix -> new level suffix (both include the leading underscore).
 RENAMES: dict[str, str] = {
-    "_native_qt_max_context": "_native_qt_all_cues",
+    "_native_query_native_target": "_l2_query_l2_target",
+    "_native_query_eng_target": "_l2_query_eng_target",
+    "_native_qt_func_descs": "_l2_qt_transl_tool_descs",
+    "_native_query_func_descs": "_baseline_l2_transl_tool_descs",
+    "_native_qt_lang_hints": "_l2_qt_lang_inds",
+    "_native_qt_all_cues": "_l2_qt_all_cues",
 }
 
 LANG = r"[a-z]{2}(?:-[A-Za-z]{2,4})?"
-# Right boundary: end of token, or a kept "_shuffled" suffix.
-END = r"(?=(?:_shuffled)?(?![A-Za-z0-9_]))"
+# Right boundary: end of token, or a kept "_..." suffix (_shuffled, _old, _specific_entries).
+END = r"(?![A-Za-z0-9])"
 
 
 class Renamer:
     def __init__(self, mapping: dict[str, str]):
         self.mapping = mapping
         # Longest first so a longer suffix wins over a prefix of it. Keys are matched without
-        # their leading "_", either after "<lang>_" or as a bare token (e.g. "native_qt_max_context"
+        # their leading "_", either after "<lang>_" or as a bare token (e.g. "native_qt_all_cues"
         # in experiment_names.py).
         alts = "|".join(re.escape(k[1:]) for k in sorted(mapping, key=len, reverse=True))
         self.regex = re.compile(
-            rf"(?:(?<![A-Za-z0-9])(?P<lang>{LANG})_|(?<![A-Za-z0-9_]))(?P<level>{alts}){END}"
+            rf"(?:(?<![A-Za-z0-9])(?P<lang>{LANG})_|(?<![A-Za-z0-9]))(?P<level>{alts}){END}"
         )
 
     def might_match(self, text: str) -> bool:
@@ -121,7 +128,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, default=REPO_ROOT)
     ap.add_argument("--map", action="append", default=[], metavar="OLD:NEW",
-                    help="Suffix rename, e.g. _native_qt_max_context:_native_qt_all_cues. "
+                    help="Suffix rename, e.g. _native_qt_all_cues:_l2_qt_all_cues. "
                          "Repeatable; replaces the built-in RENAMES when given.")
     ap.add_argument("--apply", action="store_true", help="Actually perform the changes (default: dry run).")
     ap.add_argument("--verbose", "-v", action="store_true", help="List every affected file and rename.")
@@ -234,12 +241,25 @@ def main() -> int:
         print("\nDry run only. Re-run with --apply to perform these changes.")
         return 0
 
+    # A file open in another program (e.g. Excel) is skipped and reported; re-run once it is closed.
+    locked: list[Path] = []
     for p in content_edits:
         raw = p.read_bytes().decode("utf-8")  # bytes round-trip keeps line endings
-        p.write_bytes(rename(raw).encode("utf-8"))
+        try:
+            p.write_bytes(rename(raw).encode("utf-8"))
+        except PermissionError:
+            locked.append(p)
     for s, t in renames:
-        s.rename(t)
-    print(f"\nDone: edited {len(content_edits)} file(s), renamed {len(renames)} path(s).")
+        try:
+            s.rename(t)
+        except PermissionError:
+            locked.append(s)
+    print(f"\nDone: {len(content_edits)} file(s) to edit, {len(renames)} path(s) to rename, {len(locked)} skipped.")
+    if locked:
+        print("Skipped because they are locked by another program (close it and re-run):")
+        for p in locked:
+            print(f"    {p.relative_to(root)}")
+        return 1
     return 0
 
 

@@ -4,20 +4,20 @@ build_native_all_cues.py — build the "all_cues" benchmark variation.
 Combines three existing variations of a benchmark into the condition carrying the
 maximum steering signal (no API calls — pure deterministic merge):
 
-  - user QUERY + ground truth            <- <locale>_native_query_native_target.jsonl
-  - function/parameter DESCRIPTIONS      <- <locale>_native_qt_func_descs.jsonl
-  - language descriptor on NL parameters <- <locale>_native_qt_lang_hints.jsonl
+  - user QUERY + ground truth            <- <locale>_l2_query_l2_target.jsonl
+  - function/parameter DESCRIPTIONS      <- <locale>_l2_qt_transl_tool_descs.jsonl
+  - language descriptor on NL parameters <- <locale>_l2_qt_lang_inds.jsonl
 
 The descriptor is localized into the target language: e.g. for Hebrew the English
 "Languages: Hebrew." becomes "שפות: עברית.". Which parameters get a
-descriptor (and which languages it lists) is read from the native_qt_lang_hints file,
+descriptor (and which languages it lists) is read from the l2_qt_lang_inds file,
 so the tagging is exactly the one used there.
 
 All three sources must exist and share the same ids and function structure
 (ignoring descriptions); any mismatch raises an error.
 
 Output:
-  data/benchmarks/<benchmark>/<locale>/<locale>_native_qt_all_cues.jsonl
+  data/benchmarks/<benchmark>/<locale>/<locale>_l2_qt_all_cues.jsonl
 
 Usage:
     python scripts/build_native_all_cues.py --benchmark bfcl_multiple_translatable --locale he
@@ -39,10 +39,10 @@ sys.path.insert(0, str(PACKAGE_ROOT / "src"))
 
 from multilingual_bfcl.experiment_names import experiment_stem  # noqa: E402
 
-QUERY_TARGET_EXP = "native_query_native_target"
-FUNC_DESCS_EXP = "native_qt_func_descs"
-LANG_HINTS_EXP = "native_qt_lang_hints"
-OUTPUT_EXP = "native_qt_all_cues"  # also the stored localization_level
+QUERY_TARGET_EXP = "l2_query_l2_target"
+FUNC_DESCS_EXP = "l2_qt_transl_tool_descs"
+LANG_HINTS_EXP = "l2_qt_lang_inds"
+OUTPUT_EXP = "l2_qt_all_cues"  # also the stored localization_level
 
 # Matches the English descriptor appended by translator.add_language_descriptors_to_entry.
 HINT_RE = re.compile(r"\s*Languages: ([^.]+)\.$")
@@ -119,7 +119,7 @@ def localize_hint(english_languages: str, locale: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build the native_qt_all_cues variation (translated query + translated "
+        description="Build the l2_qt_all_cues variation (translated query + translated "
                     "function descriptions + localized language descriptors).",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )

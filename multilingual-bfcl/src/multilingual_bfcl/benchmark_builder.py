@@ -10,7 +10,7 @@ Input/output live under data/benchmarks/<category>/, one folder per locale.
 Each JSONL entry carries its own `ground_truth` (no separate possible_answer/):
   - source file : <source>, relative to the category (default en/en_baseline.jsonl)
   - output file : <locale>/<locale><rest>_<level>.jsonl
-                  (e.g. en/en_baseline.jsonl -> he/he_native_query_native_target.jsonl)
+                  (e.g. en/en_baseline.jsonl -> he/he_l2_query_l2_target.jsonl)
 
 Levels (see translator.LocalizationLevel):
   - query : translate only the user query; ground truth left unchanged.
@@ -103,7 +103,7 @@ def output_path(category: str, source: str, locale_code: str, suffix: str) -> Pa
     """Map a source file to its translated counterpart under <category>/<locale>/.
 
     en/en_baseline.jsonl -> <locale>/<locale>_<experiment>.jsonl   (see experiment_names;
-                            e.g. suffix "full" -> he_native_query_native_target.jsonl)
+                            e.g. suffix "full" -> he_l2_query_l2_target.jsonl)
     en/en_<other>.jsonl  -> <locale>/<locale>_<other>_<suffix>.jsonl
     anything else        -> <locale>/<stem>_<locale>_<suffix>.jsonl
 
@@ -457,7 +457,7 @@ def add_language_descriptors_file(source: Path, suffix: str = "langdesc") -> Pat
     """Read a built benchmark .jsonl, append language descriptors, write a new file.
 
     The output is written next to the source as `<stem>_<suffix><ext>` (e.g.
-    he_native_query_native_target.jsonl -> he_native_qt_lang_hints.jsonl), preserving
+    he_l2_query_l2_target.jsonl -> he_l2_qt_lang_inds.jsonl), preserving
     input order. Returns the output path.
     """
     if not source.exists():

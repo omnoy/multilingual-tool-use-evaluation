@@ -1,0 +1,175 @@
+{
+  "id": "multiple_186_tr",
+  "source_id": "multiple_186",
+  "locale": "tr",
+  "localization_level": "l2_query_eng_target",
+  "benchmark": "tr_l2_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 1043,
+  "total_output_tokens": 494,
+  "total_latency_s": 6.154546737670898,
+  "estimated_cost_usd": 0.0080799,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "Bana hazırlama süresi 30 dakikanın altında olan vegan bir browni tarifi bul."
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "find_recipe": {
+        "dietary_restrictions": [
+          "vegan"
+        ],
+        "recipe_type": [
+          "Brownies",
+          "brownie"
+        ],
+        "time": [
+          30
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "find_recipe",
+          "arguments": {
+            "dietary_restrictions": "vegan",
+            "recipe_type": "brownie",
+            "time": 29
+          },
+          "id": "call_24918b6f72114b1e86174a45"
+        }
+      ],
+      "decoded": [
+        {
+          "find_recipe": {
+            "dietary_restrictions": "vegan",
+            "recipe_type": "brownie",
+            "time": 29
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "input_tokens": 379,
+      "output_tokens": 228,
+      "latency_s": 3.1268458366394043,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "find_recipe",
+          "arguments": {
+            "dietary_restrictions": "vegan",
+            "recipe_type": "brownie",
+            "time": 30
+          },
+          "id": "call_f599412d722f4318b5c7cc51"
+        }
+      ],
+      "decoded": [
+        {
+          "find_recipe": {
+            "dietary_restrictions": "vegan",
+            "recipe_type": "brownie",
+            "time": 30
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 664,
+      "output_tokens": 266,
+      "latency_s": 3.027700901031494,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "Bana hazırlama süresi 30 dakikanın altında olan vegan bir browni tarifi bul."
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_24918b6f72114b1e86174a45",
+          "function": {
+            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownie\", \"time\": 29}",
+            "name": "find_recipe"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need respond Turkish request with correct function call exactly tool. Should find recipe dietary vegan recipe type brownie time under 30. Should choose time integer likely 29 or 30? User: \"Bana hazırlama süresi 30 dakikanın altında olan vegan bir browni tarifi bul.\" Find vegan brownie recipe prep under 30 min. Tool find_recipe(dietary_restrictions string, recipe_type string, time integer). I'll call. Time perhaps 29 to strictly under 30. dietary \"vegan\", recipe_type \"brownie\", time 29. Could time be 30 conventional max, but strict below means 29. Should have exact function call no prose."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'find_recipe'. Please review the function definition and try again.",
+      "tool_call_id": "call_24918b6f72114b1e86174a45"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f599412d722f4318b5c7cc51",
+          "function": {
+            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownie\", \"time\": 30}",
+            "name": "find_recipe"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I got bad request. Perhaps retry time 30, perhaps valid categories? I'll call with likely dietary_restrictions \"vegan\", recipe_type \"dessert\", time 30? But user explicitly brownie; likely tool expects exact \"brownie\" but time integer? Already. Could be typo tool implementation? Should review definitions: all required, time integer. I supplied. Why 400? Could be backend expects time 30 and type \"brownie\" or \"brownies\". Perhaps time values 15/30/60? \"hazırlama süresi 30 dakikanın altında\" parameters dietary \"vegan\", recipe_type \"browni\", time 30? Turkish browni vs brownie. Should make best retry. Could be hidden tool schema checking `time` allowed 30? I should use 30 standard and recipe_type \"brownie\". Retry 30."
+    }
+  ],
+  "system_prompt": "The user will write in Turkish. Understand the request in Turkish and respond with the correct function call exactly as specified in the tool definitions."
+}

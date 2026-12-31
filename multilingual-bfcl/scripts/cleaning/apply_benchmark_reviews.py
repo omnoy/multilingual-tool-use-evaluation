@@ -9,16 +9,16 @@ Input
 
 Which files a review CSV is applied to
   <stem>.review.csv always applies to <lang>/<stem>.jsonl. When <stem> is the
-  native_query_native_target experiment (level "full", e.g. he_native_query_native_target)
+  l2_query_l2_target experiment (level "full", e.g. he_l2_query_l2_target)
   it is also applied to the variants built from it:
 
-    <lang>_native_qt_lang_hints   everything; edited descriptions keep the appended
+    <lang>_l2_qt_lang_inds   everything; edited descriptions keep the appended
                        " Languages: English, Hebrew." descriptor
-    <lang>_native_qt_func_descs   everything EXCEPT function/parameter description text (those
+    <lang>_l2_qt_transl_tool_descs   everything EXCEPT function/parameter description text (those
                        are translated there); defaults and enums ARE changed, because
                        build_native_all_cues.py requires func_desc and lang_desc to have
                        identical function structure
-    <lang>_native_qt_all_cues  is NOT written: rebuild it afterwards with
+    <lang>_l2_qt_all_cues  is NOT written: rebuild it afterwards with
                        build_native_all_cues.py --benchmark <output-benchmark>
 
   English edits (en_<stem>.review.csv, e.g. en_baseline.review.csv, made in the page's
@@ -83,10 +83,10 @@ REVIEWS_ROOT = DATA_ROOT / "benchmark_reviews"
 # Appended by add_language_hints.py, e.g. " Languages: English, Hebrew."
 LANG_SUFFIX_RE = re.compile(r"( Languages?: [^.]*\.)$")
 
-# variant built on a level-"full" file (e.g. he_native_query_native_target) -> mode.
-# derived_stem() maps (stem, "lang_desc") -> <lang>_native_qt_lang_hints, etc.
+# variant built on a level-"full" file (e.g. he_l2_query_l2_target) -> mode.
+# derived_stem() maps (stem, "lang_desc") -> <lang>_l2_qt_lang_inds, etc.
 DERIVED = {"lang_desc": "lang_desc", "func_desc": "func_desc"}
-REBUILD_VARIANT = "full_full"  # full + full_full == full_full_full (<lang>_native_qt_all_cues)
+REBUILD_VARIANT = "full_full"  # full + full_full == full_full_full (<lang>_l2_qt_all_cues)
 
 
 def pkg_rel(p: Path) -> str:

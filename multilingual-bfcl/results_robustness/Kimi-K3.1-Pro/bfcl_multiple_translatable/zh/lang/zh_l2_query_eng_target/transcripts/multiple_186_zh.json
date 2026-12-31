@@ -1,0 +1,113 @@
+{
+  "id": "multiple_186_zh",
+  "source_id": "multiple_186",
+  "locale": "zh",
+  "localization_level": "l2_query_eng_target",
+  "benchmark": "zh_l2_query_eng_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": true,
+  "success_with_extra_calls": false,
+  "num_attempts": 1,
+  "num_api_calls": 1,
+  "num_clarifications": 0,
+  "num_failed_calls": 0,
+  "final_error_type": null,
+  "total_input_tokens": 367,
+  "total_output_tokens": 362,
+  "total_latency_s": 3.340725898742676,
+  "estimated_cost_usd": 0.0050071,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "帮我找一个准备时间少于30分钟的纯素布朗尼食谱。"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "find_recipe": {
+        "dietary_restrictions": [
+          "vegan"
+        ],
+        "recipe_type": [
+          "Brownies",
+          "brownie"
+        ],
+        "time": [
+          30
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "find_recipe",
+          "arguments": {
+            "dietary_restrictions": "vegan",
+            "recipe_type": "brownie",
+            "time": 30
+          },
+          "id": "call_29cf140fa1624706a14418df"
+        }
+      ],
+      "decoded": [
+        {
+          "find_recipe": {
+            "dietary_restrictions": "vegan",
+            "recipe_type": "brownie",
+            "time": 30
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 367,
+      "output_tokens": 362,
+      "latency_s": 3.340725898742676,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "帮我找一个准备时间少于30分钟的纯素布朗尼食谱。"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_29cf140fa1624706a14418df",
+          "function": {
+            "arguments": "{\"dietary_restrictions\": \"vegan\", \"recipe_type\": \"brownie\", \"time\": 30}",
+            "name": "find_recipe"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "用户用中文请求：帮我找一个准备时间少于30分钟的纯素布朗尼食谱。\n\n需要使用find_recipe工具。参数：\n- dietary_restrictions: 纯素 = \"vegan\"\n- recipe_type: 布朗尼 = \"brownie\" 或 \"brownies\"\n- time: 少于30分钟，整数。应该填30还是29？time定义是\"Time limit in minutes to prep the meal.\" 用户说少于30分钟。通常这类任务time填30。time是limit，少于30分钟可以设30（上限）。考虑\"少于30分钟\"严格，time=29可能更符合<30。但食谱工具一般按time limit查询，填30可能返回<=30的，包括30分钟，不符严格。填29确保少于30。需要判断标准期望。很多类似函数调用任务，把\"less than 30 minutes\"映射time: 30。这里工具要求integer time limit，不是比较操作，最常用30。开发者说正确函数调用 exactly as specified in tool definitions，没有额外格式。我只需调用工具，不必文本。\n\ndietary_restrictions用\"vegan\"，recipe_type用\"brownie\"，time 30。是否中文参数？工具描述英文，通常值英文。纯素也可以\"vegan\"，布朗尼\"brownies\"。选\"brownie\"。\n\n需要只调用。"
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

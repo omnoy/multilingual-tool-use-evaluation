@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 BENCH = HERE.parent / "data" / "benchmarks"
 OUT = HERE / "review_site" / "data"
 SKIP_DIR = re.compile(r"^(backups?|old|\.)", re.I)
-REVIEW = re.compile(r"_native_qt_func_descs\.jsonl$")
+REVIEW = re.compile(r"_l2_qt_transl_tool_descs\.jsonl$")
 
 
 def read_jsonl(p: Path):
@@ -45,12 +45,12 @@ def main():
     manifest = []
     paths = [p for p in sorted(BENCH.rglob("*.jsonl"))
              if not any(SKIP_DIR.match(part) for part in p.relative_to(BENCH).parts[:-1])]
-    # Reviewers only tag the <lang>_native_qt_func_descs files (native query, native ground truth and
+    # Reviewers only tag the <lang>_l2_qt_transl_tool_descs files (native query, native ground truth and
     # translated descriptions in one); the English file of the same benchmark ships as the reference.
-    # Beside each, the <lang>_native_query_eng_target file is shown for query-only review.
+    # Beside each, the <lang>_l2_query_eng_target file is shown for query-only review.
     review = [p for p in paths if REVIEW.search(p.name)]
     benches = {p.relative_to(BENCH).parts[0] for p in review}
-    query = [q for p in review if (q := p.with_name(p.name.replace("_native_qt_func_descs", "_native_query_eng_target"))).exists()]
+    query = [q for p in review if (q := p.with_name(p.name.replace("_l2_qt_transl_tool_descs", "_l2_query_eng_target"))).exists()]
     roles = {**{p: "primary" for p in review}, **{p: "query" for p in query}}
     paths = review + query + [p for p in paths if p.parent.name == "en" and p.relative_to(BENCH).parts[0] in benches]
     for p in paths:

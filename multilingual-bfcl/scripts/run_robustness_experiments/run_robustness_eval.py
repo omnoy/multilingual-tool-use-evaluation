@@ -48,11 +48,11 @@ Error message (--error-lvl, required; see error_levels.py):
            rejected, not why.
   params_translated
            the 'params' message translated into the entry's language (de, zh, tr, he).
-           Not applicable to the English baseline or native_query_eng_target.
+           Not applicable to the English baseline or l2_query_eng_target.
   lang     explicit: "invalid language for parameters in function '<name>'" -- sent
            only for a call whose free-text (string, non-enum) argument is in the wrong
            language: either it equals an accepted answer of the same entry in the
-           other-language variant (native_query_eng_target <-> native_query_native_target),
+           other-language variant (l2_query_eng_target <-> l2_query_l2_target),
            or, failing that, lingua (English vs the entry's locale language) detects it
            in a different language than the ground-truth values. Every other wrong call still gets the
            'params' message, so the hint is never sent when it would be false. See
@@ -88,36 +88,36 @@ parameters are shaped: 'standard'/'reasoning' use the OpenAI-compatible v1 route
 
 Usage:
     # Small sample (default 10 entries) against an Azure deployment:
-    python scripts/run_robustness_eval.py --benchmark he_native_query_eng_target \
+    python scripts/run_robustness_eval.py --benchmark he_l2_query_eng_target \
         --category bfcl_multiple_translatable --lang-dir he --model gpt-4o --error-lvl params
 
     # Full file, more retries, higher concurrency:
-    python scripts/run_robustness_eval.py --benchmark he_native_query_eng_target \
+    python scripts/run_robustness_eval.py --benchmark he_l2_query_eng_target \
         --model gpt-4o --limit 0 --max-attempts 8 --concurrency 8
 
     # A reasoning deployment (no temperature; uses max_completion_tokens):
-    python scripts/run_robustness_eval.py --benchmark he_native_query_eng_target \
+    python scripts/run_robustness_eval.py --benchmark he_l2_query_eng_target \
         --model o3 --model-type reasoning
 
     # A reasoning deployment that needs the /responses route for tools + reasoning:
-    python scripts/run_robustness_eval.py --benchmark he_native_query_eng_target \
+    python scripts/run_robustness_eval.py --benchmark he_l2_query_eng_target \
         --category bfcl_multiple_translatable --lang-dir he --model gpt-6-astra --model-type responses
 
     # A Claude deployment via the Foundry /anthropic route:
-    python scripts/run_robustness_eval.py --benchmark he_native_query_eng_target \
+    python scripts/run_robustness_eval.py --benchmark he_l2_query_eng_target \
         --category bfcl_multiple_translatable --lang-dir he --model claude-opus-5 --model-type claude
 
     # Finish a run that stopped early (only runs entries missing a transcript), then
     # rebuild stats over the whole benchmark:
-    python scripts/run_robustness_eval.py --benchmark he_native_query_native_target \
+    python scripts/run_robustness_eval.py --benchmark he_l2_query_l2_target \
         --category bfcl_multiple_translatable --lang-dir he --model gpt-4o --limit 0 --resume
 
     # Rebuild stats + cost from existing transcripts, no API calls:
-    python scripts/run_robustness_eval.py --benchmark he_native_query_eng_target --error-lvl params --recompute-stats
+    python scripts/run_robustness_eval.py --benchmark he_l2_query_eng_target --error-lvl params --recompute-stats
 
     # Re-score existing transcripts against the current ground truth, no API calls:
     python scripts/run_robustness_experiments/run_robustness_eval.py --category bfcl_multiple_translatable \
-        --lang-dir tr --benchmark tr_native_query_native_target --model gpt-4o --error-lvl params --rescore
+        --lang-dir tr --benchmark tr_l2_query_l2_target --model gpt-4o --error-lvl params --rescore
 
 Environment (multilingual-bfcl/.env):
     AZURE_OPENAI_ENDPOINT=...      # …/openai/v1 (or the resource root)
@@ -1112,7 +1112,7 @@ async def run_benchmark(
         entries = entries[: args.limit]
 
     # The file stem was checked in main(); also check what the entries say they are (a
-    # stem like zh_translatable holds native_query_eng_target entries).
+    # stem like zh_translatable holds l2_query_eng_target entries).
     for experiment in {_entry_experiment(e) for e in entries}:
         check_applicable(args.error_lvl, experiment, where=benchmark)
 
@@ -1285,7 +1285,7 @@ def main() -> None:
                         help="Language subfolder under the category (directory name, e.g. en, he, zh).")
     parser.add_argument("--benchmark", nargs="+", required=True,
                         help="Benchmark file stem(s) (without the .jsonl extension) under "
-                             "data/benchmarks/<category>/<lang-dir>/, e.g. he_native_query_eng_target.")
+                             "data/benchmarks/<category>/<lang-dir>/, e.g. he_l2_query_eng_target.")
     parser.add_argument("--model", required=True,
                         help="Azure deployment name (the harness appends the -FC registry suffix).")
     parser.add_argument("--error-lvl", "--error_lvl", dest="error_lvl", required=True,
@@ -1293,7 +1293,7 @@ def main() -> None:
                         help="400 message returned for a wrong call: 'params' (ambiguous: "
                              "invalid parameters), 'params_translated' ('params' in the "
                              "experiment's language; not for the baseline or "
-                             "native_query_eng_target) or 'lang' (explicit: invalid language for "
+                             "l2_query_eng_target) or 'lang' (explicit: invalid language for "
                              "parameters, sent only when a free-text argument is detected in "
                              "the wrong language; other wrong calls get 'params'; not for the "
                              "baseline). Also selects the <lang-dir>/<error-lvl>/ results subfolder.")

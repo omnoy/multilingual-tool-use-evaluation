@@ -13,7 +13,7 @@ Levels:
                   (function names, descriptions, enums, numbers stay in English).
 
 Outputs (under data/benchmarks/<category>/):
-  <locale>/<locale>_<experiment>.jsonl   e.g. he/he_native_query_native_target.jsonl
+  <locale>/<locale>_<experiment>.jsonl   e.g. he/he_l2_query_l2_target.jsonl
   with --specific_entries: <locale>/<locale>_<experiment>_specific_entries.jsonl
 
 Usage:
@@ -101,7 +101,7 @@ def main() -> None:
                         metavar="ENTRY_ID",
                         help="Translate only these source entry ids (e.g. multiple_2 multiple_15). "
                              "Outputs go to the same locale folders with a '_specific_entries' "
-                             "suffix, e.g. he/he_native_query_native_target_specific_entries.jsonl.")
+                             "suffix, e.g. he/he_l2_query_l2_target_specific_entries.jsonl.")
     parser.add_argument("--dry-run", action="store_true",
                         help="Print the first prompt and exit without calling the API.")
     parser.add_argument("--submit-only", action="store_true",

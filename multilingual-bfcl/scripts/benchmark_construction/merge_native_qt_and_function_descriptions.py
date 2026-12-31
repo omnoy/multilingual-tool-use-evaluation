@@ -4,8 +4,8 @@ merge_full_and_function_descriptions.py — build the fully-translated benchmark
 Combines two existing Hebrew benchmarks into a single "everything translated"
 condition (no API calls — pure deterministic merge):
 
-  - function/parameter DESCRIPTIONS  <- --desc-source  (e.g. he_native_query_func_descs)
-  - user QUERY (messages)            <- --query-source (e.g. he_native_query_native_target)
+  - function/parameter DESCRIPTIONS  <- --desc-source  (e.g. he_baseline_l2_transl_tool_descs)
+  - user QUERY (messages)            <- --query-source (e.g. he_l2_query_l2_target)
   - ground-truth parameter VALUES    <- --query-source's inline "ground_truth" field
 
 Function names, parameter names, and types stay English (they are identical across
@@ -21,7 +21,7 @@ Output (under data/benchmarks/<--benchmark>/, default bfcl_multiple_translatable
   <locale>/<output>.jsonl
 
 Usage:
-    python scripts/merge_full_and_function_descriptions.py --locale he         --desc-source he_native_query_func_descs --query-source he_native_query_native_target         --output he_native_qt_func_descs
+    python scripts/merge_full_and_function_descriptions.py --locale he         --desc-source he_baseline_l2_transl_tool_descs --query-source he_l2_query_l2_target         --output he_l2_qt_transl_tool_descs
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ from typing import Any
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 BENCHMARKS_ROOT = PACKAGE_ROOT / "data" / "benchmarks"
 
-DEFAULT_LEVEL = "native_qt_func_descs"
+DEFAULT_LEVEL = "l2_qt_transl_tool_descs"
 
 
 def _load_jsonl(path: Path) -> list[dict]:

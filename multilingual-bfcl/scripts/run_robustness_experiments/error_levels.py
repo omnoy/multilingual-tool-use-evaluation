@@ -12,9 +12,9 @@ Levels:
                      argument (other wrong calls get 'params').
 
 Not every level makes sense for every experiment (the benchmark file stem minus its
-"<lang>_" prefix, e.g. native_query_eng_target; the English files are "baseline"):
+"<lang>_" prefix, e.g. l2_query_eng_target; the English files are "baseline"):
   params_translated  not for the English baseline (nothing to translate into) or
-                     native_query_eng_target.
+                     l2_query_eng_target.
   lang               not for the English baseline (no language to be wrong in).
 """
 
@@ -63,7 +63,7 @@ BASELINE_EXPERIMENT = "baseline"
 # error level -> experiments it cannot be run on.
 INAPPLICABLE_EXPERIMENTS: dict[str, frozenset[str]] = {
     PARAMS: frozenset(),
-    PARAMS_TRANSLATED: frozenset({BASELINE_EXPERIMENT, "native_query_eng_target"}),
+    PARAMS_TRANSLATED: frozenset({BASELINE_EXPERIMENT, "l2_query_eng_target"}),
     LANG: frozenset({BASELINE_EXPERIMENT}),
 }
 
@@ -74,7 +74,7 @@ class InapplicableErrorLevelError(ValueError):
 
 def experiment_of(benchmark: str, lang_dir: str | None = None) -> str:
     """Experiment name of a benchmark file stem: the stem minus its '<lang>_' prefix
-    (he_native_query_eng_target -> native_query_eng_target, en_baseline -> baseline)."""
+    (he_l2_query_eng_target -> l2_query_eng_target, en_baseline -> baseline)."""
     if lang_dir and benchmark.startswith(f"{lang_dir}_"):
         return benchmark[len(lang_dir) + 1:]
     head, sep, tail = benchmark.partition("_")

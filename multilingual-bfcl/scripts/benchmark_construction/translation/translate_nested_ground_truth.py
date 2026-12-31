@@ -13,7 +13,7 @@ in English, e.g.
     "items":    [["tomatoes", "lettuce"], ["lettuce", "tomatoes"]]
 
 This script finds those strings in every native-target file (localization_level
-"native_query_native_target", "native_qt_*", or the legacy "full*"), translates them
+"l2_query_l2_target", "native_qt_*", or the legacy "full*"), translates them
 with the same Azure deployment setup as translate_benchmark.py, and writes an exact
 copy of the benchmark folder with the translations filled in. The source folder is
 never modified.

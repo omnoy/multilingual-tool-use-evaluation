@@ -13,7 +13,7 @@ locale-blind, so a correctly cased answer can fail:
 Fix: next to every affected accepted value, add the forms a model can write that standardize
 differently from every value already accepted:
 
-  Turkish (tr files with Turkish target values: *native_target*, *_qt_*)
+  Turkish (tr files with Turkish target values: *l2_target*, *_qt_*)
     Turkish lowercase   I->ı, İ->i, then lower       "ISPARTA"     -> "ısparta"
     Turkish Title Case  per word: first letter Turkish-upper, rest Turkish-lower
     Turkish UPPERCASE   i->İ, ı->I, then upper       "istanbul"    -> "İSTANBUL"
@@ -105,7 +105,7 @@ def looks_turkish(s: str) -> bool:
 
 
 def tr_target_file(stem: str) -> bool:
-    return "native_target" in stem or "_qt_" in stem
+    return "l2_target" in stem or "_qt_" in stem
 
 
 def map_strings(v, f):

@@ -29,10 +29,10 @@ DEFAULT_OUT = Path(__file__).resolve().parent.parent.parent / "results_robustnes
 # representative query / ground_truth from for a given entry.
 BENCHMARK_PRIORITY = {
     "en_baseline": 0,
-    "he_native_query_native_target": 1,
-    "he_native_query_eng_target": 2,
-    "he_native_qt_func_descs": 3,
-    "he_native_qt_lang_hints": 4,
+    "he_l2_query_l2_target": 1,
+    "he_l2_query_eng_target": 2,
+    "he_l2_qt_transl_tool_descs": 3,
+    "he_l2_qt_lang_inds": 4,
 }
 
 
@@ -116,9 +116,9 @@ def main():
                     query_results[canonical_id].append(success)
                 if level.startswith("full"):
                     full_results[canonical_id].append(success)
-                if benchmark == "he_native_qt_lang_hints":
+                if benchmark == "he_l2_qt_lang_inds":
                     full_lang_desc_results[canonical_id].append(success)
-                if benchmark == "he_native_qt_func_descs":
+                if benchmark == "he_l2_qt_transl_tool_descs":
                     full_func_desc_results[canonical_id].append(success)
 
                 if not success:

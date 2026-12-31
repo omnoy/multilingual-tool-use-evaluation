@@ -15,7 +15,7 @@ value, two checks run in order:
    answer in the wrong language -> mismatch. No language detection is needed.
 
 2) lingua, only when (1) did not match. The benchmark's target language (English for
-native_query_eng_target / native_query_func_descs, the locale's language for the
+l2_query_eng_target / baseline_l2_transl_tool_descs, the locale's language for the
 translated-target experiments, see experiment_names.has_translated_target) is the
 prior. We detect with lingua
 (restricted to English + the locale's language) the language of the accepted values
@@ -197,15 +197,15 @@ def _calls_named(ground_truth: list[dict], call_name: str) -> list[dict]:
     ]
 
 
-ENGLISH_TARGET_COUNTERPART = "native_query_native_target"
-TRANSLATED_TARGET_COUNTERPART = "native_query_eng_target"
+ENGLISH_TARGET_COUNTERPART = "l2_query_l2_target"
+TRANSLATED_TARGET_COUNTERPART = "l2_query_eng_target"
 
 
 def counterpart_experiment(localization_level: str | None) -> str | None:
     """The variant whose ground truth holds the same answers in the other language:
-    native_query_eng_target for translated-target variants (native_query_native_target,
-    native_qt_*), native_query_native_target for English-target ones
-    (native_query_eng_target, native_query_func_descs). None for the English baseline."""
+    l2_query_eng_target for translated-target variants (l2_query_l2_target,
+    native_qt_*), l2_query_l2_target for English-target ones
+    (l2_query_eng_target, baseline_l2_transl_tool_descs). None for the English baseline."""
     if not localization_level:
         return None
     if has_translated_target(localization_level):

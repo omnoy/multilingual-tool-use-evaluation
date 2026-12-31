@@ -2,9 +2,9 @@
 compare_ground_truths.py — Measure how much a locale's translated ground truth
 still overlaps with the original (English) ground truth.
 
-For each entry, the ground truth of the ``<locale>_native_query_eng_target.jsonl``
+For each entry, the ground truth of the ``<locale>_l2_query_eng_target.jsonl``
 file (original-language values) is compared parameter-by-parameter with the
-ground truth of ``<locale>_native_query_native_target.jsonl`` (translated values).
+ground truth of ``<locale>_l2_query_l2_target.jsonl`` (translated values).
 Entries are matched by ``source_id``.
 
 Each ground-truth parameter holds a list of acceptable values. A parameter is:

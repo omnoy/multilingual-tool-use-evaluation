@@ -84,7 +84,7 @@ def build(
 
 @app.command()
 def descriptors(
-    source: str = typer.Argument(..., help="Path to a built benchmark .jsonl (e.g. data/benchmarks/bfcl_multiple_translatable/he/he_native_query_native_target.jsonl)"),
+    source: str = typer.Argument(..., help="Path to a built benchmark .jsonl (e.g. data/benchmarks/bfcl_multiple_translatable/he/he_l2_query_l2_target.jsonl)"),
     suffix: str = typer.Option("langdesc", "--suffix", help="Suffix for the output filename (<stem>_<suffix>.jsonl)"),
 ) -> None:
     """Append a 'Language: <langs>.' descriptor to natural-language parameters.

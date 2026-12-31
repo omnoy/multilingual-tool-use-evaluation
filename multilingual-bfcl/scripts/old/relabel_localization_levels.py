@@ -1,16 +1,16 @@
 """Rewrite each entry's `localization_level` field to its experiment name.
 
-    query                          -> native_query_eng_target
-    full                           -> native_query_native_target   (or native_qt_lang_hints, see below)
-    full_and_function_descriptions -> native_qt_func_descs
-    full_full_full                 -> native_qt_all_cues
-    function_descriptions          -> native_query_func_descs
+    query                          -> l2_query_eng_target
+    full                           -> l2_query_l2_target   (or l2_qt_lang_inds, see below)
+    full_and_function_descriptions -> l2_qt_transl_tool_descs
+    full_full_full                 -> l2_qt_all_cues
+    function_descriptions          -> baseline_l2_transl_tool_descs
     (a trailing "_shuffled" is kept)
 
 The new value is taken from the file's own name when it is a known experiment
-(he/he_native_qt_lang_hints.jsonl -> native_qt_lang_hints), or from the nearest parent folder that
-is one (results .../he_native_qt_all_cues/transcripts/x.json -> native_qt_all_cues). This matters
-because *_native_qt_lang_hints files were written with "full", same as native_query_native_target.
+(he/he_l2_qt_lang_inds.jsonl -> l2_qt_lang_inds), or from the nearest parent folder that
+is one (results .../he_l2_qt_all_cues/transcripts/x.json -> l2_qt_all_cues). This matters
+because *_l2_qt_lang_inds files were written with "full", same as l2_query_l2_target.
 Files whose path names no experiment (e.g. zh_translatable.jsonl) fall back to mapping each value
 via experiment_names.LEGACY_LEVEL_VALUES.
 
@@ -48,9 +48,9 @@ KNOWN = set(EXPERIMENT_ORDER)
 
 
 def experiment_from_name(name: str) -> str | None:
-    """'he_native_qt_lang_hints' / 'he_native_query_native_target_shuffled' -> experiment, else None.
+    """'he_l2_qt_lang_inds' / 'he_l2_query_l2_target_shuffled' -> experiment, else None.
 
-    A trailing "_old" (archived runs, e.g. he_native_qt_lang_hints_old) is ignored.
+    A trailing "_old" (archived runs, e.g. he_l2_qt_lang_inds_old) is ignored.
     """
     rest = LOCALE_PREFIX_RE.sub("", name, count=1)
     if rest == name:

@@ -9,9 +9,9 @@ Walks results_robustness/<model>/<category>/<lang>/<error-lvl>/<benchmark>/summa
 
 Rows are ordered model_family -> model_name -> benchmark (the category folder, e.g.
 bfcl_multiple_translatable; alphabetical) -> language (English first, then
-alphabetical) -> experiment (en_baseline, native_query_eng_target,
-native_query_native_target, native_qt_func_descs, native_qt_lang_hints,
-native_qt_all_cues; unknown variations go last, alphabetically) -> error_lvl.
+alphabetical) -> experiment (en_baseline, l2_query_eng_target,
+l2_query_l2_target, l2_qt_transl_tool_descs, l2_qt_lang_inds,
+l2_qt_all_cues; unknown variations go last, alphabetically) -> error_lvl.
 
 Usage:
     python scripts/summarize_robustness_results.py
@@ -89,7 +89,7 @@ def model_family(model: str) -> str:
 
 
 def experiment_name(benchmark: str, lang: str) -> str:
-    """'he_native_qt_func_descs' -> 'native_qt_func_descs'; English keeps 'en_baseline'."""
+    """'he_l2_qt_transl_tool_descs' -> 'l2_qt_transl_tool_descs'; English keeps 'en_baseline'."""
     return split_stem(benchmark, lang)
 
 

@@ -24,12 +24,12 @@ concurrent requests instead, for deployments without a Global/Data Zone Batch SK
 
 Input  (under data/benchmarks/<category>/):  --source, default en/en_baseline.jsonl
 Output (under data/benchmarks/<category>/):
-  <locale>/<locale>_native_query_func_descs.jsonl     e.g. he/he_native_query_func_descs.jsonl
+  <locale>/<locale>_baseline_l2_transl_tool_descs.jsonl     e.g. he/he_baseline_l2_transl_tool_descs.jsonl
   <locale>/.<locale>_fn_desc_cache.json              translation cache
   translate_func_desc_manifest.json                  batch manifest (for --retrieve)
 
 Entries follow the translate_benchmark convention: id "<source id>_<locale>", plus
-source_id, locale, localization_level="native_query_func_descs", and the (unchanged)
+source_id, locale, localization_level="baseline_l2_transl_tool_descs", and the (unchanged)
 ground_truth. The query is byte-for-byte the base English query.
 
 Usage:
@@ -105,7 +105,7 @@ from multilingual_bfcl.pricing import count_tokens, format_cost  # noqa: E402
 BENCHMARK_DIR = PACKAGE_ROOT / "data" / "benchmarks"
 
 OUTPUT_SUFFIX = "func_desc"
-LOCALIZATION_LEVEL = "native_query_func_descs"
+LOCALIZATION_LEVEL = "baseline_l2_transl_tool_descs"
 MANIFEST_NAME = "translate_func_desc_manifest.json"
 
 # Cap on translation output tokens per request.

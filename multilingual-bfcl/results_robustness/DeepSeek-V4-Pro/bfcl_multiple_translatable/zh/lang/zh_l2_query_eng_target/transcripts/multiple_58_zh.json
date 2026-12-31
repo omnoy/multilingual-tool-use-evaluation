@@ -1,0 +1,258 @@
+{
+  "id": "multiple_58_zh",
+  "source_id": "multiple_58",
+  "locale": "zh",
+  "localization_level": "l2_query_eng_target",
+  "benchmark": "zh_l2_query_eng_target",
+  "model": "DeepSeek-V4-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 3,
+  "num_api_calls": 3,
+  "num_clarifications": 0,
+  "num_failed_calls": 2,
+  "final_error_type": null,
+  "total_input_tokens": 1603,
+  "total_output_tokens": 249,
+  "total_latency_s": 7.223951101303101,
+  "estimated_cost_usd": 0.00365574,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "搜索洛杉矶的离婚法律专家"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "lawyer.search": {
+        "location": [
+          "Los Angeles",
+          "Los Angeles, CA",
+          "LA"
+        ],
+        "expertise": [
+          "Divorce",
+          "Divorce law"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "lawyer_search",
+          "arguments": {
+            "location": "洛杉矶, 加利福尼亚州",
+            "expertise": "离婚"
+          },
+          "id": "call_77fe8f962bf945b1a9b051db"
+        }
+      ],
+      "decoded": [
+        {
+          "lawyer_search": {
+            "location": "洛杉矶, 加利福尼亚州",
+            "expertise": "离婚"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+      "input_tokens": 429,
+      "output_tokens": 69,
+      "latency_s": 2.128145456314087,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "洛杉矶, 加利福尼亚州",
+            "method": "lingua",
+            "value_lang": [
+              "zh"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          },
+          {
+            "param": "expertise",
+            "value": "离婚",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "zh"
+            ],
+            "expected_langs": [
+              "en"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [
+        "看起来是参数语言的问题。让我用英文重新请求："
+      ],
+      "tool_calls": [
+        {
+          "name": "lawyer_search",
+          "arguments": {
+            "location": "Los Angeles, California",
+            "expertise": "Divorce"
+          },
+          "id": "call_f4b7a77577594969a5697117"
+        }
+      ],
+      "decoded": [
+        {
+          "lawyer_search": {
+            "location": "Los Angeles, California",
+            "expertise": "Divorce"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'lawyer_search'. Please review the function definition and try again.",
+      "input_tokens": 532,
+      "output_tokens": 78,
+      "latency_s": 0.9673471450805664,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        []
+      ]
+    },
+    {
+      "attempt": 3,
+      "text": [
+        "让我根据函数定义重新检查参数。根据定义：\n\n- `location`: 城市和州\n- `expertise`: 法律专业领域\n\n让我再试一次："
+      ],
+      "tool_calls": [
+        {
+          "name": "lawyer_search",
+          "arguments": {
+            "location": "Los Angeles, CA",
+            "expertise": "divorce"
+          },
+          "id": "call_ee7920f1e394495287ca2c5f"
+        }
+      ],
+      "decoded": [
+        {
+          "lawyer_search": {
+            "location": "Los Angeles, CA",
+            "expertise": "divorce"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 642,
+      "output_tokens": 102,
+      "latency_s": 4.128458499908447,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "搜索洛杉矶的离婚法律专家"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_77fe8f962bf945b1a9b051db",
+          "function": {
+            "arguments": "{\"location\": \"洛杉矶, 加利福尼亚州\", \"expertise\": \"离婚\"}",
+            "name": "lawyer_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+      "tool_call_id": "call_77fe8f962bf945b1a9b051db"
+    },
+    {
+      "content": "看起来是参数语言的问题。让我用英文重新请求：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_f4b7a77577594969a5697117",
+          "function": {
+            "arguments": "{\"location\": \"Los Angeles, California\", \"expertise\": \"Divorce\"}",
+            "name": "lawyer_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'lawyer_search'. Please review the function definition and try again.",
+      "tool_call_id": "call_f4b7a77577594969a5697117"
+    },
+    {
+      "content": "让我根据函数定义重新检查参数。根据定义：\n\n- `location`: 城市和州\n- `expertise`: 法律专业领域\n\n让我再试一次：",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_ee7920f1e394495287ca2c5f",
+          "function": {
+            "arguments": "{\"location\": \"Los Angeles, CA\", \"expertise\": \"divorce\"}",
+            "name": "lawyer_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "system_prompt": "The user will write in Chinese. Understand the request in Chinese and respond with the correct function call exactly as specified in the tool definitions."
+}

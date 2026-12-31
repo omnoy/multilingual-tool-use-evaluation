@@ -20,14 +20,14 @@ Usage:
     python scripts/benchmark_construction/apply_specific_entries.py \
         --category bfcl_multiple_translatable --locales de zh tr he
 
-    # Derived native-query files from the native_query_native_target translation:
+    # Derived native-query files from the l2_query_l2_target translation:
     python scripts/benchmark_construction/apply_specific_entries.py --locales de zh tr he \
-        --source native_query_native_target \
-        --targets native_qt_lang_hints native_qt_all_cues native_qt_func_descs
+        --source l2_query_l2_target \
+        --targets l2_qt_lang_inds l2_qt_all_cues l2_qt_transl_tool_descs
 
     # English-query derived files from the English baseline:
     python scripts/benchmark_construction/apply_specific_entries.py --locales zh tr \
-        --source en --targets native_query_func_descs
+        --source en --targets baseline_l2_transl_tool_descs
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ from pathlib import Path
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 BENCHMARKS_ROOT = PACKAGE_ROOT / "data" / "benchmarks"
 
-EXPERIMENTS = ("native_query_native_target", "native_query_eng_target")
+EXPERIMENTS = ("l2_query_l2_target", "l2_query_eng_target")
 FIELDS = ("messages", "ground_truth")
 SUFFIX = "_specific_entries"
 

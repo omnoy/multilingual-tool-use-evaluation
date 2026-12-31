@@ -26,7 +26,7 @@ behaviour, which mentioned English alongside the native language):
   --source_locale en --dest_locale he  ->  "Languages: English, Hebrew."
 
 Usage:
-  python scripts/add_language_hints.py --input_file he_native_query_native_target \
+  python scripts/add_language_hints.py --input_file he_l2_query_l2_target \
       --category bfcl_multiple_translatable --dest_locale he
 """
 
@@ -95,8 +95,8 @@ def main() -> None:
         "--suffix",
         default="lang_hints",
         help="Suffix for the output filename (<stem>_<suffix><ext>); for a known experiment "
-        "it maps to the experiment name, e.g. he_native_query_native_target + lang_desc "
-        "-> he_native_qt_lang_hints. "
+        "it maps to the experiment name, e.g. he_l2_query_l2_target + lang_desc "
+        "-> he_l2_qt_lang_inds. "
         "Ignored when --output is given. Default: lang_desc.",
     )
     parser.add_argument(
@@ -126,7 +126,7 @@ def main() -> None:
 
     total_modified = 0
     tagged_entries = 0
-    # Relabel entries with the output's experiment (e.g. native_qt_lang_hints) when it is a known one.
+    # Relabel entries with the output's experiment (e.g. l2_qt_lang_inds) when it is a known one.
     out_experiment = split_stem(out.stem, args.dest_locale)
     for entry in entries:
         if out_experiment in EXPERIMENT_TO_LEVEL and "localization_level" in entry:

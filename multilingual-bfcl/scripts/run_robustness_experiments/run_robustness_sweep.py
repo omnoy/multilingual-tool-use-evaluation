@@ -20,7 +20,7 @@ the remaining jobs start as earlier ones finish.
 (run in parallel with the rest) and is forwarded as --error-lvl. It picks the 400 message
 wording and the results subfolder <output-dir>/<model>/<category>/<lang-dir>/<error-lvl>/.
 A level that does not apply to a selected variant (params_translated on baseline /
-native_query_eng_target, lang on baseline; see error_levels.py) raises before anything runs.
+l2_query_eng_target, lang on baseline; see error_levels.py) raises before anything runs.
 
     # Both error levels at once:
     python scripts/run_robustness_sweep.py --error-lvls params lang --lang-dir de ...
@@ -31,7 +31,7 @@ Usage:
 
     # A subset of models and variants (variant = file stem minus the "<lang>_" prefix):
     python scripts/run_robustness_sweep.py --error-lvl params --lang-dir de \
-        --models gpt-6-astra Kimi-K2.6 --variants native_query_eng_target native_query_native_target
+        --models gpt-6-astra Kimi-K2.6 --variants l2_query_eng_target l2_query_l2_target
 
     # Finish runs that stopped early (forwarded to the harness):
     python scripts/run_robustness_sweep.py --error-lvl params --lang-dir de --resume

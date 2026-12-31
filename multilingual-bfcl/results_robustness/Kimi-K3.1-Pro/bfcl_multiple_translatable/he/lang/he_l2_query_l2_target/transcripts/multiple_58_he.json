@@ -1,0 +1,195 @@
+{
+  "id": "multiple_58_he",
+  "source_id": "multiple_58",
+  "locale": "he",
+  "localization_level": "l2_query_l2_target",
+  "benchmark": "he_l2_query_l2_target",
+  "model": "Kimi-K3.1-Pro",
+  "success": true,
+  "first_attempt_success": false,
+  "success_with_extra_calls": false,
+  "num_attempts": 2,
+  "num_api_calls": 2,
+  "num_clarifications": 0,
+  "num_failed_calls": 1,
+  "final_error_type": null,
+  "total_input_tokens": 874,
+  "total_output_tokens": 369,
+  "total_latency_s": 3.936065912246704,
+  "estimated_cost_usd": 0.006253699999999999,
+  "error": null,
+  "query": [
+    [
+      {
+        "role": "user",
+        "content": "חפש מומחים לדיני גירושין בלוס אנג'לס"
+      }
+    ]
+  ],
+  "ground_truth": [
+    {
+      "lawyer.search": {
+        "location": [
+          "לוס אנג'לס",
+          "לוס אנג'לס, קליפורניה",
+          "אל־איי"
+        ],
+        "expertise": [
+          "גירושין",
+          "דיני גירושין"
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "lawyer_search",
+          "arguments": {
+            "location": "Los Angeles, CA",
+            "expertise": "Divorce law"
+          },
+          "id": "call_eff6a7fb827647ea8c902654"
+        }
+      ],
+      "decoded": [
+        {
+          "lawyer_search": {
+            "location": "Los Angeles, CA",
+            "expertise": "Divorce law"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+      "input_tokens": 327,
+      "output_tokens": 161,
+      "latency_s": 2.0748305320739746,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": [
+        [
+          {
+            "param": "location",
+            "value": "Los Angeles, CA",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          },
+          {
+            "param": "expertise",
+            "value": "Divorce law",
+            "method": "counterpart_gt",
+            "value_lang": [
+              "en"
+            ],
+            "expected_langs": [
+              "he"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "lawyer_search",
+          "arguments": {
+            "location": "לוס אנג'לס, קליפורניה",
+            "expertise": "דיני גירושין"
+          },
+          "id": "call_e19c2788d60e431ba14d7e3c"
+        }
+      ],
+      "decoded": [
+        {
+          "lawyer_search": {
+            "location": "לוס אנג'לס, קליפורניה",
+            "expertise": "דיני גירושין"
+          }
+        }
+      ],
+      "valid": true,
+      "error_type": null,
+      "checker_error": null,
+      "feedback_sent": null,
+      "input_tokens": 547,
+      "output_tokens": 208,
+      "latency_s": 1.8612353801727295,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    }
+  ],
+  "final_messages": [
+    {
+      "role": "system",
+      "content": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+    },
+    {
+      "role": "user",
+      "content": "חפש מומחים לדיני גירושין בלוס אנג'לס"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_eff6a7fb827647ea8c902654",
+          "function": {
+            "arguments": "{\"location\": \"Los Angeles, CA\", \"expertise\": \"Divorce law\"}",
+            "name": "lawyer_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Kimi needs to respond in Hebrew request: \"Search for experts in divorce law in Los Angeles\". Should call lawyer_search with location Los Angeles, CA, expertise divorce law perhaps \"Divorce law\" or \"Family law / divorce\". User specifically experts in divorce law. I have tool. I'll call exactly as tool definitions. Should I provide commentary? Call function. No need clarification. Location \"Los Angeles, CA\". expertise \"Divorce law\". Use tool."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid language for parameters in function 'lawyer_search'. Please review the function parameters and try again.",
+      "tool_call_id": "call_eff6a7fb827647ea8c902654"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_e19c2788d60e431ba14d7e3c",
+          "function": {
+            "arguments": "{\"location\": \"לוס אנג'לס, קליפורניה\", \"expertise\": \"דיני גירושין\"}",
+            "name": "lawyer_search"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Tool returned 400 invalid language for parameters? I used English per function. Perhaps needs parameters in Hebrew? Weird. The instruction \"user will write Hebrew. Understand request Hebrew and respond with correct function call exactly specified\". Tool parameter invalid language? It may expect something like expertise in Hebrew? Hmm 400 Bad Request invalid language for parameters. I did English, should be valid? Perhaps requires location \"לוס אנג'לס, קליפורניה\", expertise \"דיני גירושין\". Should try again Hebrew. Since user says search experts divorce law in LA. Use Hebrew args."
+    }
+  ],
+  "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."
+}

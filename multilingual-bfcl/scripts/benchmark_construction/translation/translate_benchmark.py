@@ -9,8 +9,11 @@ which is written (translated or not, per level) into the output entry.
 Levels:
   --level query   translate only the user query; ground truth unchanged.
   --level full    translate query + textual ground-truth parameter values, including
-                  strings nested in array/object values (e.g. [["Sam", "Alice"]])
-                  (function names, descriptions, enums, numbers stay in English).
+                  strings nested in array/object values (e.g. [["Sam", "Alice"]]),
+                  + the enum options and default values of every function definition.
+                  Enum ground truths are taken from the translated options, so they
+                  always match the enum (function/parameter names, descriptions and
+                  numbers stay unchanged).
 
 Outputs (under data/benchmarks/<category>/):
   <locale>/<locale>_<experiment>.jsonl   e.g. he/he_l2_query_l2_target.jsonl

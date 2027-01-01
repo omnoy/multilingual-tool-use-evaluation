@@ -18,9 +18,14 @@ LocalizationLevel controls scope:
             values are left unchanged. Function definitions stay in English.
   - FULL  : The query AND the *textual* ground-truth parameter values are
             translated, including strings nested inside array or object
-            candidates (e.g. [["tomatoes", "lettuce"]] or {"industries": [...]}). Function names, parameter names, descriptions, enum
-            values, numbers, dates, identifiers, etc. all stay unchanged — only
-            natural-language argument values are localized.
+            candidates (e.g. [["tomatoes", "lettuce"]] or {"industries": [...]}).
+            In the function definitions (distractors included), textual `enum`
+            options and `default` values are translated too. Ground-truth values of
+            enum parameters are not sent to the model separately: they are replaced
+            by the translation of the matching enum option, so the ground truth is
+            always a member of the translated enum.
+            Function names, parameter names, descriptions, numbers, dates, etc.
+            all stay unchanged.
 """
 
 from __future__ import annotations
@@ -30,7 +35,7 @@ import json
 import re
 import sys
 from enum import Enum
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 
 from multilingual_bfcl.experiment_names import experiment_of_level
 from multilingual_bfcl.localization.locale_config import Locale
@@ -39,7 +44,7 @@ from multilingual_bfcl.localization.locale_config import Locale
 class LocalizationLevel(str, Enum):
     # Only the user-visible query is translated (ground truth untouched).
     QUERY = "query"
-    # Query + textual ground-truth parameter values are translated.
+    # Query + textual ground-truth values + function enum options / defaults.
     FULL = "full"
 
 
@@ -119,21 +124,35 @@ _VALUES_INSTRUCTION = (
     "exactly as in rule 1. Keep a value unchanged ONLY if it is genuinely a code token, "
     "programming identifier, file path, or URL. Output \"values\" as a flat list of the "
     "translated value strings, one per input item, in the same order.\n"
+    '- "enums": the allowed options of enum parameters. Each item is an object '
+    '{{"function", "param", "description", "options": [...]}}; everything except '
+    '"options" is context only. Translate EVERY natural-language option into {language}, '
+    "consistently with how the queries word it, including options written in "
+    "snake_case or another identifier style (translate the words, keep the style). "
+    "Options of one parameter must stay distinct from each other. Keep an option "
+    "unchanged ONLY if it is a symbol, code or file format with no {language} equivalent "
+    '(e.g. "AA", "json"). Output "enums" as a list of lists of strings: one inner list per '
+    "input item, with the same number of options in the same order.\n"
+    '- "defaults": default values of parameters, in the same object format as "values". '
+    'Translate each "value" under the same rules, and output "defaults" as a flat list of '
+    "strings, one per input item, in the same order.\n"
 )
 
 # Expected output object per level (doubled braces -> literal braces in the prompt).
 _OUTPUT_JSON = {
     LocalizationLevel.QUERY: '{{"queries": [...]}}',
-    LocalizationLevel.FULL: '{{"queries": [...], "values": [...]}}',
+    LocalizationLevel.FULL: (
+        '{{"queries": [...], "values": [...], "enums": [[...], ...], "defaults": [...]}}'
+    ),
 }
 
 
 def build_human_template(level: LocalizationLevel) -> str:
     """Format HUMAN_TEMPLATE for a level.
 
-    The "queries" line is always present; the "values" instruction line is only
-    inserted for FULL, and the expected output JSON object is adjusted to match
-    (queries-only vs queries+values).
+    The "queries" line is always present; the "values"/"enums"/"defaults"
+    instructions are only inserted for FULL, and the expected output JSON object is
+    adjusted to match.
     """
     return HUMAN_TEMPLATE.format(
         values_instruction=_VALUES_INSTRUCTION if level == LocalizationLevel.FULL else "",
@@ -197,9 +216,18 @@ def _param_schemas(functions: list[dict[str, Any]]) -> dict[tuple[str, str], dic
 # A visitor receives (param_label, description, string) for every translatable
 # string and returns its replacement.
 Visitor = Callable[[str, str, str], str]
+# Receives (enum schema, string) for every translatable enum-constrained string.
+EnumVisitor = Callable[[dict, str], str]
 
 
-def walk_value(value: Any, schema: dict, label: str, desc: str, visit: Visitor) -> Any:
+def walk_value(
+    value: Any,
+    schema: dict,
+    label: str,
+    desc: str,
+    visit: Visitor,
+    visit_enum: EnumVisitor | None = None,
+) -> Any:
     """Recursively rebuild `value`, passing every translatable string through `visit`.
 
     Handles the nested ground-truth shapes as well as plain strings:
@@ -209,11 +237,14 @@ def walk_value(value: Any, schema: dict, label: str, desc: str, visit: Visitor) 
     Dict KEYS are never translated. Traversal order is deterministic (list order,
     then dict insertion order), so collecting and applying line up positionally.
     Enum-constrained values (the schema, or an array's items schema, has "enum")
-    are never visited: the model must call the function with the English value.
+    never go through `visit`: they must equal one of the enum's options, so they are
+    passed to `visit_enum` instead, or left unchanged when it is not given.
     """
     if isinstance(value, str):
-        if "enum" in schema or not is_translatable_string(value):
+        if not is_translatable_string(value):
             return value
+        if "enum" in schema:
+            return visit_enum(schema, value) if visit_enum else value
         return visit(label, desc, value)
     if isinstance(value, list):
         items = schema.get("items")
@@ -222,7 +253,7 @@ def walk_value(value: Any, schema: dict, label: str, desc: str, visit: Visitor) 
         # Array items: the parent's description ("Items to buy") is more telling than
         # the generic items one ("an item"), so it wins when present.
         child_desc = desc or child.get("description", "")
-        return [walk_value(v, child, label, child_desc, visit) for v in value]
+        return [walk_value(v, child, label, child_desc, visit, visit_enum) for v in value]
     if isinstance(value, dict):
         props = schema.get("properties")
         if not isinstance(props, dict):
@@ -233,7 +264,7 @@ def walk_value(value: Any, schema: dict, label: str, desc: str, visit: Visitor) 
         for key, sub in value.items():
             sub_schema = props.get(key) if isinstance(props.get(key), dict) else {}
             sub_desc = sub_schema.get("description") or desc
-            out[key] = walk_value(sub, sub_schema, f"{label}.{key}", sub_desc, visit)
+            out[key] = walk_value(sub, sub_schema, f"{label}.{key}", sub_desc, visit, visit_enum)
         return out
     return value
 
@@ -242,9 +273,11 @@ def walk_ground_truth(
     ground_truth: list[dict],
     visit: Visitor,
     functions: list[dict[str, Any]] | None = None,
+    visit_enum: EnumVisitor | None = None,
 ) -> list[dict]:
     """Return a copy of `ground_truth` with every translatable string (at any
-    nesting depth) replaced by visit(param_label, description, string).
+    nesting depth) replaced by visit(param_label, description, string), or by
+    visit_enum(schema, string) when it is constrained by an enum (see walk_value).
 
     Ground-truth format: [{func_name: {param: [acceptable_value, ...]}}], where an
     acceptable value may itself be a string, a list, or a dict of nested params.
@@ -265,10 +298,12 @@ def walk_ground_truth(
                     # Top level is the list of acceptable candidates — each candidate
                     # has the param's own schema (not its items schema).
                     new_params[param] = [
-                        walk_value(v, schema, param, desc, visit) for v in value_list
+                        walk_value(v, schema, param, desc, visit, visit_enum)
+                        for v in value_list
                     ]
                 else:
-                    new_params[param] = walk_value(value_list, schema, param, desc, visit)
+                    new_params[param] = walk_value(
+                        value_list, schema, param, desc, visit, visit_enum)
             new_call[func_name] = new_params
         new_gt.append(new_call)
     return new_gt
@@ -348,6 +383,225 @@ def collect_textual_value_contexts(
 
     walk_ground_truth(ground_truth, visit, test_case.get("function", []))
     return items
+
+
+# ---------------------------------------------------------------------------
+# Enum options and default values inside the function definitions
+# ---------------------------------------------------------------------------
+
+# Stringified "no value" defaults: programming sentinels, not natural language.
+_SENTINEL_DEFAULTS = frozenset({"null", "none", "nil", "nan", "undefined"})
+
+
+def iter_param_schemas(
+    functions: list[dict[str, Any]],
+) -> Iterator[tuple[str, str, str, dict]]:
+    """Yield (function_name, param_label, description, schema) for every parameter
+    schema at any depth, in a deterministic order.
+
+    Only "properties" and "items" are followed, so a parameter that happens to be
+    *named* "enum" or "default" is not mistaken for the schema keyword. Array items
+    share their parent's label and fall back to its description.
+    """
+    def walk(func: str, label: str, desc: str, schema: dict):
+        desc = schema.get("description") or desc
+        yield func, label, desc, schema
+        items = schema.get("items")
+        if isinstance(items, dict):
+            yield from walk(func, label, desc, items)
+        props = schema.get("properties")
+        if isinstance(props, dict):
+            for name, sub in props.items():
+                if isinstance(sub, dict):
+                    yield from walk(func, f"{label}.{name}" if label else name, desc, sub)
+
+    for func in functions:
+        params = func.get("parameters")
+        if isinstance(params, dict):
+            yield from walk(func.get("name", ""), "", "", params)
+
+
+def _textual_options(schema: dict) -> list[str]:
+    """Distinct enum options of this schema node that are worth translating."""
+    enum = schema.get("enum")
+    if not isinstance(enum, list):
+        return []
+    return list(dict.fromkeys(o for o in enum if is_translatable_string(o)))
+
+
+def _enum_schema(schema: dict) -> dict | None:
+    """The node holding the enum for this parameter: itself, or its array items."""
+    for node in (schema, schema.get("items")):
+        if isinstance(node, dict) and isinstance(node.get("enum"), list):
+            return node
+    return None
+
+
+def _lookup_option(value: str, options: dict[str, str]) -> str | None:
+    """Translate `value` through an {english option: translated option} map.
+
+    Also accepts a differently-cased option, and a comma-separated list of options
+    (e.g. the default "timings, exhibitions"). None if it isn't made of options.
+    """
+    if value in options:
+        return options[value]
+    folded = {k.casefold(): v for k, v in options.items()}
+    if value.casefold() in folded:
+        return folded[value.casefold()]
+    parts = [p.strip().casefold() for p in value.split(",")]
+    if len(parts) > 1 and all(p in folded for p in parts):
+        return ", ".join(folded[p] for p in parts)
+    return None
+
+
+def walk_default(value: Any, visit: Callable[[str], str]) -> Any:
+    """Rebuild a default value, passing every translatable string through `visit`."""
+    if isinstance(value, str):
+        if not is_translatable_string(value) or value.strip().lower() in _SENTINEL_DEFAULTS:
+            return value
+        return visit(value)
+    if isinstance(value, list):
+        return [walk_default(v, visit) for v in value]
+    if isinstance(value, dict):
+        return {k: walk_default(v, visit) for k, v in value.items()}
+    return value
+
+
+def collect_enum_contexts(functions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One {"function", "param", "description", "options"} item per textual enum."""
+    return [
+        {"function": func, "param": label, "description": desc, "options": options}
+        for func, label, desc, schema in iter_param_schemas(functions)
+        if (options := _textual_options(schema))
+    ]
+
+
+def collect_default_contexts(functions: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """{"param", "description", "value"} per textual default that the model must
+    translate. Defaults made of enum options are excluded: they are derived from the
+    translated options instead."""
+    items: list[dict[str, str]] = []
+    for _func, label, desc, schema in iter_param_schemas(functions):
+        if "default" not in schema:
+            continue
+        options = {o: o for o in _textual_options(_enum_schema(schema) or {})}
+
+        def visit(s: str) -> str:
+            if _lookup_option(s, options) is None:
+                items.append({"param": label, "description": desc, "value": s})
+            return s
+
+        walk_default(schema["default"], visit)
+    return items
+
+
+def _enum_reply_problem(
+    enums: list, defaults: list, functions: list[dict[str, Any]]
+) -> str | None:
+    """Why the reply's "enums"/"defaults" can't be applied to `functions`, or None."""
+    expected = collect_enum_contexts(functions)
+    if len(enums) != len(expected):
+        return f"expected {len(expected)} enum list(s), got {len(enums)}"
+    for item, translated in zip(expected, enums):
+        where = f"enum {item['function']}.{item['param']}"
+        if not isinstance(translated, list) or len(translated) != len(item["options"]):
+            return f"{where}: expected {len(item['options'])} option(s), got {translated!r}"
+        if not all(isinstance(t, str) and t.strip() for t in translated):
+            return f"{where}: empty or non-string option in {translated!r}"
+        if len(set(translated)) != len(translated):
+            return f"{where}: translated options are not distinct: {translated!r}"
+    n_defaults = len(collect_default_contexts(functions))
+    if len(defaults) != n_defaults:
+        return f"expected {n_defaults} default(s), got {len(defaults)}"
+    if not all(isinstance(d, str) and d.strip() for d in defaults):
+        return f"empty or non-string default in {defaults!r}"
+    return None
+
+
+def _option_maps(functions: list[dict[str, Any]], enums: list[list[str]]) -> dict[int, dict[str, str]]:
+    """{id(schema node): {english option: translated option}} for `functions`."""
+    translated = iter(enums)
+    return {
+        id(schema): dict(zip(options, next(translated)))
+        for _func, _label, _desc, schema in iter_param_schemas(functions)
+        if (options := _textual_options(schema))
+    }
+
+
+def _ground_truth_pairs(before: list[dict], after: list[dict]) -> dict[tuple[str, str], dict[str, str]]:
+    """{(function, param): {english candidate: translated candidate}}, strings only."""
+    pairs: dict[tuple[str, str], dict[str, str]] = {}
+    for old_call, new_call in zip(before, after):
+        for func, params in old_call.items():
+            if not isinstance(params, dict):
+                continue
+            for param, old in params.items():
+                new = new_call[func][param]
+                if isinstance(old, list):
+                    pairs.setdefault((func, param), {}).update(
+                        (o, n) for o, n in zip(old, new) if isinstance(o, str))
+    return pairs
+
+
+def translate_functions(
+    functions: list[dict[str, Any]],
+    option_maps: dict[int, dict[str, str]],
+    defaults: list[str],
+    gt_pairs: dict[tuple[str, str], dict[str, str]],
+) -> list[dict[str, Any]]:
+    """Copy of `functions` with translated enum options and default values.
+
+    A default that is also a ground-truth candidate of the same parameter takes the
+    ground truth's translation, so that the two stay equal.
+    """
+    new_functions = copy.deepcopy(functions)
+    di = iter(defaults)
+    for (func, label, _desc, old), (*_, new) in zip(
+        iter_param_schemas(functions), iter_param_schemas(new_functions)
+    ):
+        if id(old) in option_maps:
+            options = option_maps[id(old)]
+            new["enum"] = [options.get(o, o) if isinstance(o, str) else o for o in old["enum"]]
+        if "default" in old:
+            options = option_maps.get(id(_enum_schema(old)), {})
+            candidates = gt_pairs.get((func, label), {})
+
+            def visit(s: str) -> str:
+                option = _lookup_option(s, options)
+                if option is not None:
+                    return option
+                translated = next(di)
+                return candidates.get(s, translated)
+
+            new["default"] = walk_default(old["default"], visit)
+    return new_functions
+
+
+def copy_enums_and_defaults(
+    source: list[dict[str, Any]], target: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Copy of `target` whose enums and defaults are those of `source`.
+
+    Everything else in `target` (notably its descriptions) is kept. Raises ValueError
+    if the two don't define the same functions and parameters, with the same types.
+    """
+    new_target = copy.deepcopy(target)
+    src_nodes = list(iter_param_schemas(source))
+    dst_nodes = list(iter_param_schemas(new_target))
+
+    def shape(nodes):
+        return [(func, label, schema.get("type")) for func, label, _desc, schema in nodes]
+
+    if ([f.get("name") for f in source] != [f.get("name") for f in target]
+            or shape(src_nodes) != shape(dst_nodes)):
+        raise ValueError("function names, parameters or types differ")
+    for (*_, src), (*_, dst) in zip(src_nodes, dst_nodes):
+        for key in ("enum", "default"):
+            if key in src:
+                dst[key] = copy.deepcopy(src[key])
+            else:
+                dst.pop(key, None)
+    return new_target
 
 
 # ---------------------------------------------------------------------------
@@ -463,8 +717,8 @@ def build_input(
     """Build the chain-input dict for one (test_case, locale) batch item.
 
     The payload mirrors the level: QUERY sends only {"queries": [...]}, while FULL
-    also sends {"values": [...]} with the textual values of the entry's inline
-    `ground_truth`.
+    also sends "values" (textual values of the entry's inline `ground_truth`),
+    "enums" and "defaults" (textual options / defaults of its function definitions).
     """
     queries = collect_query_texts(test_case.get(messages_key(test_case), []))
     payload_obj: dict[str, list] = {"queries": queries}
@@ -472,6 +726,9 @@ def build_input(
         payload_obj["values"] = collect_textual_value_contexts(
             test_case, test_case.get("ground_truth", [])
         )
+        functions = test_case.get("function", [])
+        payload_obj["enums"] = collect_enum_contexts(functions)
+        payload_obj["defaults"] = collect_default_contexts(functions)
 
     payload = json.dumps(payload_obj, ensure_ascii=False)
     hints = "; ".join(locale.model_hints) if locale.model_hints else "none"
@@ -483,8 +740,9 @@ def build_input(
 # ---------------------------------------------------------------------------
 
 def parse_translation(raw: str, entry_id: str) -> dict[str, list] | None:
-    """Parse the model's JSON reply into {"queries": [...], "values": [...]}.
+    """Parse the model's JSON reply into {"queries", "values", "enums", "defaults"}.
 
+    The last three default to [] when absent (QUERY level, or nothing to translate).
     Returns None (and warns) if the JSON cannot be parsed or is malformed.
     """
     text = raw.strip()
@@ -507,14 +765,19 @@ def parse_translation(raw: str, entry_id: str) -> dict[str, list] | None:
 
     queries = obj.get("queries")
     values = obj.get("values", [])
-    if not isinstance(queries, list) or not isinstance(values, list):
-        print(f"[WARN] {entry_id}: reply missing list 'queries'/'values': {obj!r}", file=sys.stderr)
+    enums = obj.get("enums", [])
+    defaults = obj.get("defaults", [])
+    if not all(isinstance(x, list) for x in (queries, values, enums, defaults)):
+        print(f"[WARN] {entry_id}: 'queries'/'values'/'enums'/'defaults' missing or not "
+              f"a list: {obj!r}", file=sys.stderr)
         return None
 
     # Be tolerant if the model echoed the value context objects instead of plain
     # strings, e.g. {"param":..., "value":"..."} — pull the translated value out.
     values = [v.get("value", "") if isinstance(v, dict) else v for v in values]
-    return {"queries": queries, "values": values}
+    defaults = [d.get("value", "") if isinstance(d, dict) else d for d in defaults]
+    enums = [e.get("options") if isinstance(e, dict) else e for e in enums]
+    return {"queries": queries, "values": values, "enums": enums, "defaults": defaults}
 
 
 # ---------------------------------------------------------------------------
@@ -533,9 +796,9 @@ def apply_translation(
 ) -> dict[str, Any] | None:
     """Build the translated test-case entry, including its `ground_truth`.
 
-    QUERY keeps the ground truth unchanged; FULL substitutes the translated
-    textual values. Returns None if the reply's item counts don't match what we
-    sent (the caller should treat that as a failed entry).
+    QUERY keeps the ground truth and functions unchanged; FULL substitutes the
+    translated textual values, enum options and defaults. Returns None if the reply
+    doesn't match what we sent (the caller should treat that as a failed entry).
     """
     queries = parsed["queries"]
     values = parsed["values"]
@@ -551,7 +814,7 @@ def apply_translation(
         )
         return None
 
-    # --- translated messages (function defs left untouched) ---
+    # --- translated messages ---
     new_messages = copy.deepcopy(test_case.get(mkey, []))
     qi = iter(queries)
     for turn in new_messages:
@@ -559,8 +822,9 @@ def apply_translation(
             if msg.get("role") == "user":
                 msg["content"] = next(qi)
 
-    # --- ground truth (translated only for FULL) ---
+    # --- ground truth + function enums/defaults (translated only for FULL) ---
     ground_truth = copy.deepcopy(test_case.get("ground_truth", []))
+    new_functions = None
     if level == LocalizationLevel.FULL:
         # Same walk (functions included, so enums are skipped) as build_input used
         # to collect the values, so the translations line up positionally —
@@ -574,12 +838,34 @@ def apply_translation(
                 file=sys.stderr,
             )
             return None
+        problem = _enum_reply_problem(parsed["enums"], parsed["defaults"], functions)
+        if problem:
+            print(f"[WARN] {new_id}: {problem}.", file=sys.stderr)
+            return None
+
+        option_maps = _option_maps(functions, parsed["enums"])
+
+        def visit_enum(schema: dict, value: str) -> str:
+            option = _lookup_option(value, option_maps.get(id(schema), {}))
+            if option is None:
+                print(f"[WARN] {new_id}: ground-truth value {value!r} is not one of the "
+                      f"enum options {schema['enum']!r}; left unchanged.", file=sys.stderr)
+                return value
+            return option
+
         vi = iter(values)
-        ground_truth = walk_ground_truth(ground_truth, lambda _l, _d, _s: next(vi), functions)
+        english_gt = ground_truth
+        ground_truth = walk_ground_truth(
+            english_gt, lambda _l, _d, _s: next(vi), functions, visit_enum)
+        new_functions = translate_functions(
+            functions, option_maps, parsed["defaults"],
+            _ground_truth_pairs(english_gt, ground_truth))
         ground_truth, _ = dedupe_candidates(ground_truth)
 
     entry = {k: copy.deepcopy(v) for k, v in test_case.items() if k != "ground_truth"}
     entry[mkey] = new_messages
+    if new_functions is not None and "function" in entry:
+        entry["function"] = new_functions
     entry["id"] = new_id
     entry["source_id"] = test_case["id"]
     entry["locale"] = locale.code

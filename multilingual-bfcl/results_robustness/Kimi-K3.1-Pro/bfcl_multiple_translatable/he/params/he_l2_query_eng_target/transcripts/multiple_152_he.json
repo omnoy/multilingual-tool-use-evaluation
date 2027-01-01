@@ -9,14 +9,14 @@
   "first_attempt_success": true,
   "success_with_extra_calls": false,
   "num_attempts": 1,
-  "num_api_calls": 1,
-  "num_clarifications": 0,
+  "num_api_calls": 2,
+  "num_clarifications": 1,
   "num_failed_calls": 0,
   "final_error_type": null,
-  "total_input_tokens": 478,
-  "total_output_tokens": 170,
-  "total_latency_s": 4.72097110748291,
-  "estimated_cost_usd": 0.0026560000000000004,
+  "total_input_tokens": 1102,
+  "total_output_tokens": 266,
+  "total_latency_s": 3.197127103805542,
+  "estimated_cost_usd": 0.0055936,
   "error": null,
   "query": [
     [
@@ -49,6 +49,25 @@
   "attempts": [
     {
       "attempt": 1,
+      "text": [
+        "{\"country\":\"Germany\",\"start_year\":1871,\"end_year\":1945,\"event_type\":[\"War\"]}"
+      ],
+      "tool_calls": [],
+      "decoded": null,
+      "valid": false,
+      "error_type": "no_function_call",
+      "checker_error": null,
+      "feedback_sent": "400 Bad Request: no function call was made. You must answer by calling one of the available functions.",
+      "input_tokens": 473,
+      "output_tokens": 114,
+      "latency_s": 1.5972700119018555,
+      "num_calls": 0,
+      "is_tool_call": false,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
       "text": [],
       "tool_calls": [
         {
@@ -61,7 +80,7 @@
               "War"
             ]
           },
-          "id": "call_197b991101b74ce3b576b47b"
+          "id": "call_9169c0c1a8c84fbeb3122380"
         }
       ],
       "decoded": [
@@ -80,12 +99,13 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 478,
-      "output_tokens": 170,
-      "latency_s": 4.72097110748291,
+      "input_tokens": 629,
+      "output_tokens": 152,
+      "latency_s": 1.5998570919036865,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -98,6 +118,20 @@
       "content": "ספק אירועי מלחמה מרכזיים בהיסטוריה הגרמנית מ-1871 עד 1945."
     },
     {
+      "content": "{\"country\":\"Germany\",\"start_year\":1871,\"end_year\":1945,\"event_type\":[\"War\"]}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "I'll respond tool call exactly as definitions, in Hebrew user. Should understand: \"Provide major war events in German history from 1871 to 1945.\" Country Germany start 1871 end 1945 event_type [\"War\"]. Should call functions.history_get_key_events. Should I consider the country name? \"Germany\". Respond correct function call exactly. No need natural. Do it."
+    },
+    {
+      "role": "user",
+      "content": "400 Bad Request: no function call was made. You must answer by calling one of the available functions."
+    },
+    {
       "content": "",
       "refusal": null,
       "role": "assistant",
@@ -106,7 +140,7 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_197b991101b74ce3b576b47b",
+          "id": "call_9169c0c1a8c84fbeb3122380",
           "function": {
             "arguments": "{\"country\": \"Germany\", \"start_year\": 1871, \"end_year\": 1945, \"event_type\": [\"War\"]}",
             "name": "history_get_key_events"
@@ -115,7 +149,7 @@
           "index": 0
         }
       ],
-      "reasoning_content": "I need respond in Hebrew user wants key war events German history 1871-1945. I'll call history_get_key_events country Germany start 1871 end 1945 event_type [\"War\"]. Must exactly tool definition. No need final? I should make the call. Perhaps Hebrew response? Instructions say respond with correct function call exactly. Use tool."
+      "reasoning_content": "I need actually invoke the tool via tool call not text JSON. Now review first assistant responded content JSON not tool invocation. Now call functions.history_get_key_events with parameters. User request previous German? Instructions say respond correct function call exactly. I should call the tool."
     }
   ],
   "system_prompt": "The user will write in Hebrew. Understand the request in Hebrew and respond with the correct function call exactly as specified in the tool definitions."

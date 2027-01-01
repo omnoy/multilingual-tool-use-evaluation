@@ -4,9 +4,11 @@ apply_specific_entries.py — Splice re-translated entries back into their bench
 For each locale and experiment, reads
     <category>/<locale>/<locale>_<experiment>_specific_entries.jsonl
 (written by translate_benchmark.py --specific_entries) and replaces ONLY the query
-(`messages`) and `ground_truth` of the matching entries (by id) in
+(`messages`), the `ground_truth`, and the enum options and default values inside
+`function` (translated together with the ground truth) of the matching entries (by id) in
     <category>/<locale>/<locale>_<experiment>.jsonl
-Every other field, and every other line, is left byte-for-byte unchanged.
+Every other field (including the function descriptions) and every other line is left
+unchanged.
 
 With --targets, the replacements from one --source are written into other files of
 the same locale instead (e.g. derived benchmarks that differ from their base only in
@@ -39,6 +41,9 @@ from pathlib import Path
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 BENCHMARKS_ROOT = PACKAGE_ROOT / "data" / "benchmarks"
+sys.path.insert(0, str(PACKAGE_ROOT / "src"))
+
+from multilingual_bfcl.localization.translator import copy_enums_and_defaults  # noqa: E402
 
 EXPERIMENTS = ("l2_query_l2_target", "l2_query_eng_target")
 FIELDS = ("messages", "ground_truth")
@@ -84,6 +89,12 @@ def apply(target: Path, replacements: dict[str, dict], label: str, dry_run: bool
             if field not in new:
                 sys.exit(f"ERROR: {label}: {entry['id']} has no {field!r}.")
             entry[field] = new[field]
+        try:
+            entry["function"] = copy_enums_and_defaults(
+                new.get("function", []), entry.get("function", []))
+        except ValueError as exc:
+            sys.exit(f"ERROR: {target.name}: {entry['id']}: can't take enums/defaults "
+                     f"from {label}: {exc}.")
         ending = "\n" if line.endswith("\n") else ""
         lines[i] = json.dumps(entry, ensure_ascii=False) + ending
         found.add(entry["id"])

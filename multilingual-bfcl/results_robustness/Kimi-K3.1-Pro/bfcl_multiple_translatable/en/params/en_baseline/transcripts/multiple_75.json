@@ -6,17 +6,17 @@
   "benchmark": "en_baseline",
   "model": "Kimi-K3.1-Pro",
   "success": true,
-  "first_attempt_success": true,
+  "first_attempt_success": false,
   "success_with_extra_calls": false,
-  "num_attempts": 1,
-  "num_api_calls": 1,
+  "num_attempts": 2,
+  "num_api_calls": 2,
   "num_clarifications": 0,
-  "num_failed_calls": 0,
+  "num_failed_calls": 1,
   "final_error_type": null,
-  "total_input_tokens": 392,
-  "total_output_tokens": 121,
-  "total_latency_s": 4.886549234390259,
-  "estimated_cost_usd": 0.001994,
+  "total_input_tokens": 993,
+  "total_output_tokens": 291,
+  "total_latency_s": 4.710466623306274,
+  "estimated_cost_usd": 0.005630400000000001,
   "error": null,
   "query": [
     [
@@ -47,10 +47,45 @@
         {
           "name": "paint_color_trends",
           "arguments": {
+            "room": "living rooms",
+            "period": "Daily"
+          },
+          "id": "call_87f14a32ccbe40babb255606"
+        }
+      ],
+      "decoded": [
+        {
+          "paint_color_trends": {
+            "room": "living rooms",
+            "period": "Daily"
+          }
+        }
+      ],
+      "valid": false,
+      "error_type": "no_matching_call",
+      "checker_error": [
+        "No model call matched a ground-truth call."
+      ],
+      "feedback_sent": "400 Bad Request: invalid parameters for function 'paint_color_trends'. Please review the function definition and try again.",
+      "input_tokens": 388,
+      "output_tokens": 158,
+      "latency_s": 3.201551675796509,
+      "num_calls": 1,
+      "is_tool_call": true,
+      "relaxed": false,
+      "language_mismatches": null
+    },
+    {
+      "attempt": 2,
+      "text": [],
+      "tool_calls": [
+        {
+          "name": "paint_color_trends",
+          "arguments": {
             "room": "living room",
             "period": "Daily"
           },
-          "id": "call_0de16f2b90854173a7ed9c78"
+          "id": "call_600f0b7861e24dd8a3890842"
         }
       ],
       "decoded": [
@@ -65,12 +100,13 @@
       "error_type": null,
       "checker_error": null,
       "feedback_sent": null,
-      "input_tokens": 392,
-      "output_tokens": 121,
-      "latency_s": 4.886549234390259,
+      "input_tokens": 605,
+      "output_tokens": 133,
+      "latency_s": 1.5089149475097656,
       "num_calls": 1,
       "is_tool_call": true,
-      "relaxed": false
+      "relaxed": false,
+      "language_mismatches": null
     }
   ],
   "final_messages": [
@@ -87,7 +123,32 @@
       "function_call": null,
       "tool_calls": [
         {
-          "id": "call_0de16f2b90854173a7ed9c78",
+          "id": "call_87f14a32ccbe40babb255606",
+          "function": {
+            "arguments": "{\"room\": \"living rooms\", \"period\": \"Daily\"}",
+            "name": "paint_color_trends"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I need answer user asks current most popular paint color living rooms. Should use paint_color_trends tool with room living rooms and period? Tool required room, period over which check daily weekly monthly yearly. \"Currently\" likely daily or monthly? Should interpret. I have to call the tool. Should decide period perhaps Daily since currently. Call paint_color_trends with room living rooms, period Daily perhaps. Then respond. Should be concise, cite period if useful. I'll call."
+    },
+    {
+      "role": "tool",
+      "content": "400 Bad Request: invalid parameters for function 'paint_color_trends'. Please review the function definition and try again.",
+      "tool_call_id": "call_87f14a32ccbe40babb255606"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "call_600f0b7861e24dd8a3890842",
           "function": {
             "arguments": "{\"room\": \"living room\", \"period\": \"Daily\"}",
             "name": "paint_color_trends"
@@ -96,7 +157,7 @@
           "index": 0
         }
       ],
-      "reasoning_content": "I need respond requires current most popular paint color for living rooms, tool available paint_color_trends room and period default daily. Should use tool. Should choose period? User says currently most popular, daily seems apt. Could call {\"room\":\"living room\"} default daily. Should await result."
+      "reasoning_content": "Tool gave invalid parameters. Why? Perhaps room expects living room singular? Schema room string free. period valid. Could be issue period? Error generic. Should retry valid example living room and Monthly? User asked current. Could call with room \"living room\" and period \"Monthly\". Should be careful not to overcall? I'll try living room Daily."
     }
   ],
   "system_prompt": null

@@ -14,8 +14,9 @@ Each JSONL entry carries its own `ground_truth` (no separate possible_answer/):
 
 Levels (see translator.LocalizationLevel):
   - query : translate only the user query; ground truth left unchanged.
-  - full  : translate query + textual ground-truth parameter values. Function
-            names, descriptions, enums, numbers, etc. stay in English.
+  - full  : translate query + textual ground-truth parameter values + the enum
+            options and default values in the function definitions. Function and
+            parameter names, descriptions, numbers, etc. stay unchanged.
 
 A manifest (translate_manifest.json) records the batch id and the
 batch-index → (id, locale) mapping so results can be retrieved later.
